@@ -791,8 +791,8 @@
 
         // VARIABEL DOMPET / SUMBER DANA
         const walletList = [
-            "Kas Tunai", "Bank BRI", "Bank Mandiri", "BRIZZI", "E-Money",
-            "Flazz", "ShopeePay", "Gopay", "OVO", "DANA"
+            "Kas", "BRI", "Mandiri", "Flazz", "E-Money",
+            "BRIZZI", "ShopeePay", "Gopay", "OVO", "DANA"
         ];
         let dompetBalances = {};
         walletList.forEach(w => dompetBalances[w] = 0);
@@ -1014,8 +1014,14 @@
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
                     const data = docSnap.data();
+                    const legacyAliases = {
+                        "Kas": "Kas Tunai",
+                        "BRI": "Bank BRI",
+                        "Mandiri": "Bank Mandiri"
+                    };
                     walletList.forEach(w => {
-                        dompetBalances[w] = parseFloat(data[w]) || 0;
+                        const rawVal = data[w] !== undefined ? data[w] : (legacyAliases[w] ? data[legacyAliases[w]] : 0);
+                        dompetBalances[w] = parseFloat(rawVal) || 0;
                     });
                 } else {
                     walletList.forEach(w => dompetBalances[w] = 0);
