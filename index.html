@@ -23,7 +23,7 @@
     <script>
         window.tailwind = window.tailwind || {};
         tailwind.config = {
-            darkMode: 'class', // Enable Class-based Dark Mode
+            darkMode: 'class',
             theme: {
                 extend: {
                     colors: {
@@ -38,6 +38,9 @@
             }
         };
     </script>
+
+    <!-- CHART.JS CDN UNTUK GRAFIK DASHBOARD -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <!-- FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;700;800;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -80,7 +83,7 @@
                 <img src="logo.png" alt="Logo" class="w-full h-full object-contain drop-shadow-md block dark:hidden" onerror="this.style.display='none'">
                 <img src="logo_putih.png" alt="Logo" class="w-full h-full object-contain drop-shadow-md hidden dark:block" onerror="this.style.display='none'">
             </div>
-            <h1 class="text-4xl font-extrabold mb-2 text-run-purple tracking-tight font-montserrat">Alf<span class="text-run-red">Reddd</span></h1>
+            <h1 class="text-4xl font-extrabold mb-2 text-run-purple dark:text-white tracking-tight font-montserrat">Alf<span class="text-run-red">Reddd</span></h1>
             <p class="text-run-purple/60 dark:text-gray-400 mb-8 text-sm font-medium">Masuk untuk mulai mencatat keuangan harian Anda secara aman di Cloud.</p>
             
             <button id="btn-login-google" class="w-full flex items-center justify-center gap-3 bg-run-white dark:bg-dark-input border-2 border-run-purple/20 dark:border-white/10 hover:border-run-purple dark:hover:border-gray-500 text-run-purple dark:text-white font-bold py-3 px-4 rounded-xl transition duration-200 shadow-sm">
@@ -122,8 +125,8 @@
 
             <!-- Navigasi Menu -->
             <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto custom-scroll">
-                <a href="#dashboard" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
-                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                <a href="#dashboard" id="nav-dashboard" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-run-white bg-run-purple shadow-md rounded-xl transition nav-btn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
                     Dashboard
                 </a>
                 <a href="#perencanaan" id="nav-perencanaan" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
@@ -134,8 +137,8 @@
                     <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
                     Rencana Pengeluaran
                 </a>
-                <a href="#rekam" id="nav-rekam" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-bold text-run-white bg-run-purple shadow-md rounded-xl transition nav-btn">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                <a href="#rekam" id="nav-rekam" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
                     Rekam Harian
                 </a>
                 <a href="#report" id="nav-report" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
@@ -180,16 +183,143 @@
 
             <!-- Area Scroll Konten -->
             <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scroll">
-                
-                <!-- TAMPILAN: REKAM HARIAN -->
-                <div id="view-rekam" class="max-w-6xl mx-auto pb-24 md:pb-10">
+
+                <!-- ========================================== -->
+                <!-- TAMPILAN: DASHBOARD (DEFAULT LANDING PAGE) -->
+                <!-- ========================================== -->
+                <div id="view-dashboard" class="max-w-6xl mx-auto pb-24 md:pb-10">
+                    <!-- Header Dashboard -->
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-run-purple dark:text-gray-100 tracking-tight">Dashboard Keuangan</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Visualisasi perbandingan Alokasi Anggaran & Realisasi Rencana Pengeluaran</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5 transition-colors duration-300 w-full sm:w-auto">
+                            <label class="text-xs font-bold text-run-purple dark:text-gray-200 px-2 whitespace-nowrap shrink-0">Periode:</label>
+                            <input type="month" id="dash-periode" class="w-full sm:w-auto min-w-[140px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-3 rounded-xl outline-none focus:border-run-purple cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <!-- Card 1: Total Pendapatan -->
+                        <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-24 h-24 bg-run-red rounded-full opacity-60 blur-xl"></div>
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-run-white/75 relative z-10">Pendapatan Bulanan</p>
+                            <h3 id="dash-kpi-income" class="text-2xl font-extrabold mt-1.5 relative z-10">Rp 0</h3>
+                            <p id="dash-kpi-income-sub" class="text-[10px] text-run-white/60 mt-1 relative z-10">Gaji Pokok + Tukin</p>
+                        </div>
+
+                        <!-- Card 2: Total Rencana Pengeluaran -->
+                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Rencana Pengeluaran</p>
+                                <span class="w-7 h-7 rounded-xl bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path></svg>
+                                </span>
+                            </div>
+                            <h3 id="dash-kpi-rencana" class="text-2xl font-extrabold mt-1 text-run-purple dark:text-white">Rp 0</h3>
+                            <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Target Rencana Kategori</p>
+                        </div>
+
+                        <!-- Card 3: Total Realisasi Pengeluaran -->
+                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Realisasi Pengeluaran</p>
+                                <span class="w-7 h-7 rounded-xl bg-run-red/10 dark:bg-run-red/20 text-run-red dark:text-[#ff6b84] flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                                </span>
+                            </div>
+                            <h3 id="dash-kpi-realisasi" class="text-2xl font-extrabold mt-1 text-run-red dark:text-[#ff6b84]">Rp 0</h3>
+                            <p id="dash-kpi-persen-terpakai" class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">0% dari Budget Expense</p>
+                        </div>
+
+                        <!-- Card 4: Sisa Budget Expense -->
+                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
+                            <div class="flex items-center justify-between">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Sisa Budget Expense</p>
+                                <span class="w-7 h-7 rounded-xl bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                </span>
+                            </div>
+                            <h3 id="dash-kpi-sisa" class="text-2xl font-extrabold mt-1 text-green-600 dark:text-green-400">Rp 0</h3>
+                            <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Tersedia bulan ini</p>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 1: GRAFIK REALISASI ALOKASI ANGGARAN -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+                        <!-- Grouped Bar Chart: Rencana vs Realisasi Pos Utama -->
+                        <div class="lg:col-span-8 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col justify-between transition-colors duration-300">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Realisasi Alokasi Anggaran</h3>
+                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Perbandingan Rencana Alokasi vs Realisasi per Pos Utama</p>
+                                </div>
+                                <div class="flex items-center gap-3 text-[11px] font-bold">
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-run-purple inline-block"></span> Rencana</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-run-red inline-block"></span> Realisasi</span>
+                                </div>
+                            </div>
+                            <div class="relative h-72 w-full">
+                                <canvas id="chart-alokasi-utama"></canvas>
+                            </div>
+                            <!-- Ringkasan Kartu Pos Utama -->
+                            <div id="dash-alokasi-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-run-purple/10 dark:border-white/5">
+                                <!-- Dynamic Cards -->
+                            </div>
+                        </div>
+
+                        <!-- Doughnut & Sub-Pos Investasi -->
+                        <div class="lg:col-span-4 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col justify-between transition-colors duration-300">
+                            <div class="mb-4 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Porsi & Sub-Pos Investasi</h3>
+                                <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Komposisi alokasi gaji & realisasi tabungan</p>
+                            </div>
+                            <div class="relative h-44 w-full flex items-center justify-center mb-4">
+                                <canvas id="chart-alokasi-komposisi"></canvas>
+                            </div>
+                            <div class="space-y-2.5" id="dash-investasi-sub-list">
+                                <!-- Dynamic Sub-Pos Investasi Progress -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BAGIAN 2: GRAFIK REALISASI PER KATEGORI (RENCANA PENGELUARAN) -->
+                    <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                            <div>
+                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Realisasi Rencana Pengeluaran per Kategori</h3>
+                                <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Perbandingan Target Rencana vs Realisasi Pengeluaran Harian</p>
+                            </div>
+                            <div class="flex gap-1.5 p-1 bg-run-purple/5 dark:bg-dark-input rounded-xl self-start md:self-auto">
+                                <button type="button" id="dash-cat-mode-group" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition">Per Grup</button>
+                                <button type="button" id="dash-cat-mode-detail" class="px-3 py-1.5 text-xs font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition">Detail Kategori</button>
+                            </div>
+                        </div>
+
+                        <div class="relative h-80 w-full mb-6">
+                            <canvas id="chart-rencana-kategori"></canvas>
+                        </div>
+
+                        <!-- Progress Cards per Grup/Kategori -->
+                        <div id="dash-kategori-progress-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-run-purple/10 dark:border-white/5">
+                            <!-- Dynamic Progress Cards -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAMPILAN: REKAM HARIAN                     -->
+                <!-- ========================================== -->
+                <div id="view-rekam" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
                         
-                        <!-- KIRI: Budget Info & Form -->
+                        <!-- KIRI: Budget Info, Dompet & Form -->
                         <div class="lg:col-span-5 flex flex-col">
                             
                             <!-- Saldo/Budget Card -->
-                            <div class="bg-run-purple dark:bg-gray-800 text-run-white rounded-3xl p-7 mb-8 shadow-xl relative overflow-hidden transition-colors duration-300">
+                            <div class="bg-run-purple dark:bg-gray-800 text-run-white rounded-3xl p-7 mb-6 shadow-xl relative overflow-hidden transition-colors duration-300">
                                 <div class="absolute -right-10 -top-10 w-40 h-40 bg-run-red rounded-full opacity-90 blur-3xl"></div>
                                 <div class="absolute -left-6 -bottom-6 w-32 h-32 bg-run-white rounded-full opacity-10 blur-2xl"></div>
                                 
@@ -202,6 +332,35 @@
                                         <span>Tambahan: <strong id="budget-tambahan" class="font-bold bg-green-500/80 dark:bg-green-600/80 py-1 px-2 rounded-md ml-1">+Rp 0</strong></span>
                                     </div>
                                     <span class="w-full sm:w-auto">Pengeluaran: <strong id="budget-terpakai" class="font-bold bg-run-red/80 dark:bg-run-red/90 py-1 px-2 rounded-md ml-1">Rp 0</strong></span>
+                                </div>
+                            </div>
+
+                            <!-- FITUR DOMPET / SUMBER DANA -->
+                            <div class="mb-6 bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
+                                <div class="flex items-center justify-between mb-3 pb-3 border-b border-run-purple/10 dark:border-white/5">
+                                    <div>
+                                        <h4 class="text-xs font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Dompet & Sumber Dana</h4>
+                                        <p class="text-[10px] text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Total saldo dompet harus sesuai dengan sisa anggaran</p>
+                                    </div>
+                                    <button type="button" id="btn-save-dompet" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-[11px] font-bold py-1.5 px-3 rounded-xl transition shadow-sm shrink-0">
+                                        Simpan
+                                    </button>
+                                </div>
+
+                                <!-- Ringkasan Total Dompet & Status Kesesuaian -->
+                                <div class="bg-run-purple/5 dark:bg-dark-input rounded-2xl p-3.5 mb-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-xs font-bold text-run-purple/70 dark:text-gray-300">Total Saldo Dompet:</span>
+                                        <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white">Rp 0</span>
+                                    </div>
+                                    <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-green-500/15 text-green-700 dark:text-green-400">
+                                        <!-- Dynamic Status / Warning -->
+                                    </div>
+                                </div>
+
+                                <!-- Daftar 10 Sumber Dana (Manual Input) -->
+                                <div id="dompet-inputs-grid" class="grid grid-cols-2 gap-2.5">
+                                    <!-- Dynamic Wallet Inputs -->
                                 </div>
                             </div>
 
@@ -283,7 +442,9 @@
                     </div>
                 </div>
 
-                <!-- TAMPILAN: ALOKASI ANGGARAN (PERENCANAAN GAJI) -->
+                <!-- ========================================== -->
+                <!-- TAMPILAN: ALOKASI ANGGARAN                 -->
+                <!-- ========================================== -->
                 <div id="view-perencanaan" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
                     
                     <!-- Header & Pilihan Periode -->
@@ -381,7 +542,9 @@
 
                 </div>
                 
-                <!-- TAMPILAN: RENCANA PENGELUARAN -->
+                <!-- ========================================== -->
+                <!-- TAMPILAN: RENCANA PENGELUARAN              -->
+                <!-- ========================================== -->
                 <div id="view-rencana-pengeluaran" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
@@ -396,20 +559,17 @@
 
                     <!-- Ringkasan Dashboard Rencana -->
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <!-- Budget Card -->
                         <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden flex flex-col justify-center">
                             <div class="absolute -right-6 -top-6 w-28 h-28 bg-run-red rounded-full opacity-50 blur-xl"></div>
                             <p class="text-[10px] font-bold text-run-white/70 uppercase tracking-widest relative z-10">Budget Tersedia</p>
                             <h4 class="text-3xl font-extrabold mt-1 relative z-10" id="rp-summary-budget">Rp 0</h4>
                             <p class="text-[10px] mt-1 text-run-white/60 relative z-10 leading-tight">Anggaran + Pemasukan Khusus - Peng. Khusus</p>
                         </div>
-                        <!-- Total Rencana Card -->
                         <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
                             <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Rencana (Rp)</p>
                             <h4 class="text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-rencana">Rp 0</h4>
                             <p class="text-[10px] mt-1 text-run-purple/40 dark:text-gray-500 leading-tight">Akumulasi Qty × Harga Satuan</p>
                         </div>
-                        <!-- Total Realisasi Card -->
                         <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
                             <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Realisasi (Rp)</p>
                             <h4 class="text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-realisasi">Rp 0</h4>
@@ -443,20 +603,22 @@
                     </div>
                 </div>
 
-                <!-- TAMPILAN: PENGATURAN -->
+                <!-- ========================================== -->
+                <!-- TAMPILAN: PENGATURAN                       -->
+                <!-- ========================================== -->
                 <div id="view-pengaturan" class="hidden max-w-5xl mx-auto pb-24 md:pb-10">
                     <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100 mb-6">Pengaturan Aplikasi</h2>
                     
                     <div class="flex flex-col gap-8">
-                        <!-- Panel: Kategori Kustom -->
+                        <!-- Panel 1: Kategori Transaksi (Dengan Kodifikasi Otomatis & Dapat Diatur) -->
                         <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
                             <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
                                 <div class="w-10 h-10 bg-run-purple/10 dark:bg-gray-700 text-run-purple dark:text-white rounded-xl flex items-center justify-center">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path></svg>
                                 </div>
                                 <div>
-                                    <h3 class="text-sm font-bold text-run-purple dark:text-gray-200 uppercase tracking-widest">Kategori Transaksi</h3>
-                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Kelola seluruh daftar kategori Anda</p>
+                                    <h3 class="text-sm font-bold text-run-purple dark:text-gray-200 uppercase tracking-widest">Kategori Transaksi & Kodifikasi</h3>
+                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Nomor kode bertambah otomatis sesuai grup dan dapat Anda sesuaikan sendiri</p>
                                 </div>
                             </div>
 
@@ -466,9 +628,16 @@
                             </div>
 
                             <form id="form-tambah-kategori" class="flex flex-col md:flex-row gap-3 mb-5">
-                                <select id="select-group-kategori" class="bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full md:w-64 hidden cursor-pointer">
+                                <!-- Dropdown Grup Kategori -->
+                                <select id="select-group-kategori" class="bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-bold focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full md:w-56 cursor-pointer">
                                     <!-- Dynamic Group Options -->
                                 </select>
+                                <!-- Input Nomor Kode (Otomatis Terisi & Bisa Diedit User) -->
+                                <div id="wrapper-kode-kategori" class="flex items-center bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl px-3 focus-within:border-run-red focus-within:bg-run-white dark:focus-within:bg-gray-800 transition w-full md:w-32 shrink-0">
+                                    <span class="text-[10px] font-extrabold text-run-purple/50 dark:text-gray-400 uppercase mr-1.5">Kode:</span>
+                                    <input type="number" id="input-kode-kategori" min="1" class="w-full bg-transparent py-2.5 text-sm font-extrabold text-run-purple dark:text-white outline-none text-center" placeholder="11">
+                                </div>
+                                <!-- Input Nama Kategori -->
                                 <div class="flex flex-1 gap-2">
                                     <input type="text" id="input-kategori-baru" required class="flex-1 bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full" placeholder="Nama Kategori...">
                                     <button type="button" id="btn-cancel-edit-kategori" class="hidden bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-2.5 px-4 rounded-xl transition text-sm shrink-0">Batal</button>
@@ -482,7 +651,36 @@
                             </div>
                         </div>
 
-                        <!-- Panel: Export Data -->
+                        <!-- Panel 2: Kelola Grup Kategori (Induk & Awalan Kode) -->
+                        <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
+                            <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                                <div class="w-10 h-10 bg-run-red/10 dark:bg-run-red/20 text-run-red dark:text-[#ff6b84] rounded-xl flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-run-purple dark:text-gray-200 uppercase tracking-widest">Kelola Grup Kategori (Induk Kode)</h3>
+                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Tambah, ubah awalan kode, atau hapus kelompok kategori pengeluaran</p>
+                                </div>
+                            </div>
+
+                            <form id="form-tambah-grup" class="flex flex-col sm:flex-row gap-3 mb-5">
+                                <div class="flex items-center bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl px-3 focus-within:border-run-red focus-within:bg-run-white dark:focus-within:bg-gray-800 transition w-full sm:w-40 shrink-0">
+                                    <span class="text-[10px] font-extrabold text-run-purple/50 dark:text-gray-400 uppercase mr-1.5">Awalan:</span>
+                                    <input type="number" id="input-kode-grup" min="1" max="99" required class="w-full bg-transparent py-2.5 text-sm font-extrabold text-run-purple dark:text-white outline-none text-center" placeholder="12">
+                                </div>
+                                <div class="flex flex-1 gap-2">
+                                    <input type="text" id="input-nama-grup" required class="flex-1 bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full" placeholder="Nama Grup (Cth: Kesehatan)...">
+                                    <button type="button" id="btn-cancel-edit-grup" class="hidden bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-2.5 px-4 rounded-xl transition text-sm shrink-0">Batal</button>
+                                    <button type="submit" id="btn-submit-grup" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md text-sm whitespace-nowrap shrink-0">Tambah Grup</button>
+                                </div>
+                            </form>
+
+                            <div class="bg-run-purple/5 dark:bg-dark-input rounded-xl border border-run-purple/10 dark:border-white/5 p-3 max-h-64 overflow-y-auto custom-scroll">
+                                <ul id="list-grup-kustom" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Export Data -->
                         <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
                             <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
                                 <div class="w-10 h-10 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-xl flex items-center justify-center">
@@ -556,10 +754,34 @@
         let idToDelete = null;
         
         // VARIABEL GLOBAL PENGATURAN & FORM
-        let kategoriData = { pengeluaran: [], pemasukan: [] };
+        const defaultGroupMapping = {
+            1: 'Makanan',
+            2: 'Transportasi',
+            3: 'Gaming',
+            4: 'Kebutuhan Bulanan',
+            5: 'Belanja/Beban',
+            6: 'Sewa/Kontrak Properti',
+            7: 'Pemeliharaan',
+            8: 'Entertainment/Langganan',
+            9: 'Hobi/Konsumtif',
+            10: 'Olahraga',
+            11: 'Uang Keluar/Pengalihan'
+        };
+        let groupMapping = { ...defaultGroupMapping };
+        let kategoriData = { pengeluaran: [], pemasukan: [], groups: { ...defaultGroupMapping } };
         let isPengeluaran = true;
         let isSettingsPengeluaran = true;
         let currentEditId = null;
+
+        // VARIABEL DOMPET / SUMBER DANA
+        const walletList = [
+            "Kas Tunai", "Bank BRI", "Bank Mandiri", "BRIZZI", "E-Money",
+            "Flazz", "ShopeePay", "Gopay", "OVO", "DANA"
+        ];
+        let dompetBalances = {};
+        walletList.forEach(w => dompetBalances[w] = 0);
+        let currentSisaBudgetBulanIni = 0;
+        let dompetAutoSaveTimer = null;
 
         // Referensi Elemen UI Utama
         const viewLoading = document.getElementById('loading-screen');
@@ -568,6 +790,7 @@
         const userGreeting = document.getElementById('user-greeting');
         
         // Referensi View Navigasi
+        const viewDashboard = document.getElementById('view-dashboard');
         const viewRekam = document.getElementById('view-rekam');
         const viewPerencanaan = document.getElementById('view-perencanaan');
         const viewRencanaPengeluaran = document.getElementById('view-rencana-pengeluaran');
@@ -578,7 +801,7 @@
         const formTransaksi = document.getElementById('form-transaksi');
         const inputKeterangan = document.getElementById('keterangan');
         const inputKategori = document.getElementById('kategori');
-        const kategoriOptions = document.getElementById('kategori-options'); // Elemen Datalist
+        const kategoriOptions = document.getElementById('kategori-options');
         const inputJumlah = document.getElementById('jumlah');
         const inputTanggal = document.getElementById('tanggal');
         const emptyState = document.getElementById('empty-state');
@@ -600,11 +823,21 @@
         const setTabPemasukan = document.getElementById('set-tab-pemasukan');
         const formTambahKategori = document.getElementById('form-tambah-kategori');
         const selectGroupKategori = document.getElementById('select-group-kategori');
+        const wrapperKodeKategori = document.getElementById('wrapper-kode-kategori');
+        const inputKodeKategori = document.getElementById('input-kode-kategori');
         const inputKategoriBaru = document.getElementById('input-kategori-baru');
         const listKategoriKustom = document.getElementById('list-kategori-kustom');
         const emptyKategoriKustom = document.getElementById('empty-kategori-kustom');
         const btnCancelEditKategori = document.getElementById('btn-cancel-edit-kategori');
         const btnSubmitKategori = document.getElementById('btn-submit-kategori');
+
+        // Referensi Pengaturan Grup
+        const formTambahGrup = document.getElementById('form-tambah-grup');
+        const inputKodeGrup = document.getElementById('input-kode-grup');
+        const inputNamaGrup = document.getElementById('input-nama-grup');
+        const btnCancelEditGrup = document.getElementById('btn-cancel-edit-grup');
+        const btnSubmitGrup = document.getElementById('btn-submit-grup');
+        const listGrupKustom = document.getElementById('list-grup-kustom');
 
         // ----------------------------------------------------
         // SMART ENTER FLOW UNTUK FORM REKAM HARIAN
@@ -616,7 +849,6 @@
             }
         });
         
-        // Logika Autocomplete cerdas untuk Kategori
         inputKategori.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
@@ -624,13 +856,11 @@
                 const currentList = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
                 
                 if (val) {
-                    // Coba cari kategori yang diawali dengan huruf/angka yang diketik (misal: "11")
                     const match = currentList.find(c => c.toLowerCase().startsWith(val));
                     if (match) {
-                        this.value = match; // Otomatis lengkapi form dengan string full-nya
+                        this.value = match;
                     }
                 }
-                // Lanjut ke input berikutnya
                 inputKeterangan.focus();
             }
         });
@@ -657,53 +887,186 @@
             const html = document.documentElement;
             html.classList.toggle('dark');
             localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            if (!viewDashboard.classList.contains('hidden')) {
+                renderDashboardCharts();
+            }
         });
 
-        // Peta Grup Kategori Otomatis (Tanpa Embel-Embel Angka)
-        const groupMapping = {
-            1: 'Makanan',
-            2: 'Transportasi',
-            3: 'Gaming',
-            4: 'Kebutuhan Bulanan',
-            5: 'Belanja/Beban',
-            6: 'Sewa/Kontrak Properti',
-            7: 'Pemeliharaan',
-            8: 'Entertainment/Langganan',
-            9: 'Hobi/Konsumtif',
-            10: 'Olahraga',
-            11: 'Uang Keluar/Pengalihan'
-        };
+        // ----------------------------------------------------
+        // LOGIKA DOMPET / SUMBER DANA (REKAM HARIAN)
+        // ----------------------------------------------------
+        function renderDompetInputs() {
+            const grid = document.getElementById('dompet-inputs-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            walletList.forEach(wallet => {
+                const val = dompetBalances[wallet] || 0;
+                const div = document.createElement('div');
+                div.className = "bg-run-purple/5 dark:bg-dark-input rounded-xl p-2.5 border border-transparent focus-within:border-run-purple dark:focus-within:border-gray-500 transition";
+                div.innerHTML = `
+                    <label class="block text-[10px] font-bold text-run-purple/60 dark:text-gray-400 uppercase tracking-wider mb-1 truncate">${wallet}</label>
+                    <div class="flex items-center gap-1">
+                        <span class="text-[11px] font-bold text-run-purple/50 dark:text-gray-500">Rp</span>
+                        <input type="text" inputmode="decimal" data-wallet="${wallet}" value="${val ? formatNumberForInput(val) : ''}" placeholder="0" class="dompet-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none">
+                    </div>
+                `;
+                grid.appendChild(div);
+            });
+
+            document.querySelectorAll('.dompet-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    let val = this.value.replace(/[^0-9,]/g, '');
+                    const parts = val.split(',');
+                    if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
+                    if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                    this.value = parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
+
+                    const walletName = this.dataset.wallet;
+                    dompetBalances[walletName] = parseRupiahInput(this.value);
+                    updateDompetValidationUI();
+
+                    // Auto-save debounce ke Firestore
+                    clearTimeout(dompetAutoSaveTimer);
+                    dompetAutoSaveTimer = setTimeout(() => {
+                        saveDompetToFirestore(true);
+                    }, 1000);
+                });
+            });
+
+            updateDompetValidationUI();
+        }
+
+        function updateDompetValidationUI() {
+            const totalDisplay = document.getElementById('dompet-total-display');
+            const statusAlert = document.getElementById('dompet-status-alert');
+            if (!totalDisplay || !statusAlert) return;
+
+            let totalDompet = 0;
+            walletList.forEach(w => {
+                totalDompet += (parseFloat(dompetBalances[w]) || 0);
+            });
+
+            totalDisplay.innerText = formatRp(totalDompet);
+
+            const roundedDompet = Math.round(totalDompet);
+            const roundedSisa = Math.round(currentSisaBudgetBulanIni);
+            const selisih = roundedDompet - roundedSisa;
+
+            if (selisih === 0) {
+                statusAlert.className = "mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-green-500/15 text-green-700 dark:text-green-400";
+                statusAlert.innerHTML = `
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    <span>Jumlah sesuai dengan sisa anggaran</span>
+                `;
+            } else {
+                const tanda = selisih > 0 ? '+' : '-';
+                statusAlert.className = "mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-run-red/15 text-run-red dark:text-[#ff6b84] border border-run-red/20";
+                statusAlert.innerHTML = `
+                    <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <span>Peringatan: Jumlah tidak sesuai dengan sisa anggaran! (Selisih: ${tanda}${formatRp(Math.abs(selisih))})</span>
+                `;
+            }
+        }
+
+        async function loadDompetFromFirestore() {
+            if (!currentUser) return;
+            try {
+                const docRef = doc(db, 'users', currentUser.uid, 'settings', 'dompet');
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    walletList.forEach(w => {
+                        dompetBalances[w] = parseFloat(data[w]) || 0;
+                    });
+                } else {
+                    walletList.forEach(w => dompetBalances[w] = 0);
+                }
+                renderDompetInputs();
+            } catch (e) {
+                console.error("Gagal memuat dompet:", e);
+                renderDompetInputs();
+            }
+        }
+
+        async function saveDompetToFirestore(isSilent = false) {
+            if (!currentUser) return;
+            try {
+                await setDoc(doc(db, 'users', currentUser.uid, 'settings', 'dompet'), dompetBalances);
+                if (!isSilent) showToast("Saldo dompet disimpan!");
+            } catch (e) {
+                if (!isSilent) showToast("Gagal menyimpan saldo dompet", "error");
+            }
+        }
+
+        document.getElementById('btn-save-dompet').addEventListener('click', () => {
+            clearTimeout(dompetAutoSaveTimer);
+            saveDompetToFirestore(false);
+        });
+
+        // ----------------------------------------------------
+        // LOGIKA GRUP & KODIFIKASI KATEGORI DINAMIS
+        // ----------------------------------------------------
+        function getNextCodeForGroup(prefix) {
+            const p = parseInt(prefix);
+            let nextNum = p * 10 + 1;
+            const existingNums = (kategoriData.pengeluaran || []).map(c => {
+                const m = c.match(/^(\d+)/);
+                return m ? parseInt(m[1]) : 0;
+            }).filter(n => Math.floor(n / 10) === p);
+
+            if (existingNums.length > 0) {
+                nextNum = Math.max(...existingNums) + 1;
+            }
+            return nextNum;
+        }
+
+        function getNextGroupPrefix() {
+            const keys = Object.keys(groupMapping).map(k => parseInt(k)).filter(n => !isNaN(n));
+            return keys.length > 0 ? Math.max(...keys) + 1 : 1;
+        }
 
         function populateGroupDropdown() {
-            if(!selectGroupKategori) return;
+            if (!selectGroupKategori) return;
+            const prevVal = selectGroupKategori.value;
             selectGroupKategori.innerHTML = '';
-            Object.keys(groupMapping).forEach(key => {
+            const sortedKeys = Object.keys(groupMapping).sort((a, b) => parseInt(a) - parseInt(b));
+            sortedKeys.forEach(key => {
                 const opt = document.createElement('option');
                 opt.value = key;
-                opt.textContent = groupMapping[key];
+                opt.textContent = `${key} - ${groupMapping[key]}`;
                 opt.className = 'font-medium text-gray-800 dark:text-white dark:bg-gray-800';
                 selectGroupKategori.appendChild(opt);
             });
+            if (prevVal && groupMapping[prevVal]) {
+                selectGroupKategori.value = prevVal;
+            }
+            updateAutoCodeInput();
         }
-        populateGroupDropdown();
 
-        // FUNGSI SORTING OTOMATIS BERDASARKAN ANGKA
+        function updateAutoCodeInput() {
+            if (!inputKodeKategori || !selectGroupKategori) return;
+            const selectedPrefix = parseInt(selectGroupKategori.value);
+            if (!isNaN(selectedPrefix)) {
+                inputKodeKategori.value = getNextCodeForGroup(selectedPrefix);
+            }
+        }
+
+        selectGroupKategori.addEventListener('change', () => {
+            updateAutoCodeInput();
+        });
+
         function sortKategoriArray(arr) {
             arr.sort((a, b) => {
-                // "Pengurangan Khusus" selalu paling atas
                 if (a === "Pengurangan Khusus") return -1;
                 if (b === "Pengurangan Khusus") return 1;
                 
-                // Cari angka di depan string
                 const matchA = a.match(/^(\d+)/);
                 const matchB = b.match(/^(\d+)/);
                 const numA = matchA ? parseInt(matchA[1]) : 999999;
                 const numB = matchB ? parseInt(matchB[1]) : 999999;
                 
-                // Jika angkanya beda, urutkan berdasarkan angka
                 if (numA !== numB) return numA - numB;
-                
-                // Jika tidak ada angka atau angkanya sama, urutkan sesuai abjad
                 return a.localeCompare(b);
             });
         }
@@ -723,7 +1086,6 @@
             "101 - Member Gym", "102 - Alat dan Event Olahraga",
             "111 - Uang Kas Paguyuban/Seksi", "112 - Iuran CBB", "113 - Biaya Administrasi Bank", "114 - Donasi/Iuran Lainnya", "115 - Bea Meterai", "116 - Pemberian Hadiah/Oleh-oleh", "117 - Biaya Administrasi Lainnya"
         ];
-        // Default pemasukan terbaru
         const defaultPemasukan = ["Uang Makan", "Uang Lembur", "Uang Perjalanan Dinas", "Dibayar Piutang Periode Lalu"];
 
         // ----------------------------------------------------
@@ -782,6 +1144,7 @@
                 if(docSnap.exists()) planPercentages = { ...planPercentages, ...docSnap.data() };
                 else await setDoc(docRef, planPercentages);
                 loadPerencanaanGlobal();
+                loadDashboardData();
             } catch(e) { console.error("Gagal memuat persentase:", e); }
         }
 
@@ -1087,6 +1450,7 @@
             
             const totalBudget = baseExpense + limpahan + tambahanPemasukan;
             const sisa = totalBudget - terpakai;
+            currentSisaBudgetBulanIni = sisa;
             
             const elSaldo = document.getElementById('saldo-total');
             const elBudget = document.getElementById('budget-tersedia');
@@ -1096,13 +1460,15 @@
             const elRecapTambah = document.getElementById('recap-penambahan');
             const elRecapKurang = document.getElementById('recap-pengurangan');
             
-            if(elSaldo) elSaldo.innerText = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(sisa);
-            if(elBudget) elBudget.innerText = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(baseExpense + limpahan);
-            if(elTambahan) elTambahan.innerText = '+' + new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(tambahanPemasukan);
-            if(elTerpakai) elTerpakai.innerText = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(terpakai);
+            if(elSaldo) elSaldo.innerText = formatRp(sisa);
+            if(elBudget) elBudget.innerText = formatRp(baseExpense + limpahan);
+            if(elTambahan) elTambahan.innerText = '+' + formatRp(tambahanPemasukan);
+            if(elTerpakai) elTerpakai.innerText = formatRp(terpakai);
             
-            if(elRecapTambah) elRecapTambah.innerText = '+' + new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(recapPenambahan);
-            if(elRecapKurang) elRecapKurang.innerText = '-' + new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(recapPengurangan);
+            if(elRecapTambah) elRecapTambah.innerText = '+' + formatRp(recapPenambahan);
+            if(elRecapKurang) elRecapKurang.innerText = '-' + formatRp(recapPengurangan);
+
+            updateDompetValidationUI();
         }
 
         // ----------------------------------------------------
@@ -1110,7 +1476,7 @@
         // ----------------------------------------------------
         let rencanaPengeluaranMonth = new Date().toISOString().slice(0, 7);
         let rencanaPengeluaranData = {};
-        let rencanaPlanData = null; // Menyimpan data Perencanaan Gaji spesifik untuk bulan ini
+        let rencanaPlanData = null;
         let unsubscribeRencanaPengeluaran = null;
         let unsubscribeRencanaPlan = null;
 
@@ -1147,7 +1513,6 @@
         function loadRencanaPengeluaranData() {
             if(!currentUser) return;
             
-            // Snapshot untuk list input rencana spesifik
             const docRef = doc(db, 'users', currentUser.uid, 'rencana_pengeluaran', rencanaPengeluaranMonth);
             if(unsubscribeRencanaPengeluaran) unsubscribeRencanaPengeluaran();
             unsubscribeRencanaPengeluaran = onSnapshot(docRef, (docSnap) => {
@@ -1155,7 +1520,6 @@
                 renderRencanaPengeluaranTable();
             });
 
-            // Snapshot untuk mengambil data Perencanaan Gaji spesifik di bulan ini (untuk Hitung Budget Tersedia)
             const planRef = doc(db, 'users', currentUser.uid, 'perencanaan', rencanaPengeluaranMonth);
             if(unsubscribeRencanaPlan) unsubscribeRencanaPlan();
             unsubscribeRencanaPlan = onSnapshot(planRef, (docSnap) => {
@@ -1179,10 +1543,10 @@
             }
         });
 
-        function getRealisasiPengeluaranBulanIni(kategori) {
+        function getRealisasiPengeluaranBulanIni(kategori, targetMonth = rencanaPengeluaranMonth) {
             let total = 0;
             transaksiData.forEach(t => {
-                if (t.jenis === 'pengeluaran' && t.kategori === kategori && t.tanggal && t.tanggal.startsWith(rencanaPengeluaranMonth)) {
+                if (t.jenis === 'pengeluaran' && t.kategori === kategori && t.tanggal && t.tanggal.startsWith(targetMonth)) {
                     total += t.jumlah;
                 }
             });
@@ -1191,9 +1555,9 @@
 
         function renderRencanaPengeluaranTable() {
             const tableBody = document.getElementById('table-rencana-body');
+            if (!tableBody) return;
             tableBody.innerHTML = '';
             
-            // Hide "Pengurangan Khusus" from this table
             const listPengeluaran = (kategoriData.pengeluaran || []).filter(k => k !== "Pengurangan Khusus");
 
             const grouped = {};
@@ -1208,7 +1572,6 @@
             const sortedPrefixes = Object.keys(grouped).sort((a,b) => parseInt(a) - parseInt(b));
             let rowIndex = 0;
             
-            // Variabel penyimpan total untuk Header Kartu
             let sumTotalRencana = 0;
             let sumTotalRealisasi = 0;
 
@@ -1223,13 +1586,12 @@
                         rencanaPengeluaranData[kategori] = { jumlah: 0, harga: 0 };
                     }
                     const dataKat = rencanaPengeluaranData[kategori];
-                    const realisasi = getRealisasiPengeluaranBulanIni(kategori);
+                    const realisasi = getRealisasiPengeluaranBulanIni(kategori, rencanaPengeluaranMonth);
                     const totalRencana = (dataKat.jumlah || 0) * (dataKat.harga || 0);
                     const sisa = totalRencana - realisasi;
                     const statusBadge = getStatusBadge(totalRencana, sisa);
                     const slug = `rp-row-${rowIndex}`;
                     
-                    // Akumulasi
                     sumTotalRencana += totalRencana;
                     sumTotalRealisasi += realisasi;
 
@@ -1251,11 +1613,9 @@
                 });
             });
 
-            // Update Total UI pada Kartu Ringkasan Atas
             document.getElementById('rp-summary-rencana').innerText = formatRp(sumTotalRencana);
             document.getElementById('rp-summary-realisasi').innerText = formatRp(sumTotalRealisasi);
             
-            // Kalkulasi & Update Budget Tersedia
             let totalIncome = 0;
             let baseExpense = 0;
             let limpahan = 0;
@@ -1276,7 +1636,6 @@
             let budgetTersedia = baseExpense + limpahan + tambahanPemasukan - penguranganKhusus;
             document.getElementById('rp-summary-budget').innerText = formatRp(budgetTersedia);
 
-            // Assign listeners AFTER building DOM to avoid focus loss (prevent re-render on input)
             document.querySelectorAll('.rp-input').forEach(input => {
                 input.addEventListener('input', function() {
                     let val = this.value.replace(/[^0-9,]/g, '');
@@ -1284,7 +1643,6 @@
                     if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
                     if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
                     
-                    // Directly apply format to preserve focus (cursor may jump, but keyboard won't close)
                     this.value = parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
 
                     const kat = this.dataset.kat;
@@ -1293,16 +1651,14 @@
 
                     rencanaPengeluaranData[kat][field] = parseRupiahInput(this.value);
                     
-                    // Update only specific DOM elements instead of re-rendering full table
                     const dataKat = rencanaPengeluaranData[kat];
-                    const realisasi = getRealisasiPengeluaranBulanIni(kat);
+                    const realisasi = getRealisasiPengeluaranBulanIni(kat, rencanaPengeluaranMonth);
                     const totalRencana = (dataKat.jumlah || 0) * (dataKat.harga || 0);
                     const sisa = totalRencana - realisasi;
 
                     document.getElementById(`rp-row-${idx}-total`).innerText = formatRp(totalRencana);
                     document.getElementById(`rp-row-${idx}-status`).innerHTML = getStatusBadge(totalRencana, sisa);
                     
-                    // Update the global counter live
                     let newSumRencana = 0;
                     for (const key in rencanaPengeluaranData) {
                         newSumRencana += (rencanaPengeluaranData[key].jumlah || 0) * (rencanaPengeluaranData[key].harga || 0);
@@ -1312,6 +1668,393 @@
             });
         }
 
+        // ----------------------------------------------------
+        // LOGIKA DASHBOARD ANALITIK & GRAFIK INTERAKTIF
+        // ----------------------------------------------------
+        let dashMonth = new Date().toISOString().slice(0, 7);
+        let dashPlanData = null;
+        let dashRencanaData = {};
+        let unsubscribeDashPlan = null;
+        let unsubscribeDashRencana = null;
+        let dashCatViewMode = 'group'; // 'group' | 'detail'
+
+        let chartAlokasiUtamaInstance = null;
+        let chartAlokasiKomposisiInstance = null;
+        let chartRencanaKategoriInstance = null;
+
+        const dashPeriodeInput = document.getElementById('dash-periode');
+        if (dashPeriodeInput) {
+            dashPeriodeInput.value = dashMonth;
+            dashPeriodeInput.addEventListener('change', (e) => {
+                dashMonth = e.target.value;
+                loadDashboardData();
+            });
+        }
+
+        const btnDashCatGroup = document.getElementById('dash-cat-mode-group');
+        const btnDashCatDetail = document.getElementById('dash-cat-mode-detail');
+        if (btnDashCatGroup && btnDashCatDetail) {
+            btnDashCatGroup.addEventListener('click', () => {
+                dashCatViewMode = 'group';
+                btnDashCatGroup.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition";
+                btnDashCatDetail.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition";
+                renderDashboardCharts();
+            });
+            btnDashCatDetail.addEventListener('click', () => {
+                dashCatViewMode = 'detail';
+                btnDashCatDetail.className = "px-3 py-1.5 text-xs font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition";
+                btnDashCatGroup.className = "px-3 py-1.5 text-xs font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition";
+                renderDashboardCharts();
+            });
+        }
+
+        function loadDashboardData() {
+            if (!currentUser) return;
+
+            const planRef = doc(db, 'users', currentUser.uid, 'perencanaan', dashMonth);
+            if (unsubscribeDashPlan) unsubscribeDashPlan();
+            unsubscribeDashPlan = onSnapshot(planRef, (docSnap) => {
+                dashPlanData = docSnap.exists() ? docSnap.data() : null;
+                renderDashboardCharts();
+            });
+
+            const rencanaRef = doc(db, 'users', currentUser.uid, 'rencana_pengeluaran', dashMonth);
+            if (unsubscribeDashRencana) unsubscribeDashRencana();
+            unsubscribeDashRencana = onSnapshot(rencanaRef, (docSnap) => {
+                dashRencanaData = docSnap.exists() ? docSnap.data() : {};
+                renderDashboardCharts();
+            });
+        }
+
+        function renderDashboardCharts() {
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#E5E7EB' : '#512D6D';
+            const mutedTextColor = isDark ? '#9CA3AF' : 'rgba(81, 45, 109, 0.6)';
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.07)' : 'rgba(81, 45, 109, 0.08)';
+
+            // 1. KALKULASI DATA ALOKASI ANGGARAN
+            const gajiPokok = dashPlanData ? (dashPlanData.gajiPokok || 0) : 0;
+            const tukin = dashPlanData ? (dashPlanData.tukin || 0) : 0;
+            const totalIncome = gajiPokok + tukin;
+            const realMap = (dashPlanData && dashPlanData.realisasi) ? dashPlanData.realisasi : {};
+            const isLimpahan = dashPlanData ? !!dashPlanData.isLimpahanAktif : false;
+            const limpahan = isLimpahan ? hitungLimpahan(totalIncome, realMap) : 0;
+
+            const planExpense = (totalIncome * ((planPercentages.expense || 0) / 100)) + limpahan;
+            const planKeluarga = totalIncome * ((planPercentages.keluarga || 0) / 100);
+            const planSosial = totalIncome * ((planPercentages.sosial || 0) / 100);
+            const planInvestasi = totalIncome * ((planPercentages.investasi || 0) / 100);
+
+            // Realisasi Expense: gunakan realisasi['expense'] jika diisi manual di Alokasi Anggaran, atau akumulasi pengeluaran harian
+            let actualExpenseDaily = 0;
+            let tambahanPemasukan = 0;
+            transaksiData.forEach(t => {
+                if (t.tanggal && t.tanggal.startsWith(dashMonth)) {
+                    if (t.jenis === 'pengeluaran') actualExpenseDaily += t.jumlah;
+                    if (t.jenis === 'pemasukan') tambahanPemasukan += t.jumlah;
+                }
+            });
+
+            const manualRealExpense = parseFloat(realMap['expense']) || 0;
+            const realExpense = manualRealExpense > 0 ? manualRealExpense : actualExpenseDaily;
+            const realKeluarga = parseFloat(realMap['keluarga']) || 0;
+            const realSosial = parseFloat(realMap['sosial']) || 0;
+
+            const subKeys = [
+                { key: 'pernikahan', label: 'Tab. Pernikahan' },
+                { key: 'pulang', label: 'Tab. Pulang Kampung' },
+                { key: 'kado', label: 'Tab. Kado Ultah' },
+                { key: 'rumah', label: 'Tab. Rumah' },
+                { key: 'mobil', label: 'Tab. Mobil' }
+            ];
+            let realInvestasi = 0;
+            subKeys.forEach(s => {
+                realInvestasi += parseFloat(realMap['inv_' + s.key]) || 0;
+            });
+
+            // 2. KALKULASI DATA RENCANA PENGELUARAN PER KATEGORI
+            const listPengeluaran = (kategoriData.pengeluaran || []).filter(k => k !== "Pengurangan Khusus");
+            let totalRencanaPengeluaran = 0;
+            const groupAgg = {};
+            const detailItems = [];
+
+            listPengeluaran.forEach(kat => {
+                const itemPlanObj = dashRencanaData[kat] || { jumlah: 0, harga: 0 };
+                const rPlan = (itemPlanObj.jumlah || 0) * (itemPlanObj.harga || 0);
+                const rActual = getRealisasiPengeluaranBulanIni(kat, dashMonth);
+                totalRencanaPengeluaran += rPlan;
+
+                const gName = getCategoryGroup(kat);
+                if (!groupAgg[gName]) {
+                    groupAgg[gName] = { name: gName, rencana: 0, realisasi: 0 };
+                }
+                groupAgg[gName].rencana += rPlan;
+                groupAgg[gName].realisasi += rActual;
+
+                if (rPlan > 0 || rActual > 0) {
+                    detailItems.push({ name: kat, rencana: rPlan, realisasi: rActual });
+                }
+            });
+
+            // UPDATE KPI CARDS
+            const sisaBudgetDash = (planExpense + tambahanPemasukan) - actualExpenseDaily;
+            const pctTerpakai = (planExpense + tambahanPemasukan) > 0 
+                ? ((actualExpenseDaily / (planExpense + tambahanPemasukan)) * 100).toFixed(1) 
+                : 0;
+
+            document.getElementById('dash-kpi-income').innerText = formatRp(totalIncome);
+            document.getElementById('dash-kpi-income-sub').innerText = `Pokok: ${formatRp(gajiPokok)} • Tukin: ${formatRp(tukin)}`;
+            document.getElementById('dash-kpi-rencana').innerText = formatRp(totalRencanaPengeluaran);
+            document.getElementById('dash-kpi-realisasi').innerText = formatRp(actualExpenseDaily);
+            document.getElementById('dash-kpi-persen-terpakai').innerText = `${pctTerpakai}% dari Total Budget Expense`;
+            
+            const elKpiSisa = document.getElementById('dash-kpi-sisa');
+            elKpiSisa.innerText = formatRp(sisaBudgetDash);
+            elKpiSisa.className = `text-2xl font-extrabold mt-1 ${sisaBudgetDash < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}`;
+
+            // RENDER KARTU RINGKASAN ALOKASI UTAMA
+            const alokasiCardsContainer = document.getElementById('dash-alokasi-cards');
+            const posList = [
+                { title: 'Expense Bulanan', plan: planExpense, real: realExpense },
+                { title: 'Keluarga', plan: planKeluarga, real: realKeluarga },
+                { title: 'Sosial', plan: planSosial, real: realSosial },
+                { title: 'Investasi', plan: planInvestasi, real: realInvestasi }
+            ];
+            alokasiCardsContainer.innerHTML = posList.map(p => {
+                const pct = p.plan > 0 ? Math.min(100, Math.round((p.real / p.plan) * 100)) : 0;
+                const isOver = p.real > p.plan && p.plan > 0;
+                return `
+                    <div class="bg-run-purple/5 dark:bg-dark-input p-3 rounded-2xl">
+                        <p class="text-[10px] font-bold text-run-purple/60 dark:text-gray-400 uppercase truncate">${p.title}</p>
+                        <p class="text-xs font-extrabold text-run-purple dark:text-white mt-0.5">${formatRp(p.real)}</p>
+                        <div class="w-full bg-run-purple/10 dark:bg-white/10 h-1.5 rounded-full mt-2 overflow-hidden">
+                            <div class="${isOver ? 'bg-run-red' : 'bg-run-purple dark:bg-indigo-400'} h-full rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                        <p class="text-[9px] text-run-purple/50 dark:text-gray-400 mt-1">Target: ${formatRp(p.plan)}</p>
+                    </div>
+                `;
+            }).join('');
+
+            // RENDER SUB-POS INVESTASI PROGRESS
+            const subListContainer = document.getElementById('dash-investasi-sub-list');
+            subListContainer.innerHTML = subKeys.map(s => {
+                const subPct = (planPercentages.investasiSub && planPercentages.investasiSub[s.key]) || 0;
+                const targetSub = planInvestasi * (subPct / 100);
+                const actualSub = parseFloat(realMap['inv_' + s.key]) || 0;
+                const fillPct = targetSub > 0 ? Math.min(100, Math.round((actualSub / targetSub) * 100)) : 0;
+                return `
+                    <div>
+                        <div class="flex justify-between text-[11px] font-bold mb-1">
+                            <span class="text-run-purple dark:text-gray-300 truncate">${s.label}</span>
+                            <span class="text-run-purple/70 dark:text-gray-400">${formatRp(actualSub)} / ${formatRp(targetSub)}</span>
+                        </div>
+                        <div class="w-full bg-run-purple/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+                            <div class="bg-gradient-to-r from-run-purple to-run-red h-full rounded-full transition-all duration-500" style="width: ${fillPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // RENDER PROGRESS CARDS KATEGORI / GRUP
+            const activeCatDataset = dashCatViewMode === 'group' 
+                ? Object.values(groupAgg).filter(g => g.rencana > 0 || g.realisasi > 0)
+                : detailItems;
+
+            const progressGrid = document.getElementById('dash-kategori-progress-grid');
+            if (activeCatDataset.length === 0) {
+                progressGrid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-run-purple/50 dark:text-gray-400 font-semibold">Belum ada data rencana atau realisasi pengeluaran pada periode ini.</div>`;
+            } else {
+                progressGrid.innerHTML = activeCatDataset.map(item => {
+                    const sisaItem = item.rencana - item.realisasi;
+                    const badgeHtml = getStatusBadge(item.rencana, sisaItem);
+                    const pct = item.rencana > 0 ? Math.min(100, Math.round((item.realisasi / item.rencana) * 100)) : (item.realisasi > 0 ? 100 : 0);
+                    const barColor = sisaItem < 0 ? 'bg-run-red' : (sisaItem <= item.rencana * 0.1 && item.rencana > 0 ? 'bg-yellow-500' : 'bg-green-500');
+                    return `
+                        <div class="bg-run-purple/5 dark:bg-dark-input p-4 rounded-2xl border border-run-purple/5 dark:border-white/5">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-extrabold text-run-purple dark:text-gray-100 truncate" title="${item.name}">${item.name}</span>
+                                <div class="shrink-0">${badgeHtml}</div>
+                            </div>
+                            <div class="flex justify-between text-[11px] font-semibold text-run-purple/70 dark:text-gray-400 mb-1.5">
+                                <span>Realisasi: <strong class="text-run-purple dark:text-white">${formatRp(item.realisasi)}</strong></span>
+                                <span>Rencana: ${formatRp(item.rencana)}</span>
+                            </div>
+                            <div class="w-full bg-run-purple/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
+                                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // RENDER CHART.JS VISUALIZATIONS
+            if (typeof Chart === 'undefined') return;
+
+            // Chart 1: Realisasi Alokasi Anggaran (Grouped Bar)
+            const ctxAlokasi = document.getElementById('chart-alokasi-utama');
+            if (ctxAlokasi) {
+                if (chartAlokasiUtamaInstance) chartAlokasiUtamaInstance.destroy();
+                chartAlokasiUtamaInstance = new Chart(ctxAlokasi, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Expense Bulanan', 'Keluarga', 'Sosial', 'Investasi'],
+                        datasets: [
+                            {
+                                label: 'Rencana Alokasi',
+                                data: [planExpense, planKeluarga, planSosial, planInvestasi],
+                                backgroundColor: isDark ? '#7C3AED' : '#512D6D',
+                                borderRadius: 8,
+                                barPercentage: 0.7,
+                                categoryPercentage: 0.65
+                            },
+                            {
+                                label: 'Realisasi',
+                                data: [realExpense, realKeluarga, realSosial, realInvestasi],
+                                backgroundColor: '#E4002B',
+                                borderRadius: 8,
+                                barPercentage: 0.7,
+                                categoryPercentage: 0.65
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `${ctx.dataset.label}: ${formatRp(ctx.raw)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: textColor, font: { weight: 'bold', size: 11 } }
+                            },
+                            y: {
+                                grid: { color: gridColor },
+                                ticks: {
+                                    color: mutedTextColor,
+                                    font: { size: 10 },
+                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(1)}jt` : (val >= 1000 ? `Rp ${(val/1000).toFixed(0)}rb` : `Rp ${val}`)
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 2: Komposisi Alokasi (Doughnut)
+            const ctxKomposisi = document.getElementById('chart-alokasi-komposisi');
+            if (ctxKomposisi) {
+                if (chartAlokasiKomposisiInstance) chartAlokasiKomposisiInstance.destroy();
+                chartAlokasiKomposisiInstance = new Chart(ctxKomposisi, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Expense Bulanan', 'Keluarga', 'Sosial', 'Investasi'],
+                        datasets: [{
+                            data: [
+                                planPercentages.expense || 0,
+                                planPercentages.keluarga || 0,
+                                planPercentages.sosial || 0,
+                                planPercentages.investasi || 0
+                            ],
+                            backgroundColor: ['#512D6D', '#E4002B', '#F59E0B', '#10B981'],
+                            borderWidth: 0,
+                            hoverOffset: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '68%',
+                        plugins: {
+                            legend: {
+                                position: 'right',
+                                labels: {
+                                    color: textColor,
+                                    boxWidth: 10,
+                                    font: { size: 10, weight: 'bold' }
+                                }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => `${ctx.label}: ${ctx.raw}%`
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Chart 3: Realisasi per Kategori (Rencana Pengeluaran)
+            const ctxKategori = document.getElementById('chart-rencana-kategori');
+            if (ctxKategori) {
+                if (chartRencanaKategoriInstance) chartRencanaKategoriInstance.destroy();
+                const labelsKat = activeCatDataset.map(d => d.name.length > 22 ? d.name.substring(0, 22) + '...' : d.name);
+                const dataPlanKat = activeCatDataset.map(d => d.rencana);
+                const dataRealKat = activeCatDataset.map(d => d.realisasi);
+
+                chartRencanaKategoriInstance = new Chart(ctxKategori, {
+                    type: 'bar',
+                    data: {
+                        labels: labelsKat.length > 0 ? labelsKat : ['Belum ada data'],
+                        datasets: [
+                            {
+                                label: 'Target Rencana',
+                                data: dataPlanKat.length > 0 ? dataPlanKat : [0],
+                                backgroundColor: isDark ? '#6366F1' : '#512D6D',
+                                borderRadius: 6,
+                                barPercentage: 0.75,
+                                categoryPercentage: 0.7
+                            },
+                            {
+                                label: 'Realisasi',
+                                data: dataRealKat.length > 0 ? dataRealKat : [0],
+                                backgroundColor: '#E4002B',
+                                borderRadius: 6,
+                                barPercentage: 0.75,
+                                categoryPercentage: 0.7
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: { color: textColor, font: { weight: 'bold', size: 11 } }
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: (items) => {
+                                        const idx = items[0].dataIndex;
+                                        return activeCatDataset[idx] ? activeCatDataset[idx].name : '';
+                                    },
+                                    label: (ctx) => `${ctx.dataset.label}: ${formatRp(ctx.raw)}`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: textColor, font: { weight: 'bold', size: 10 } }
+                            },
+                            y: {
+                                grid: { color: gridColor },
+                                ticks: {
+                                    color: mutedTextColor,
+                                    font: { size: 10 },
+                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(1)}jt` : (val >= 1000 ? `Rp ${(val/1000).toFixed(0)}rb` : `Rp ${val}`)
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        }
 
         // ----------------------------------------------------
         // ROUTING BERBASIS HASH URL & SIDEBAR
@@ -1326,10 +2069,14 @@
 
         function handleRouting() {
             if (!currentUser) return;
-            const hash = window.location.hash.toLowerCase() || '#rekam';
+            // Default landing page setelah login adalah #dashboard
+            const hash = window.location.hash.toLowerCase() || '#dashboard';
 
-            viewRekam.classList.add('hidden'); viewPerencanaan.classList.add('hidden'); 
-            viewRencanaPengeluaran.classList.add('hidden'); viewPengaturan.classList.add('hidden');
+            viewDashboard.classList.add('hidden');
+            viewRekam.classList.add('hidden'); 
+            viewPerencanaan.classList.add('hidden'); 
+            viewRencanaPengeluaran.classList.add('hidden'); 
+            viewPengaturan.classList.add('hidden');
 
             navBtns.forEach(btn => {
                 btn.className = "w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn";
@@ -1352,21 +2099,22 @@
                 case '#rencana':
                     viewRencanaPengeluaran.classList.remove('hidden'); activateButton('nav-rencana'); loadRencanaPengeluaranData(); break;
                 case '#pengaturan':
-                    viewPengaturan.classList.remove('hidden'); activateButton('nav-pengaturan'); renderUIKategoriKustom(); break;
-                case '#dashboard': case '#report':
-                    viewRekam.classList.remove('hidden'); activateButton('nav-' + hash.substring(1));
-                    const menuName = hash === '#report' ? 'Laporan' : 'Dashboard';
-                    showToast(`Menu ${menuName} akan segera hadir!`, 'success');
-                    window.location.hash = '#rekam'; break;
-                case '#rekam': default:
+                    viewPengaturan.classList.remove('hidden'); activateButton('nav-pengaturan'); renderUIKategoriKustom(); renderUIGrupKustom(); break;
+                case '#rekam':
                     viewRekam.classList.remove('hidden'); activateButton('nav-rekam'); break;
+                case '#report':
+                    viewDashboard.classList.remove('hidden'); activateButton('nav-dashboard');
+                    showToast(`Menu Laporan akan segera hadir!`, 'success');
+                    window.location.hash = '#dashboard'; break;
+                case '#dashboard': default:
+                    viewDashboard.classList.remove('hidden'); activateButton('nav-dashboard'); renderDashboardCharts(); break;
             }
             if (window.innerWidth < 768 && !sidebar.classList.contains('-translate-x-full')) toggleSidebar();
         }
         window.addEventListener('hashchange', handleRouting);
 
         // ----------------------------------------------------
-        // LOGIKA KATEGORI & PENGATURAN
+        // LOGIKA KATEGORI, GRUP & PENGATURAN
         // ----------------------------------------------------
         async function loadSettings() {
             if (!currentUser) return;
@@ -1374,23 +2122,30 @@
                 const docRef = doc(db, 'users', currentUser.uid, 'settings', 'kategori');
                 const docSnap = await getDoc(docRef);
                 if (docSnap.exists()) {
-                    kategoriData = docSnap.data();
-                    if(!kategoriData.pengeluaran || kategoriData.pengeluaran.length === 0) kategoriData.pengeluaran = [...defaultPengeluaran];
-                    if(!kategoriData.pemasukan || kategoriData.pemasukan.length === 0) kategoriData.pemasukan = [...defaultPemasukan];
+                    const data = docSnap.data();
+                    kategoriData.pengeluaran = (data.pengeluaran && data.pengeluaran.length > 0) ? data.pengeluaran : [...defaultPengeluaran];
+                    kategoriData.pemasukan = (data.pemasukan && data.pemasukan.length > 0) ? data.pemasukan : [...defaultPemasukan];
+                    if (data.groups && Object.keys(data.groups).length > 0) {
+                        groupMapping = { ...data.groups };
+                    } else {
+                        groupMapping = { ...defaultGroupMapping };
+                    }
+                    kategoriData.groups = { ...groupMapping };
                 } else {
-                    kategoriData = { pengeluaran: [...defaultPengeluaran], pemasukan: [...defaultPemasukan] };
+                    groupMapping = { ...defaultGroupMapping };
+                    kategoriData = { pengeluaran: [...defaultPengeluaran], pemasukan: [...defaultPemasukan], groups: { ...groupMapping } };
                     await setDoc(docRef, kategoriData);
                 }
 
-                // Injeksi Pengurangan Khusus jika terhapus
                 if (!kategoriData.pengeluaran.includes("Pengurangan Khusus")) kategoriData.pengeluaran.unshift("Pengurangan Khusus");
 
-                // Urutkan kategori yang di-load dari Firestore
                 sortKategoriArray(kategoriData.pengeluaran);
                 sortKategoriArray(kategoriData.pemasukan);
 
+                populateGroupDropdown();
                 renderDropdownKategori();
                 renderUIKategoriKustom();
+                renderUIGrupKustom();
                 await loadPerencanaanSettings();
             } catch (error) { console.log("Error loading settings:", error); }
         }
@@ -1398,14 +2153,20 @@
         async function saveSettings() {
             if (!currentUser) return;
             try {
+                kategoriData.groups = { ...groupMapping };
                 await setDoc(doc(db, 'users', currentUser.uid, 'settings', 'kategori'), kategoriData);
-                renderDropdownKategori(); renderUIKategoriKustom();
+                populateGroupDropdown();
+                renderDropdownKategori(); 
+                renderUIKategoriKustom();
+                renderUIGrupKustom();
+                renderRencanaPengeluaranTable();
+                renderDashboardCharts();
             } catch (error) { showToast("Gagal menyimpan pengaturan", "error"); }
         }
 
         function renderDropdownKategori() {
-            kategoriOptions.innerHTML = ''; // Update the datalist options
-            inputKategori.value = ''; // Reset form input
+            kategoriOptions.innerHTML = '';
+            inputKategori.value = '';
             const dataToRender = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
             if (dataToRender && dataToRender.length > 0) {
                 dataToRender.forEach(item => {
@@ -1430,11 +2191,18 @@
         tabPengeluaran.addEventListener('click', () => setModeTransaksi(true));
         tabPemasukan.addEventListener('click', () => setModeTransaksi(false));
 
-        let isEditingCategory = false; let editingCategoryIndex = null;
+        // --- KELOLA KATEGORI (KODIFIKASI OTOMATIS + BISA DIATUR SENDIRI) ---
+        let isEditingCategory = false; 
+        let editingCategoryIndex = null;
+
         function resetKategoriForm() {
-            isEditingCategory = false; editingCategoryIndex = null; inputKategoriBaru.value = '';
-            btnCancelEditKategori.classList.add('hidden'); btnSubmitKategori.innerText = "Tambah";
+            isEditingCategory = false; 
+            editingCategoryIndex = null; 
+            inputKategoriBaru.value = '';
+            btnCancelEditKategori.classList.add('hidden'); 
+            btnSubmitKategori.innerText = "Tambah";
             btnSubmitKategori.className = "bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md text-sm whitespace-nowrap shrink-0";
+            updateAutoCodeInput();
         }
         btnCancelEditKategori.addEventListener('click', resetKategoriForm);
 
@@ -1443,13 +2211,16 @@
             if (isSettingsPengeluaran) {
                 setTabPengeluaran.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-run-red text-run-white shadow-sm transition-all";
                 setTabPemasukan.className = "flex-1 py-2 text-xs font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
-                selectGroupKategori.classList.remove('hidden'); // Munculkan dropdown Grup untuk pengeluaran
+                selectGroupKategori.classList.remove('hidden');
+                wrapperKodeKategori.classList.remove('hidden');
             } else {
                 setTabPemasukan.className = "flex-1 py-2 text-xs font-bold rounded-xl bg-run-purple dark:bg-gray-600 text-run-white shadow-sm transition-all";
                 setTabPengeluaran.className = "flex-1 py-2 text-xs font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
-                selectGroupKategori.classList.add('hidden'); // Sembunyikan dropdown untuk pemasukan
+                selectGroupKategori.classList.add('hidden');
+                wrapperKodeKategori.classList.add('hidden');
             }
-            resetKategoriForm(); renderUIKategoriKustom();
+            resetKategoriForm(); 
+            renderUIKategoriKustom();
         }
         setTabPengeluaran.addEventListener('click', () => setModePengaturanKategori(true));
         setTabPemasukan.addEventListener('click', () => setModePengaturanKategori(false));
@@ -1462,16 +2233,20 @@
                 emptyKategoriKustom.classList.add('hidden');
                 dataTarget.forEach((item, index) => {
                     const isSpecial = (item === "Pengurangan Khusus");
+                    const groupBadge = isSettingsPengeluaran && !isSpecial ? getCategoryGroup(item) : '';
                     const li = document.createElement('li');
                     li.className = "flex justify-between items-center bg-run-white dark:bg-dark-card p-2.5 rounded-lg border border-run-purple/5 dark:border-white/5 transition-colors duration-300";
                     li.innerHTML = `
-                        <span class="text-sm font-bold text-run-purple dark:text-gray-200 truncate pr-2">${item}</span>
+                        <div class="flex items-center gap-2 min-w-0 pr-2">
+                            <span class="text-sm font-bold text-run-purple dark:text-gray-200 truncate">${item}</span>
+                            ${groupBadge ? `<span class="text-[10px] font-bold bg-run-purple/10 dark:bg-white/10 text-run-purple/70 dark:text-gray-300 px-2 py-0.5 rounded-md shrink-0">${groupBadge}</span>` : ''}
+                        </div>
                         <div class="flex items-center gap-1 shrink-0">
                             ${!isSpecial ? `
-                            <button onclick="window.editKategori(${index})" class="text-run-purple dark:text-gray-300 hover:bg-run-purple/10 dark:hover:bg-white/10 p-1.5 rounded-md transition">
+                            <button onclick="window.editKategori(${index})" class="text-run-purple dark:text-gray-300 hover:bg-run-purple/10 dark:hover:bg-white/10 p-1.5 rounded-md transition" title="Edit Kategori & Kode">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
                             </button>
-                            <button onclick="window.hapusKategoriKustom(${index})" class="text-run-red dark:text-[#ff6b84] hover:bg-run-red/10 dark:hover:bg-red-500/20 p-1.5 rounded-md transition">
+                            <button onclick="window.hapusKategoriKustom(${index})" class="text-run-red dark:text-[#ff6b84] hover:bg-run-red/10 dark:hover:bg-red-500/20 p-1.5 rounded-md transition" title="Hapus Kategori">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                             </button>` : `<span class="text-[10px] uppercase font-bold text-run-purple/40 dark:text-gray-500 px-2 tracking-widest">Sistem</span>`}
                         </div>`;
@@ -1488,53 +2263,37 @@
             const arr = isSettingsPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
             let finalVal = val;
 
-            // Logika Auto-Numbering Khusus Pengeluaran
             if (isSettingsPengeluaran) {
                 const prefix = parseInt(selectGroupKategori.value);
-                
-                if (isEditingCategory) {
-                    let oldVal = arr[editingCategoryIndex];
-                    let oldMatch = oldVal.match(/^(\d+)\s+-\s+(.*)$/);
-                    // Jika mengedit dan grup-nya tetap SAMA, tidak perlu generate nomor baru
-                    if (oldMatch && Math.floor(parseInt(oldMatch[1]) / 10) === prefix) {
-                        finalVal = `${oldMatch[1]} - ${val}`;
-                    } else {
-                        // Jika grup diubah / kategori tidak punya nomor, Generate Nomor Baru di Grup Tersebut
-                        let nextNum = prefix * 10 + 1;
-                        let existingNums = arr.map(c => {
-                            let m = c.match(/^(\d+)/);
-                            return m ? parseInt(m[1]) : 0;
-                        }).filter(n => Math.floor(n / 10) === prefix);
-                        
-                        if(existingNums.length > 0) nextNum = Math.max(...existingNums) + 1;
-                        finalVal = `${nextNum} - ${val}`;
-                    }
-                } else {
-                    // Jika Menambah Kategori Baru
-                    let nextNum = prefix * 10 + 1;
-                    let existingNums = arr.map(c => {
-                        let m = c.match(/^(\d+)/);
-                        return m ? parseInt(m[1]) : 0;
-                    }).filter(n => Math.floor(n / 10) === prefix);
-                    
-                    if(existingNums.length > 0) nextNum = Math.max(...existingNums) + 1;
-                    finalVal = `${nextNum} - ${val}`;
+                let customCode = parseInt(inputKodeKategori.value);
+                if (isNaN(customCode) || customCode <= 0) {
+                    customCode = getNextCodeForGroup(prefix);
                 }
+
+                // Cek bentrok nomor kode dengan kategori lain
+                const codeConflict = arr.some((c, idx) => {
+                    if (isEditingCategory && idx === editingCategoryIndex) return false;
+                    const m = c.match(/^(\d+)/);
+                    return m && parseInt(m[1]) === customCode;
+                });
+                if (codeConflict) {
+                    return showToast(`Kode ${customCode} sudah dipakai kategori lain!`, "error");
+                }
+
+                finalVal = `${customCode} - ${val}`;
             }
 
             if(isEditingCategory) {
                 if(arr.includes(finalVal) && finalVal !== arr[editingCategoryIndex]) return showToast("Nama Kategori sudah digunakan", "error");
                 arr[editingCategoryIndex] = finalVal; 
-                showToast("Kategori diperbarui");
+                showToast("Kategori & kode diperbarui");
             } else {
                 if(arr.includes(finalVal)) return showToast("Kategori sudah ada", "error");
                 arr.push(finalVal); 
                 showToast("Kategori ditambahkan");
             }
             
-            // LAKUKAN SORTING OTOMATIS SETELAH DITAMBAHKAN/DIEDIT
             sortKategoriArray(arr);
-
             resetKategoriForm(); 
             saveSettings();
         });
@@ -1543,13 +2302,14 @@
             const arr = isSettingsPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
             let currentVal = arr[index];
             
-            // Ekstrak nama asli dan Set Dropdown ke grup yang sesuai
             if (isSettingsPengeluaran) {
                 let match = currentVal.match(/^(\d+)\s+-\s+(.*)$/);
                 if (match) {
-                    let prefix = Math.floor(parseInt(match[1]) / 10);
-                    selectGroupKategori.value = prefix;
-                    inputKategoriBaru.value = match[2]; // Isi kolom text hanya dengan namanya saja
+                    let codeNum = parseInt(match[1]);
+                    let prefix = Math.floor(codeNum / 10);
+                    if (groupMapping[prefix]) selectGroupKategori.value = prefix;
+                    inputKodeKategori.value = codeNum;
+                    inputKategoriBaru.value = match[2];
                 } else {
                     inputKategoriBaru.value = currentVal;
                 }
@@ -1570,7 +2330,99 @@
             else kategoriData.pemasukan.splice(index, 1);
             
             if (isEditingCategory && editingCategoryIndex === index) resetKategoriForm();
-            showToast("Kategori dihapus"); saveSettings();
+            showToast("Kategori dihapus"); 
+            saveSettings();
+        };
+
+        // --- KELOLA GRUP KATEGORI (INDUK & AWALAN KODE) ---
+        let isEditingGroup = false;
+        let editingGroupKey = null;
+
+        function resetGrupForm() {
+            isEditingGroup = false;
+            editingGroupKey = null;
+            inputNamaGrup.value = '';
+            inputKodeGrup.value = getNextGroupPrefix();
+            btnCancelEditGrup.classList.add('hidden');
+            btnSubmitGrup.innerText = "Tambah Grup";
+            btnSubmitGrup.className = "bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md text-sm whitespace-nowrap shrink-0";
+        }
+        btnCancelEditGrup.addEventListener('click', resetGrupForm);
+
+        function renderUIGrupKustom() {
+            if (!listGrupKustom) return;
+            listGrupKustom.innerHTML = '';
+            const sortedKeys = Object.keys(groupMapping).sort((a, b) => parseInt(a) - parseInt(b));
+            sortedKeys.forEach(key => {
+                const li = document.createElement('li');
+                li.className = "flex justify-between items-center bg-run-white dark:bg-dark-card p-2.5 rounded-lg border border-run-purple/5 dark:border-white/5";
+                li.innerHTML = `
+                    <div class="flex items-center gap-2 min-w-0 pr-2">
+                        <span class="text-xs font-extrabold bg-run-purple text-run-white px-2 py-0.5 rounded-md shrink-0">${key}X</span>
+                        <span class="text-xs font-bold text-run-purple dark:text-gray-200 truncate">${groupMapping[key]}</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button onclick="window.editGrup('${key}')" class="text-run-purple dark:text-gray-300 hover:bg-run-purple/10 dark:hover:bg-white/10 p-1.5 rounded-md transition" title="Edit Grup">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                        </button>
+                        <button onclick="window.hapusGrup('${key}')" class="text-run-red dark:text-[#ff6b84] hover:bg-run-red/10 dark:hover:bg-red-500/20 p-1.5 rounded-md transition" title="Hapus Grup">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                `;
+                listGrupKustom.appendChild(li);
+            });
+            if (!isEditingGroup) {
+                inputKodeGrup.value = getNextGroupPrefix();
+            }
+        }
+
+        formTambahGrup.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const prefix = parseInt(inputKodeGrup.value);
+            const nama = inputNamaGrup.value.trim();
+            if (isNaN(prefix) || prefix <= 0 || !nama) return;
+
+            if (isEditingGroup) {
+                if (prefix !== parseInt(editingGroupKey) && groupMapping[prefix]) {
+                    return showToast(`Awalan kode ${prefix} sudah digunakan grup lain!`, "error");
+                }
+                if (prefix !== parseInt(editingGroupKey)) {
+                    delete groupMapping[editingGroupKey];
+                }
+                groupMapping[prefix] = nama;
+                showToast("Grup kategori diperbarui");
+            } else {
+                if (groupMapping[prefix]) {
+                    return showToast(`Awalan kode ${prefix} sudah digunakan grup lain!`, "error");
+                }
+                groupMapping[prefix] = nama;
+                showToast("Grup kategori ditambahkan");
+            }
+
+            resetGrupForm();
+            saveSettings();
+        });
+
+        window.editGrup = (key) => {
+            isEditingGroup = true;
+            editingGroupKey = key;
+            inputKodeGrup.value = key;
+            inputNamaGrup.value = groupMapping[key];
+            btnCancelEditGrup.classList.remove('hidden');
+            btnSubmitGrup.innerText = "Simpan";
+            btnSubmitGrup.className = "bg-run-red hover:bg-[#c40024] text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md shadow-run-red/30 text-sm whitespace-nowrap shrink-0";
+            inputNamaGrup.focus();
+        };
+
+        window.hapusGrup = (key) => {
+            if (Object.keys(groupMapping).length <= 1) {
+                return showToast("Minimal harus menyisakan 1 grup kategori", "error");
+            }
+            delete groupMapping[key];
+            if (isEditingGroup && editingGroupKey === key) resetGrupForm();
+            showToast("Grup kategori dihapus");
+            saveSettings();
         };
 
         window.eksporKeCSV = () => {
@@ -1595,7 +2447,11 @@
         };
         document.head.insertAdjacentHTML('beforeend', `<link rel="manifest" href="data:application/manifest+json;charset=utf-8,${encodeURIComponent(JSON.stringify(manifest))}">`);
 
-        setModeTransaksi(true); setModePengaturanKategori(true); setTanggalHariIni();
+        populateGroupDropdown();
+        setModeTransaksi(true); 
+        setModePengaturanKategori(true); 
+        setTanggalHariIni();
+        renderDompetInputs();
 
         function parseRupiahInput(val) { if(!val) return 0; return parseFloat(val.toString().replace(/\./g, '').replace(',', '.')) || 0; }
         function formatRp(num) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0); }
@@ -1639,7 +2495,6 @@
             currentEditId = null; formTransaksi.reset(); setModeTransaksi(true); setTanggalHariIni();
             formTitle.innerText = "Tambah Transaksi Baru"; textSubmitForm.innerText = "Simpan Transaksi";
             btnCancelEdit.classList.add('hidden'); formTransaksi.classList.remove('ring-4', 'ring-run-purple/20', 'dark:ring-white/10');
-            // Fokus otomatis ke input Jumlah agar flow pencatatan cepat
             setTimeout(() => { inputJumlah.focus(); }, 50);
         }
         btnCancelEdit.addEventListener('click', resetFormState);
@@ -1649,13 +2504,20 @@
             if (user) {
                 currentUser = user; viewLogin.classList.add('hidden'); viewApp.classList.remove('hidden');
                 userGreeting.innerText = `Halo, ${user.displayName || (user.isAnonymous ? "Tamu" : "Pengguna")}`;
-                showToast(`Selamat datang!`); loadSettings(); loadDataTransaksi(); handleRouting(); 
+                showToast(`Selamat datang!`); 
+                loadSettings(); 
+                loadDompetFromFirestore();
+                loadDataTransaksi(); 
+                if (!window.location.hash) window.location.hash = '#dashboard';
+                handleRouting(); 
             } else {
                 currentUser = null; viewApp.classList.add('hidden'); viewLogin.classList.remove('hidden');
                 if (unsubscribeSnapshot) unsubscribeSnapshot(); 
                 if (unsubscribePerencanaanGlobal) unsubscribePerencanaanGlobal();
                 if (unsubscribeRencanaPengeluaran) unsubscribeRencanaPengeluaran();
                 if (unsubscribeRencanaPlan) unsubscribeRencanaPlan();
+                if (unsubscribeDashPlan) unsubscribeDashPlan();
+                if (unsubscribeDashRencana) unsubscribeDashRencana();
                 transaksiData = []; renderUI();
             }
         });
@@ -1675,7 +2537,8 @@
                     return b.createdAt - a.createdAt;
                 });
                 renderUI();
-                renderRencanaPengeluaranTable(); // Sync Realisasi Rencana Pengeluaran on tx update
+                renderRencanaPengeluaranTable();
+                renderDashboardCharts();
             }, (error) => { showToast("Gagal memuat data", 'error'); });
         }
 
@@ -1688,12 +2551,10 @@
                 const jumlahFloat = parseRupiahInput(inputJumlah.value);
                 if (isNaN(jumlahFloat) || jumlahFloat <= 0) { showToast("Jumlah tidak valid", 'error'); throw new Error("Invalid Input"); }
                 
-                // VALIDASI KATEGORI
                 let catValue = inputKategori.value.trim();
                 const validCats = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
                 
                 if (!validCats.includes(catValue)) {
-                    // Upaya terakhir untuk Autocomplete jika user langsung klik Simpan sebelum enter
                     const match = validCats.find(c => c.toLowerCase().startsWith(catValue.toLowerCase()));
                     if (match) {
                         catValue = match;
@@ -1701,7 +2562,7 @@
                     } else {
                         showToast("Kategori tidak valid/tidak ditemukan. Pilih dari daftar.", 'error');
                         btnSubmit.disabled = false; textSubmitForm.innerText = currentEditId ? "Update Transaksi" : "Simpan Transaksi";
-                        return; // Stop submission
+                        return;
                     }
                 }
 
