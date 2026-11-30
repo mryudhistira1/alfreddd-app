@@ -335,32 +335,48 @@
                                 </div>
                             </div>
 
-                            <!-- FITUR DOMPET / SUMBER DANA -->
+                            <!-- FITUR DOMPET / SUMBER DANA (COLLAPSIBLE) -->
                             <div class="mb-6 bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
-                                <div class="flex items-center justify-between mb-3 pb-3 border-b border-run-purple/10 dark:border-white/5">
-                                    <div>
-                                        <h4 class="text-xs font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Dompet & Sumber Dana</h4>
-                                        <p class="text-[10px] text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Total saldo dompet harus sesuai dengan sisa anggaran</p>
+                                <button type="button" id="btn-toggle-dompet" class="w-full flex items-center justify-between gap-3 text-left group focus:outline-none">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-9 h-9 rounded-xl bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h4 class="text-xs font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Dompet & Sumber Dana</h4>
+                                            <p id="dompet-header-badge" class="text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate">Rp 0 • Sesuai anggaran</p>
+                                        </div>
                                     </div>
-                                    <button type="button" id="btn-save-dompet" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-[11px] font-bold py-1.5 px-3 rounded-xl transition shadow-sm shrink-0">
-                                        Simpan
-                                    </button>
-                                </div>
+                                    <div class="flex items-center gap-1.5 bg-run-purple/5 dark:bg-dark-input group-hover:bg-run-purple/10 dark:group-hover:bg-white/10 text-run-purple dark:text-gray-200 px-3 py-1.5 rounded-xl transition shrink-0">
+                                        <span id="dompet-toggle-text" class="text-[11px] font-bold">Buka</span>
+                                        <svg id="dompet-chevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                                    </div>
+                                </button>
 
-                                <!-- Ringkasan Total Dompet & Status Kesesuaian -->
-                                <div class="bg-run-purple/5 dark:bg-dark-input rounded-2xl p-3.5 mb-3">
-                                    <div class="flex justify-between items-center">
-                                        <span class="text-xs font-bold text-run-purple/70 dark:text-gray-300">Total Saldo Dompet:</span>
-                                        <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white">Rp 0</span>
+                                <!-- Konten Dompet yang Dapat Dibuka / Tutup -->
+                                <div id="dompet-collapsible-content" class="hidden mt-3 pt-3 border-t border-run-purple/10 dark:border-white/5">
+                                    <div class="flex items-center justify-between gap-2 mb-3">
+                                        <p class="text-[10px] text-run-purple/50 dark:text-gray-400 font-medium">Total saldo dompet harus sesuai dengan sisa anggaran</p>
+                                        <button type="button" id="btn-save-dompet" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-[11px] font-bold py-1.5 px-3 rounded-xl transition shadow-sm shrink-0">
+                                            Simpan
+                                        </button>
                                     </div>
-                                    <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-green-500/15 text-green-700 dark:text-green-400">
-                                        <!-- Dynamic Status / Warning -->
-                                    </div>
-                                </div>
 
-                                <!-- Daftar 10 Sumber Dana (Manual Input) -->
-                                <div id="dompet-inputs-grid" class="grid grid-cols-2 gap-2.5">
-                                    <!-- Dynamic Wallet Inputs -->
+                                    <!-- Ringkasan Total Dompet & Status Kesesuaian -->
+                                    <div class="bg-run-purple/5 dark:bg-dark-input rounded-2xl p-3.5 mb-3">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs font-bold text-run-purple/70 dark:text-gray-300">Total Saldo Dompet:</span>
+                                            <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white">Rp 0</span>
+                                        </div>
+                                        <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-green-500/15 text-green-700 dark:text-green-400">
+                                            <!-- Dynamic Status / Warning -->
+                                        </div>
+                                    </div>
+
+                                    <!-- Daftar 10 Sumber Dana (Manual Input) -->
+                                    <div id="dompet-inputs-grid" class="grid grid-cols-2 gap-2.5">
+                                        <!-- Dynamic Wallet Inputs -->
+                                    </div>
                                 </div>
                             </div>
 
@@ -610,7 +626,36 @@
                     <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100 mb-6">Pengaturan Aplikasi</h2>
                     
                     <div class="flex flex-col gap-8">
-                        <!-- Panel 1: Kategori Transaksi (Dengan Kodifikasi Otomatis & Dapat Diatur) -->
+                        <!-- Panel 1: Kelola Grup Kategori (Induk & Awalan Kode) -->
+                        <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
+                            <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                                <div class="w-10 h-10 bg-run-red/10 dark:bg-run-red/20 text-run-red dark:text-[#ff6b84] rounded-xl flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-run-purple dark:text-gray-200 uppercase tracking-widest">Kelola Grup Kategori (Induk Kode)</h3>
+                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Tambah, ubah awalan kode, atau hapus kelompok kategori pengeluaran</p>
+                                </div>
+                            </div>
+
+                            <form id="form-tambah-grup" class="flex flex-col sm:flex-row gap-3 mb-5">
+                                <div class="flex items-center bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl px-3 focus-within:border-run-red focus-within:bg-run-white dark:focus-within:bg-gray-800 transition w-full sm:w-40 shrink-0">
+                                    <span class="text-[10px] font-extrabold text-run-purple/50 dark:text-gray-400 uppercase mr-1.5">Awalan:</span>
+                                    <input type="number" id="input-kode-grup" min="1" max="99" required class="w-full bg-transparent py-2.5 text-sm font-extrabold text-run-purple dark:text-white outline-none text-center" placeholder="12">
+                                </div>
+                                <div class="flex flex-1 gap-2">
+                                    <input type="text" id="input-nama-grup" required class="flex-1 bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full" placeholder="Nama Grup (Cth: Kesehatan)...">
+                                    <button type="button" id="btn-cancel-edit-grup" class="hidden bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-2.5 px-4 rounded-xl transition text-sm shrink-0">Batal</button>
+                                    <button type="submit" id="btn-submit-grup" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md text-sm whitespace-nowrap shrink-0">Tambah Grup</button>
+                                </div>
+                            </form>
+
+                            <div class="bg-run-purple/5 dark:bg-dark-input rounded-xl border border-run-purple/10 dark:border-white/5 p-3 max-h-64 overflow-y-auto custom-scroll">
+                                <ul id="list-grup-kustom" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Kategori Transaksi (Dengan Kodifikasi Otomatis & Dapat Diatur) -->
                         <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
                             <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
                                 <div class="w-10 h-10 bg-run-purple/10 dark:bg-gray-700 text-run-purple dark:text-white rounded-xl flex items-center justify-center">
@@ -648,35 +693,6 @@
                             <div class="bg-run-purple/5 dark:bg-dark-input rounded-xl border border-run-purple/10 dark:border-white/5 p-3 max-h-96 overflow-y-auto custom-scroll">
                                 <ul id="list-kategori-kustom" class="space-y-2"></ul>
                                 <p id="empty-kategori-kustom" class="text-xs text-center text-run-purple/40 dark:text-gray-500 font-medium py-16">Belum ada kategori.</p>
-                            </div>
-                        </div>
-
-                        <!-- Panel 2: Kelola Grup Kategori (Induk & Awalan Kode) -->
-                        <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
-                            <div class="flex items-center gap-3 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
-                                <div class="w-10 h-10 bg-run-red/10 dark:bg-run-red/20 text-run-red dark:text-[#ff6b84] rounded-xl flex items-center justify-center">
-                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-bold text-run-purple dark:text-gray-200 uppercase tracking-widest">Kelola Grup Kategori (Induk Kode)</h3>
-                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 font-medium mt-0.5">Tambah, ubah awalan kode, atau hapus kelompok kategori pengeluaran</p>
-                                </div>
-                            </div>
-
-                            <form id="form-tambah-grup" class="flex flex-col sm:flex-row gap-3 mb-5">
-                                <div class="flex items-center bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl px-3 focus-within:border-run-red focus-within:bg-run-white dark:focus-within:bg-gray-800 transition w-full sm:w-40 shrink-0">
-                                    <span class="text-[10px] font-extrabold text-run-purple/50 dark:text-gray-400 uppercase mr-1.5">Awalan:</span>
-                                    <input type="number" id="input-kode-grup" min="1" max="99" required class="w-full bg-transparent py-2.5 text-sm font-extrabold text-run-purple dark:text-white outline-none text-center" placeholder="12">
-                                </div>
-                                <div class="flex flex-1 gap-2">
-                                    <input type="text" id="input-nama-grup" required class="flex-1 bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3 text-sm text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition w-full" placeholder="Nama Grup (Cth: Kesehatan)...">
-                                    <button type="button" id="btn-cancel-edit-grup" class="hidden bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-2.5 px-4 rounded-xl transition text-sm shrink-0">Batal</button>
-                                    <button type="submit" id="btn-submit-grup" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-2.5 px-6 rounded-xl transition shadow-md text-sm whitespace-nowrap shrink-0">Tambah Grup</button>
-                                </div>
-                            </form>
-
-                            <div class="bg-run-purple/5 dark:bg-dark-input rounded-xl border border-run-purple/10 dark:border-white/5 p-3 max-h-64 overflow-y-auto custom-scroll">
-                                <ul id="list-grup-kustom" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></ul>
                             </div>
                         </div>
 
@@ -895,27 +911,41 @@
         // ----------------------------------------------------
         // LOGIKA DOMPET / SUMBER DANA (REKAM HARIAN)
         // ----------------------------------------------------
+        const btnToggleDompet = document.getElementById('btn-toggle-dompet');
+        const dompetCollapsibleContent = document.getElementById('dompet-collapsible-content');
+        const dompetChevron = document.getElementById('dompet-chevron');
+        const dompetToggleText = document.getElementById('dompet-toggle-text');
+
+        if (btnToggleDompet && dompetCollapsibleContent) {
+            btnToggleDompet.addEventListener('click', () => {
+                const isHidden = dompetCollapsibleContent.classList.toggle('hidden');
+                if (dompetChevron) dompetChevron.classList.toggle('rotate-180', !isHidden);
+                if (dompetToggleText) dompetToggleText.innerText = isHidden ? 'Buka' : 'Tutup';
+            });
+        }
+
+        // Render daftar input saldo untuk setiap dompet / sumber dana
         function renderDompetInputs() {
             const grid = document.getElementById('dompet-inputs-grid');
             if (!grid) return;
             grid.innerHTML = '';
 
-            walletList.forEach(wallet => {
-                const val = dompetBalances[wallet] || 0;
-                const div = document.createElement('div');
-                div.className = "bg-run-purple/5 dark:bg-dark-input rounded-xl p-2.5 border border-transparent focus-within:border-run-purple dark:focus-within:border-gray-500 transition";
-                div.innerHTML = `
-                    <label class="block text-[10px] font-bold text-run-purple/60 dark:text-gray-400 uppercase tracking-wider mb-1 truncate">${wallet}</label>
+            walletList.forEach(walletName => {
+                const currentVal = dompetBalances[walletName] || 0;
+                const wrapper = document.createElement('div');
+                wrapper.className = "bg-run-purple/5 dark:bg-dark-input rounded-xl p-2.5 border border-run-purple/10 dark:border-white/5 focus-within:border-run-purple dark:focus-within:border-gray-400 transition";
+                wrapper.innerHTML = `
+                    <label class="block text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-wide mb-1 truncate" title="${walletName}">${walletName}</label>
                     <div class="flex items-center gap-1">
                         <span class="text-[11px] font-bold text-run-purple/50 dark:text-gray-500">Rp</span>
-                        <input type="text" inputmode="decimal" data-wallet="${wallet}" value="${val ? formatNumberForInput(val) : ''}" placeholder="0" class="dompet-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none">
+                        <input type="text" inputmode="decimal" data-wallet="${walletName}" value="${currentVal ? formatNumberForInput(currentVal) : ''}" placeholder="0" class="dompet-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none">
                     </div>
                 `;
-                grid.appendChild(div);
+                grid.appendChild(wrapper);
             });
 
             document.querySelectorAll('.dompet-input').forEach(input => {
-                input.addEventListener('input', function() {
+                input.addEventListener('input', function () {
                     let val = this.value.replace(/[^0-9,]/g, '');
                     const parts = val.split(',');
                     if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
@@ -926,11 +956,10 @@
                     dompetBalances[walletName] = parseRupiahInput(this.value);
                     updateDompetValidationUI();
 
-                    // Auto-save debounce ke Firestore
                     clearTimeout(dompetAutoSaveTimer);
                     dompetAutoSaveTimer = setTimeout(() => {
                         saveDompetToFirestore(true);
-                    }, 1000);
+                    }, 1200);
                 });
             });
 
@@ -940,6 +969,7 @@
         function updateDompetValidationUI() {
             const totalDisplay = document.getElementById('dompet-total-display');
             const statusAlert = document.getElementById('dompet-status-alert');
+            const headerBadge = document.getElementById('dompet-header-badge');
             if (!totalDisplay || !statusAlert) return;
 
             let totalDompet = 0;
@@ -954,6 +984,10 @@
             const selisih = roundedDompet - roundedSisa;
 
             if (selisih === 0) {
+                if (headerBadge) {
+                    headerBadge.className = "text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate";
+                    headerBadge.innerText = `${formatRp(totalDompet)} • Sesuai anggaran`;
+                }
                 statusAlert.className = "mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-green-500/15 text-green-700 dark:text-green-400";
                 statusAlert.innerHTML = `
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
@@ -961,6 +995,10 @@
                 `;
             } else {
                 const tanda = selisih > 0 ? '+' : '-';
+                if (headerBadge) {
+                    headerBadge.className = "text-[11px] font-bold text-run-red dark:text-[#ff6b84] mt-0.5 truncate";
+                    headerBadge.innerText = `${formatRp(totalDompet)} • Selisih ${tanda}${formatRp(Math.abs(selisih))}`;
+                }
                 statusAlert.className = "mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-run-red/15 text-run-red dark:text-[#ff6b84] border border-run-red/20";
                 statusAlert.innerHTML = `
                     <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
