@@ -418,8 +418,8 @@
                                 
                                 <div class="flex flex-col sm:flex-row gap-4 mb-6">
                                     <div class="w-full sm:w-2/3">
-                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Nama Transaksi</label>
-                                        <input type="text" id="keterangan" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red dark:focus:border-run-red outline-none transition" placeholder="Cth: Makan Siang, Bensin">
+                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Nama Transaksi <span class="text-[10px] font-normal text-run-purple/50 dark:text-gray-400 normal-case">(Opsional)</span></label>
+                                        <input type="text" id="keterangan" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red dark:focus:border-run-red outline-none transition" placeholder="Kosong = otomatis nama kategori">
                                     </div>
                                     <div class="w-full sm:w-1/3">
                                         <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Tanggal</label>
@@ -596,7 +596,16 @@
                     <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden transition-colors duration-300">
                         <div class="p-5 border-b border-run-purple/10 dark:border-white/5 bg-run-purple/5 dark:bg-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
                             <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Detail Kategori Pengeluaran</h3>
-                            <button id="btn-save-rencana" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap">Simpan Rencana</button>
+                            <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
+                                <button type="button" id="btn-copy-prev-rencana" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                    <span>Gunakan Rencana Bulan Lalu</span>
+                                </button>
+                                <button type="button" id="btn-save-rencana" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                    <span>Simpan Rencana</span>
+                                </button>
+                            </div>
                         </div>
                         
                         <div class="overflow-x-auto">
@@ -1531,6 +1540,80 @@
             loadRencanaPengeluaranData();
         });
 
+        // Helper menghitung string bulan sebelumnya (misal "2027-01" -> "2026-12")
+        function getPreviousMonth(monthStr) {
+            const [yearStr, monStr] = monthStr.split('-');
+            let year = parseInt(yearStr, 10);
+            let month = parseInt(monStr, 10);
+            if (month === 1) {
+                year -= 1;
+                month = 12;
+            } else {
+                month -= 1;
+            }
+            return `${year}-${String(month).padStart(2, '0')}`;
+        }
+
+        // Helper format label bulan Indonesia (misal "2026-12" -> "Desember 2026")
+        function formatMonthYearID(monthStr) {
+            const [yearStr, monStr] = monthStr.split('-');
+            const dateObj = new Date(parseInt(yearStr, 10), parseInt(monStr, 10) - 1, 1);
+            return new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(dateObj);
+        }
+
+        // Tombol menggunakan rencana pengeluaran bulan lalu untuk semua kategori bulan ini
+        const btnCopyPrevRencana = document.getElementById('btn-copy-prev-rencana');
+        if (btnCopyPrevRencana) {
+            btnCopyPrevRencana.addEventListener('click', async () => {
+                if (!currentUser || !rencanaPengeluaranMonth) return;
+                const prevMonth = getPreviousMonth(rencanaPengeluaranMonth);
+                const prevMonthLabel = formatMonthYearID(prevMonth);
+                const labelSpan = btnCopyPrevRencana.querySelector('span');
+                const originalLabel = labelSpan ? labelSpan.innerText : 'Gunakan Rencana Bulan Lalu';
+
+                btnCopyPrevRencana.disabled = true;
+                if (labelSpan) labelSpan.innerText = 'Memuat...';
+
+                try {
+                    const prevDocRef = doc(db, 'users', currentUser.uid, 'rencana_pengeluaran', prevMonth);
+                    const prevDocSnap = await getDoc(prevDocRef);
+
+                    if (!prevDocSnap.exists()) {
+                        showToast(`Rencana pengeluaran bulan lalu (${prevMonthLabel}) belum tersedia.`, 'error');
+                        return;
+                    }
+
+                    const prevData = prevDocSnap.data() || {};
+                    const allExpenseCats = (kategoriData.pengeluaran || []).filter(k => k !== "Pengurangan Khusus");
+                    let hasNonZeroValue = false;
+
+                    const copiedData = {};
+                    allExpenseCats.forEach(kat => {
+                        const prevItem = prevData[kat];
+                        const qty = prevItem ? (Number(prevItem.jumlah) || 0) : 0;
+                        const price = prevItem ? (Number(prevItem.harga) || 0) : 0;
+                        if (qty > 0 || price > 0) hasNonZeroValue = true;
+                        copiedData[kat] = { jumlah: qty, harga: price };
+                    });
+
+                    if (!hasNonZeroValue) {
+                        showToast(`Rencana pengeluaran bulan lalu (${prevMonthLabel}) masih kosong.`, 'error');
+                        return;
+                    }
+
+                    rencanaPengeluaranData = copiedData;
+                    renderRencanaPengeluaranTable();
+                    showToast(`Rencana ${prevMonthLabel} diterapkan! Klik "Simpan Rencana" setelah menyesuaikan.`);
+                } catch (error) {
+                    console.error("Gagal menyalin rencana bulan lalu:", error);
+                    showToast("Gagal memuat rencana bulan lalu", "error");
+                } finally {
+                    btnCopyPrevRencana.disabled = false;
+                    if (labelSpan) labelSpan.innerText = originalLabel;
+                }
+            });
+        }
+
         function getCategoryGroup(catName) {
             let match = catName.match(/^(\d+)/);
             if (match) {
@@ -1574,7 +1657,8 @@
 
         document.getElementById('btn-save-rencana').addEventListener('click', async () => {
             const btn = document.getElementById('btn-save-rencana');
-            btn.innerText = "Menyimpan...";
+            const labelSpan = btn.querySelector('span');
+            if (labelSpan) labelSpan.innerText = "Menyimpan...";
             btn.disabled = true;
             try {
                 await setDoc(doc(db, 'users', currentUser.uid, 'rencana_pengeluaran', rencanaPengeluaranMonth), rencanaPengeluaranData);
@@ -1582,7 +1666,7 @@
             } catch (error) {
                 showToast("Gagal menyimpan rencana", "error");
             } finally {
-                btn.innerText = "Simpan Rencana";
+                if (labelSpan) labelSpan.innerText = "Simpan Rencana";
                 btn.disabled = false;
             }
         });
@@ -2610,8 +2694,15 @@
                     }
                 }
 
+                // Jika nama transaksi tidak diisi, gunakan nama kategori tanpa awalan kodifikasi
+                let keteranganValue = inputKeterangan.value.trim();
+                if (!keteranganValue) {
+                    keteranganValue = catValue.replace(/^\d+\s*-\s*/, '').trim();
+                    inputKeterangan.value = keteranganValue;
+                }
+
                 const dataSimpan = {
-                    keterangan: inputKeterangan.value, jumlah: jumlahFloat,
+                    keterangan: keteranganValue, jumlah: jumlahFloat,
                     jenis: isPengeluaran ? 'pengeluaran' : 'pemasukan',
                     kategori: catValue, tanggal: inputTanggal.value,
                     createdAt: currentEditId ? undefined : Date.now() 
