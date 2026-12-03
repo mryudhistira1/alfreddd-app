@@ -145,6 +145,40 @@
                     <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     Laporan
                 </a>
+
+                <!-- MENU INVESTASI (DROPDOWN SUB-MENU TERKUNCI) -->
+                <div class="space-y-1">
+                    <button type="button" id="nav-investasi-toggle" class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition">
+                        <span class="flex items-center gap-3">
+                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            Investasi
+                        </span>
+                        <svg id="investasi-chevron" class="w-4 h-4 opacity-70 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                    </button>
+                    <div id="submenu-investasi" class="hidden pl-4 pr-1 py-1 space-y-1">
+                        <button type="button" data-invest-sub="Reksadana" class="investasi-sub-btn w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
+                            <span>Reksadana</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </button>
+                        <button type="button" data-invest-sub="Saham" class="investasi-sub-btn w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
+                            <span>Saham</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </button>
+                        <button type="button" data-invest-sub="Emas" class="investasi-sub-btn w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
+                            <span>Emas</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </button>
+                        <button type="button" data-invest-sub="Bitcoin" class="investasi-sub-btn w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
+                            <span>Bitcoin</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </button>
+                        <button type="button" data-invest-sub="Crypto Futures" class="investasi-sub-btn w-full flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
+                            <span>Crypto Futures</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
                 <a href="#pengaturan" id="nav-pengaturan" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
                     <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     Pengaturan
@@ -653,72 +687,15 @@
                 </div>
 
                 <!-- ========================================== -->
-                <!-- TAMPILAN: LAPORAN                          -->
+                <!-- TAMPILAN: LAPORAN (RESET PLACEHOLDER)      -->
                 <!-- ========================================== -->
                 <div id="view-report" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
-                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                        <div>
-                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Laporan Keuangan</h2>
-                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Rekapitulasi arus kas, distribusi pengeluaran per kategori, dan detail riwayat</p>
+                    <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 rounded-3xl p-12 md:p-20 text-center shadow-sm flex flex-col items-center justify-center min-h-[60vh] transition-colors duration-300">
+                        <div class="w-16 h-16 rounded-2xl bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 flex items-center justify-center mb-5">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-                            <div class="flex items-center gap-2 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
-                                <label class="text-xs font-bold text-run-purple dark:text-gray-200 px-2">Bulan:</label>
-                                <input type="month" id="report-periode" class="bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-3 rounded-xl outline-none focus:border-run-purple cursor-pointer">
-                            </div>
-                            <button onclick="window.eksporKeCSV()" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2.5 px-4 rounded-2xl transition shadow-sm flex items-center gap-1.5">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                                Ekspor CSV
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Ringkasan Laporan -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Total Pemasukan Tambahan</p>
-                            <h3 id="report-total-in" class="text-xl lg:text-2xl font-extrabold mt-1 text-green-600 dark:text-green-400 tabular-nums">Rp 0,00</h3>
-                        </div>
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Total Pengeluaran Tercatat</p>
-                            <h3 id="report-total-out" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-red dark:text-[#ff6b84] tabular-nums">Rp 0,00</h3>
-                        </div>
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Total Transaksi</p>
-                            <h3 id="report-total-count" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-purple dark:text-white tabular-nums">0 Transaksi</h3>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                        <!-- Rekap per Kategori -->
-                        <div class="lg:col-span-5 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
-                            <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider mb-4 border-b border-run-purple/10 dark:border-white/5 pb-3">Distribusi Pengeluaran</h3>
-                            <div id="report-category-breakdown" class="space-y-3 max-h-[450px] overflow-y-auto custom-scroll pr-1"></div>
-                        </div>
-
-                        <!-- Tabel Transaksi Bulan Ini -->
-                        <div class="lg:col-span-7 bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden">
-                            <div class="p-5 border-b border-run-purple/10 dark:border-white/5 bg-run-purple/5 dark:bg-white/5 flex justify-between items-center">
-                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Rincian Transaksi Periode</h3>
-                                <select id="report-filter-jenis" class="bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-xs font-bold py-1.5 px-3 rounded-xl outline-none">
-                                    <option value="all">Semua Jenis</option>
-                                    <option value="pengeluaran">Pengeluaran</option>
-                                    <option value="pemasukan">Pemasukan</option>
-                                </select>
-                            </div>
-                            <div class="overflow-x-auto max-h-[450px] custom-scroll">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="text-[10px] uppercase font-extrabold text-run-purple/60 dark:text-gray-400 border-b border-run-purple/10 dark:border-white/5 bg-run-white dark:bg-dark-card sticky top-0">
-                                            <th class="p-3.5">Tanggal</th>
-                                            <th class="p-3.5">Keterangan & Kategori</th>
-                                            <th class="p-3.5 text-right">Nominal</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="report-table-body" class="divide-y divide-run-purple/5 dark:divide-white/5 text-xs font-semibold"></tbody>
-                                </table>
-                            </div>
-                        </div>
+                        <h2 class="text-xl md:text-2xl font-extrabold text-run-purple dark:text-white tracking-tight">Menu Laporan akan segera hadir</h2>
+                        <p class="text-xs md:text-sm text-run-purple/50 dark:text-gray-400 font-medium mt-2 max-w-md">Fitur ini sedang disiapkan untuk pembaruan berikutnya.</p>
                     </div>
                 </div>
 
@@ -961,6 +938,39 @@
         const btnCancelEditGrup = document.getElementById('btn-cancel-edit-grup');
         const btnSubmitGrup = document.getElementById('btn-submit-grup');
         const listGrupKustom = document.getElementById('list-grup-kustom');
+
+        // ----------------------------------------------------
+        // TOAST NOTIFICATION HELPER
+        // ----------------------------------------------------
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-run-red text-run-white'
+                : (type === 'info'
+                    ? 'bg-run-purple text-run-white'
+                    : 'bg-gray-900 dark:bg-gray-800 text-white border border-white/10');
+
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2.5 toast-enter pointer-events-auto max-w-xs sm:max-w-sm`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full shrink-0 ${type === 'error' ? 'bg-white' : (type === 'info' ? 'bg-amber-300' : 'bg-green-400')}"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('toast-enter');
+                toast.classList.add('toast-enter-active');
+            });
+
+            setTimeout(() => {
+                toast.classList.remove('toast-enter-active');
+                toast.classList.add('toast-exit-active');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
 
         // ----------------------------------------------------
         // HELPER FORMATTING & PARSING ANGKA (2 DESIMAL)
@@ -2693,7 +2703,6 @@
                 } else {
                     gridEl.innerHTML = cardsData.map(item => {
                         const pct = item.rencana > 0 ? Math.min(100, (item.realisasi / item.rencana) * 100) : (item.realisasi > 0 ? 100 : 0);
-                        const over = item.realisasi > item.rencana;
                         return `
                             <div class="bg-run-purple/5 dark:bg-dark-input p-4 rounded-2xl border border-run-purple/5 dark:border-white/5">
                                 <div class="flex justify-between items-start gap-2 mb-2">
@@ -2701,101 +2710,13 @@
                                     ${getStatusBadgeHTML(item.rencana, item.realisasi)}
                                 </div>
                                 <div class="w-full h-2 bg-run-purple/10 dark:bg-white/10 rounded-full overflow-hidden mb-2">
-                                    <div class="h-full ${over ? 'bg-run-red' : 'bg-green-500'} rounded-full" style="width: ${pct}%"></div>
+                                    <div class="h-full bg-gradient-to-r from-run-purple to-run-red rounded-full transition-all duration-500" style="width: ${pct}%"></div>
                                 </div>
                                 <div class="flex justify-between text-[11px] font-bold text-run-purple/70 dark:text-gray-300 tabular-nums">
                                     <span>Real: ${formatRp(item.realisasi)}</span>
                                     <span>Target: ${formatRp(item.rencana)}</span>
                                 </div>
                             </div>
-                        `;
-                    }).join('');
-                }
-            }
-        }
-
-        // ----------------------------------------------------
-        // LOGIKA HALAMAN LAPORAN
-        // ----------------------------------------------------
-        const reportPeriodeInput = document.getElementById('report-periode');
-        const reportFilterJenis = document.getElementById('report-filter-jenis');
-        if (reportPeriodeInput) {
-            reportPeriodeInput.value = currentMonthGlobal;
-            reportPeriodeInput.addEventListener('change', renderReportView);
-        }
-        if (reportFilterJenis) {
-            reportFilterJenis.addEventListener('change', renderReportView);
-        }
-
-        function renderReportView() {
-            const periode = reportPeriodeInput ? reportPeriodeInput.value : currentMonthGlobal;
-            const filterJenis = reportFilterJenis ? reportFilterJenis.value : 'all';
-
-            const monthTx = transaksiData.filter(t => t.tanggal && t.tanggal.startsWith(periode));
-            let totalIn = 0;
-            let totalOut = 0;
-            const catTotals = {};
-
-            monthTx.forEach(t => {
-                if (t.jenis === 'pemasukan') {
-                    totalIn += t.jumlah;
-                } else {
-                    totalOut += t.jumlah;
-                    catTotals[t.kategori] = (catTotals[t.kategori] || 0) + t.jumlah;
-                }
-            });
-
-            document.getElementById('report-total-in').innerText = formatRp(totalIn);
-            document.getElementById('report-total-out').innerText = formatRp(totalOut);
-            document.getElementById('report-total-count').innerText = `${monthTx.length} Transaksi`;
-
-            // Distribusi Pengeluaran
-            const breakdownEl = document.getElementById('report-category-breakdown');
-            if (breakdownEl) {
-                const sortedCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
-                if (sortedCats.length === 0) {
-                    breakdownEl.innerHTML = `<p class="text-xs text-center text-run-purple/50 dark:text-gray-400 py-8">Belum ada pengeluaran pada bulan ini.</p>`;
-                } else {
-                    breakdownEl.innerHTML = sortedCats.map(([cat, amt]) => {
-                        const pct = totalOut > 0 ? (amt / totalOut) * 100 : 0;
-                        return `
-                            <div>
-                                <div class="flex justify-between text-xs font-bold mb-1">
-                                    <span class="truncate text-run-purple dark:text-gray-200">${cat}</span>
-                                    <span class="shrink-0 ml-2 text-run-purple dark:text-white tabular-nums">${formatRp(amt)} (${pct.toFixed(1)}%)</span>
-                                </div>
-                                <div class="w-full h-2 bg-run-purple/10 dark:bg-white/10 rounded-full overflow-hidden">
-                                    <div class="h-full bg-run-red rounded-full" style="width: ${pct}%"></div>
-                                </div>
-                            </div>
-                        `;
-                    }).join('');
-                }
-            }
-
-            // Tabel Transaksi
-            const tbody = document.getElementById('report-table-body');
-            if (tbody) {
-                const filtered = monthTx
-                    .filter(t => filterJenis === 'all' ? true : t.jenis === filterJenis)
-                    .sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
-
-                if (filtered.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-run-purple/50 dark:text-gray-400">Tidak ada transaksi sesuai filter.</td></tr>`;
-                } else {
-                    tbody.innerHTML = filtered.map(t => {
-                        const isOut = t.jenis === 'pengeluaran';
-                        return `
-                            <tr class="hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02]">
-                                <td class="p-3.5 whitespace-nowrap text-run-purple/70 dark:text-gray-400">${t.tanggal || '-'}</td>
-                                <td class="p-3.5">
-                                    <p class="font-bold text-run-purple dark:text-white">${t.keterangan || t.kategori}</p>
-                                    <span class="text-[10px] text-run-purple/50 dark:text-gray-400">${t.kategori}</span>
-                                </td>
-                                <td class="p-3.5 text-right font-extrabold whitespace-nowrap tabular-nums ${isOut ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}">
-                                    ${isOut ? '-' : '+'}${formatRp(t.jumlah)}
-                                </td>
-                            </tr>
                         `;
                     }).join('');
                 }
@@ -2976,8 +2897,8 @@
                         <div class="w-11 h-11 rounded-2xl ${isOut ? 'bg-run-red/10 text-run-red dark:text-[#ff6b84]' : 'bg-green-500/10 text-green-600 dark:text-green-400'} flex items-center justify-center shrink-0">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 ${isOut
-                                    ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>'
-                                    : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>'}
+                                    ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>'
+                                    : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>'}
                             </svg>
                         </div>
                         <div class="min-w-0">
@@ -3030,7 +2951,6 @@
                 }
                 updateDashboardUI();
                 if (!viewRencanaPengeluaran.classList.contains('hidden')) renderRencanaPengeluaranTable();
-                if (!viewReport.classList.contains('hidden')) renderReportView();
                 if (!viewDashboard.classList.contains('hidden')) renderDashboardCharts();
             }, (error) => {
                 console.error("Error membaca transaksi:", error);
@@ -3064,6 +2984,27 @@
             document.body.removeChild(link);
             showToast("File CSV berhasil diunduh!");
         };
+
+        // ----------------------------------------------------
+        // DROPDOWN MENU INVESTASI (TERKUNCI)
+        // ----------------------------------------------------
+        const navInvestasiToggle = document.getElementById('nav-investasi-toggle');
+        const submenuInvestasi = document.getElementById('submenu-investasi');
+        const investasiChevron = document.getElementById('investasi-chevron');
+
+        if (navInvestasiToggle && submenuInvestasi) {
+            navInvestasiToggle.addEventListener('click', () => {
+                const isHidden = submenuInvestasi.classList.toggle('hidden');
+                if (investasiChevron) investasiChevron.classList.toggle('rotate-180', !isHidden);
+            });
+        }
+
+        document.querySelectorAll('.investasi-sub-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const subName = btn.dataset.investSub || 'Investasi';
+                showToast(`Menu ${subName} masih terkunci.`, "info");
+            });
+        });
 
         // ----------------------------------------------------
         // NAVIGASI HALAMAN & SIDEBAR MOBILE
@@ -3110,7 +3051,6 @@
             } else if (route === '#report') {
                 viewReport.classList.remove('hidden');
                 setActiveNav('nav-report');
-                renderReportView();
             } else if (route === '#pengaturan') {
                 viewPengaturan.classList.remove('hidden');
                 setActiveNav('nav-pengaturan');
