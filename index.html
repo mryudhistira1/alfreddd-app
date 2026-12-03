@@ -434,21 +434,6 @@
                                 </div>
                             </div>
 
-                            <!-- PANEL REKAP PENYESUAIAN KHUSUS -->
-                            <div class="mb-6 bg-run-purple/5 dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors">
-                                <h4 class="text-xs font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-wider mb-3">Rekap Penyesuaian (Bulan Ini)</h4>
-                                <div class="flex gap-3">
-                                    <div class="flex-1 bg-green-500/10 text-green-600 dark:text-green-400 font-bold py-3 rounded-xl transition flex flex-col items-center justify-center gap-1 border border-transparent">
-                                        <span class="text-[9px] md:text-[10px] uppercase tracking-wider opacity-80 text-center px-1">Penambahan (Pemasukan)</span>
-                                        <span id="recap-penambahan" class="text-sm md:text-base tabular-nums">+Rp 0,00</span>
-                                    </div>
-                                    <div class="flex-1 bg-run-red/10 text-run-red dark:text-[#ff6b84] font-bold py-3 rounded-xl transition flex flex-col items-center justify-center gap-1 border border-transparent">
-                                        <span class="text-[9px] md:text-[10px] uppercase tracking-wider opacity-80 text-center px-1">Pengurangan Khusus</span>
-                                        <span id="recap-pengurangan" class="text-sm md:text-base tabular-nums">-Rp 0,00</span>
-                                    </div>
-                                </div>
-                            </div>
-
                             <!-- Form Input Transaksi -->
                             <form id="form-transaksi" class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm relative transition-colors duration-300">
                                 <h3 id="form-title" class="text-sm font-bold text-run-purple dark:text-gray-200 mb-5 uppercase tracking-widest border-b border-run-purple/10 dark:border-white/5 pb-4">Tambah Transaksi Baru</h3>
@@ -2065,21 +2050,17 @@
             let pengeluaranKhusus = 0;
             let pengeluaranLainnya = 0;
             let tambahanPemasukan = 0;
-            let recapPenambahan = 0;
-            let recapPengurangan = 0;
             
             transaksiData.forEach(t => {
                 if (t.tanggal && t.tanggal.startsWith(currentMonthGlobal)) {
                     if (t.jenis === 'pengeluaran') {
                         if (t.kategori === 'Pengurangan Khusus') {
                             pengeluaranKhusus += t.jumlah;
-                            recapPengurangan += t.jumlah;
                         } else {
                             pengeluaranLainnya += t.jumlah;
                         }
                     } else if (t.jenis === 'pemasukan') {
                         tambahanPemasukan += t.jumlah;
-                        recapPenambahan += t.jumlah;
                     }
                 }
             });
@@ -2095,9 +2076,6 @@
             const elPengKhusus = document.getElementById('budget-pengurangan-khusus');
             const elPengLainnya = document.getElementById('budget-pengeluaran-lainnya');
             
-            const elRecapTambah = document.getElementById('recap-penambahan');
-            const elRecapKurang = document.getElementById('recap-pengurangan');
-            
             if(elSaldo) {
                 elSaldo.innerText = formatRp(sisa);
                 elSaldo.className = `block text-2xl sm:text-3xl xl:text-[34px] font-extrabold tracking-tight leading-tight mt-2 break-words tabular-nums ${sisa < 0 ? 'text-rose-300 dark:text-[#ff6b84]' : 'text-white dark:text-white'}`;
@@ -2106,9 +2084,6 @@
             if(elTambahan) elTambahan.innerText = `+${formatRp(tambahanPemasukan)}`;
             if(elPengKhusus) elPengKhusus.innerText = `-${formatRp(pengeluaranKhusus)}`;
             if(elPengLainnya) elPengLainnya.innerText = `-${formatRp(pengeluaranLainnya)}`;
-            
-            if(elRecapTambah) elRecapTambah.innerText = `+${formatRp(recapPenambahan)}`;
-            if(elRecapKurang) elRecapKurang.innerText = `-${formatRp(recapPengurangan)}`;
 
             updateDompetValidationUI();
         }
