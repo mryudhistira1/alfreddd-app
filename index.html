@@ -206,7 +206,7 @@
                         <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden">
                             <div class="absolute -right-6 -top-6 w-24 h-24 bg-run-red rounded-full opacity-60 blur-xl"></div>
                             <p class="text-[10px] font-bold uppercase tracking-widest text-run-white/75 relative z-10">Pendapatan Bulanan</p>
-                            <h3 id="dash-kpi-income" class="text-2xl font-extrabold mt-1.5 relative z-10">Rp 0</h3>
+                            <h3 id="dash-kpi-income" class="text-xl lg:text-2xl font-extrabold mt-1.5 relative z-10">Rp 0,00</h3>
                             <p id="dash-kpi-income-sub" class="text-[10px] text-run-white/60 mt-1 relative z-10">Gaji Pokok + Tukin</p>
                         </div>
 
@@ -218,7 +218,7 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path></svg>
                                 </span>
                             </div>
-                            <h3 id="dash-kpi-rencana" class="text-2xl font-extrabold mt-1 text-run-purple dark:text-white">Rp 0</h3>
+                            <h3 id="dash-kpi-rencana" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-purple dark:text-white">Rp 0,00</h3>
                             <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Target Rencana Kategori</p>
                         </div>
 
@@ -230,8 +230,8 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
                                 </span>
                             </div>
-                            <h3 id="dash-kpi-realisasi" class="text-2xl font-extrabold mt-1 text-run-red dark:text-[#ff6b84]">Rp 0</h3>
-                            <p id="dash-kpi-persen-terpakai" class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">0% dari Budget Expense</p>
+                            <h3 id="dash-kpi-realisasi" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-red dark:text-[#ff6b84]">Rp 0,00</h3>
+                            <p id="dash-kpi-persen-terpakai" class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">0,00% dari Budget Expense</p>
                         </div>
 
                         <!-- Card 4: Sisa Budget Expense -->
@@ -242,7 +242,7 @@
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                 </span>
                             </div>
-                            <h3 id="dash-kpi-sisa" class="text-2xl font-extrabold mt-1 text-green-600 dark:text-green-400">Rp 0</h3>
+                            <h3 id="dash-kpi-sisa" class="text-xl lg:text-2xl font-extrabold mt-1 text-green-600 dark:text-green-400">Rp 0,00</h3>
                             <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Tersedia bulan ini</p>
                         </div>
                     </div>
@@ -324,14 +324,25 @@
                                 <div class="absolute -left-6 -bottom-6 w-32 h-32 bg-run-white rounded-full opacity-10 blur-2xl"></div>
                                 
                                 <p class="text-run-white/80 dark:text-gray-300 text-xs font-bold mb-1 relative z-10 uppercase tracking-widest">Sisa Budget Expense (Bulan Ini)</p>
-                                <h2 id="saldo-total" class="text-4xl lg:text-5xl font-extrabold tracking-tighter relative z-10 mt-2">Rp 0</h2>
+                                <h2 id="saldo-total" class="text-3xl lg:text-4xl font-extrabold tracking-tighter relative z-10 mt-2">Rp 0,00</h2>
                                 
-                                <div class="relative z-10 mt-6 pt-4 border-t border-run-white/20 dark:border-gray-600 flex flex-col sm:flex-row flex-wrap justify-between items-start sm:items-center text-xs font-medium gap-3 sm:gap-2">
-                                    <div class="flex gap-2 w-full sm:w-auto flex-wrap">
-                                        <span>Anggaran: <strong id="budget-tersedia" class="font-bold bg-run-white/20 dark:bg-white/10 py-1 px-2 rounded-md ml-1">Rp 0</strong></span>
-                                        <span>Tambahan: <strong id="budget-tambahan" class="font-bold bg-green-500/80 dark:bg-green-600/80 py-1 px-2 rounded-md ml-1">+Rp 0</strong></span>
+                                <div class="relative z-10 mt-6 pt-4 border-t border-run-white/20 dark:border-gray-600 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-medium">
+                                    <div class="flex items-center justify-between gap-2 bg-run-white/10 dark:bg-white/5 px-3 py-2 rounded-xl">
+                                        <span class="text-run-white/80 shrink-0">Anggaran:</span>
+                                        <strong id="budget-tersedia" class="font-bold bg-run-white/20 dark:bg-white/10 py-0.5 px-2 rounded-md truncate">Rp 0,00</strong>
                                     </div>
-                                    <span class="w-full sm:w-auto">Pengeluaran: <strong id="budget-terpakai" class="font-bold bg-run-red/80 dark:bg-run-red/90 py-1 px-2 rounded-md ml-1">Rp 0</strong></span>
+                                    <div class="flex items-center justify-between gap-2 bg-run-white/10 dark:bg-white/5 px-3 py-2 rounded-xl">
+                                        <span class="text-run-white/80 shrink-0">Tambahan:</span>
+                                        <strong id="budget-tambahan" class="font-bold bg-green-500/80 dark:bg-green-600/80 py-0.5 px-2 rounded-md truncate">+Rp 0,00</strong>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 bg-run-white/10 dark:bg-white/5 px-3 py-2 rounded-xl">
+                                        <span class="text-run-white/80 shrink-0">Pengurangan Khusus:</span>
+                                        <strong id="budget-pengurangan-khusus" class="font-bold bg-amber-500/80 dark:bg-amber-600/80 py-0.5 px-2 rounded-md truncate">-Rp 0,00</strong>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-2 bg-run-white/10 dark:bg-white/5 px-3 py-2 rounded-xl">
+                                        <span class="text-run-white/80 shrink-0">Pengeluaran Lainnya:</span>
+                                        <strong id="budget-pengeluaran-lainnya" class="font-bold bg-run-red/80 dark:bg-run-red/90 py-0.5 px-2 rounded-md truncate">-Rp 0,00</strong>
+                                    </div>
                                 </div>
                             </div>
 
@@ -344,7 +355,7 @@
                                         </div>
                                         <div class="min-w-0">
                                             <h4 class="text-xs font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Dompet & Sumber Dana</h4>
-                                            <p id="dompet-header-badge" class="text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate">Rp 0 • Sesuai anggaran</p>
+                                            <p id="dompet-header-badge" class="text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate">Rp 0,00 • Sesuai anggaran</p>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-1.5 bg-run-purple/5 dark:bg-dark-input group-hover:bg-run-purple/10 dark:group-hover:bg-white/10 text-run-purple dark:text-gray-200 px-3 py-1.5 rounded-xl transition shrink-0">
@@ -366,7 +377,7 @@
                                     <div class="bg-run-purple/5 dark:bg-dark-input rounded-2xl p-3.5 mb-3">
                                         <div class="flex justify-between items-center">
                                             <span class="text-xs font-bold text-run-purple/70 dark:text-gray-300">Total Saldo Dompet:</span>
-                                            <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white">Rp 0</span>
+                                            <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white">Rp 0,00</span>
                                         </div>
                                         <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-green-500/15 text-green-700 dark:text-green-400">
                                             <!-- Dynamic Status / Warning -->
@@ -386,11 +397,11 @@
                                 <div class="flex gap-3">
                                     <div class="flex-1 bg-green-500/10 text-green-600 dark:text-green-400 font-bold py-3 rounded-xl transition flex flex-col items-center justify-center gap-1 border border-transparent">
                                         <span class="text-[9px] md:text-[10px] uppercase tracking-wider opacity-80 text-center px-1">Penambahan (Pemasukan)</span>
-                                        <span id="recap-penambahan" class="text-base md:text-lg">+Rp 0</span>
+                                        <span id="recap-penambahan" class="text-sm md:text-base">+Rp 0,00</span>
                                     </div>
                                     <div class="flex-1 bg-run-red/10 text-run-red dark:text-[#ff6b84] font-bold py-3 rounded-xl transition flex flex-col items-center justify-center gap-1 border border-transparent">
                                         <span class="text-[9px] md:text-[10px] uppercase tracking-wider opacity-80 text-center px-1">Pengurangan Khusus</span>
-                                        <span id="recap-pengurangan" class="text-base md:text-lg">-Rp 0</span>
+                                        <span id="recap-pengurangan" class="text-sm md:text-base">-Rp 0,00</span>
                                     </div>
                                 </div>
                             </div>
@@ -411,8 +422,12 @@
                                     </div>
                                     <div class="w-full sm:w-3/5">
                                         <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Kategori</label>
+                                        <!-- Mode Pengeluaran: Ketik Kode / Datalist -->
                                         <input type="text" id="kategori" list="kategori-options" autocomplete="off" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition" placeholder="Cth: 11 (Ketik kode)">
                                         <datalist id="kategori-options"></datalist>
+                                        <!-- Mode Pemasukan: Dropdown Standar -->
+                                        <select id="kategori-pemasukan-select" class="hidden w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-purple outline-none transition cursor-pointer">
+                                        </select>
                                     </div>
                                 </div>
                                 
@@ -481,11 +496,11 @@
                             <div class="absolute -right-8 -top-8 w-36 h-36 bg-run-red rounded-full opacity-80 blur-2xl"></div>
                             <div>
                                 <span class="text-xs font-bold uppercase tracking-widest text-run-white/70 dark:text-gray-300">Total Pendapatan Bulanan</span>
-                                <h3 id="plan-total-income" class="text-3xl lg:text-4xl font-extrabold tracking-tight mt-1 text-run-white">Rp 0</h3>
+                                <h3 id="plan-total-income" class="text-3xl lg:text-4xl font-extrabold tracking-tight mt-1 text-run-white">Rp 0,00</h3>
                             </div>
-                            <div class="mt-6 pt-4 border-t border-run-white/10 flex justify-between items-center text-xs text-run-white/80 dark:text-gray-300">
-                                <span>Gaji Pokok: <strong id="summary-gaji-pokok">Rp 0</strong></span>
-                                <span>Tukin: <strong id="summary-tukin">Rp 0</strong></span>
+                            <div class="mt-6 pt-4 border-t border-run-white/10 flex flex-wrap justify-between items-center gap-2 text-xs text-run-white/80 dark:text-gray-300">
+                                <span>Gaji Pokok: <strong id="summary-gaji-pokok">Rp 0,00</strong></span>
+                                <span>Tukin: <strong id="summary-tukin">Rp 0,00</strong></span>
                             </div>
                         </div>
 
@@ -495,11 +510,11 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-400 uppercase mb-1.5">Gaji Pokok (Rp)</label>
-                                    <input type="text" id="input-gaji-pokok" inputmode="decimal" placeholder="0" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
+                                    <input type="text" id="input-gaji-pokok" inputmode="decimal" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-400 uppercase mb-1.5">Tunjangan Kinerja (Rp)</label>
-                                    <input type="text" id="input-tukin" inputmode="decimal" placeholder="0" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
+                                    <input type="text" id="input-tukin" inputmode="decimal" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
                                 </div>
                             </div>
                             <button id="btn-save-income" class="mt-4 bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-3 px-6 rounded-xl transition shadow-md text-xs tracking-wider uppercase flex items-center justify-center gap-2">
@@ -578,17 +593,17 @@
                         <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden flex flex-col justify-center">
                             <div class="absolute -right-6 -top-6 w-28 h-28 bg-run-red rounded-full opacity-50 blur-xl"></div>
                             <p class="text-[10px] font-bold text-run-white/70 uppercase tracking-widest relative z-10">Budget Tersedia</p>
-                            <h4 class="text-3xl font-extrabold mt-1 relative z-10" id="rp-summary-budget">Rp 0</h4>
+                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 relative z-10" id="rp-summary-budget">Rp 0,00</h4>
                             <p class="text-[10px] mt-1 text-run-white/60 relative z-10 leading-tight">Anggaran + Pemasukan Khusus - Peng. Khusus</p>
                         </div>
                         <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
                             <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Rencana (Rp)</p>
-                            <h4 class="text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-rencana">Rp 0</h4>
+                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-rencana">Rp 0,00</h4>
                             <p class="text-[10px] mt-1 text-run-purple/40 dark:text-gray-500 leading-tight">Akumulasi Qty × Harga Satuan</p>
                         </div>
                         <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
                             <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Realisasi (Rp)</p>
-                            <h4 class="text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-realisasi">Rp 0</h4>
+                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100" id="rp-summary-realisasi">Rp 0,00</h4>
                             <p class="text-[10px] mt-1 text-run-purple/40 dark:text-gray-500 leading-tight">Total pengeluaran kategori di bawah</p>
                         </div>
                     </div>
@@ -827,6 +842,7 @@
         const inputKeterangan = document.getElementById('keterangan');
         const inputKategori = document.getElementById('kategori');
         const kategoriOptions = document.getElementById('kategori-options');
+        const selectKategoriPemasukan = document.getElementById('kategori-pemasukan-select');
         const inputJumlah = document.getElementById('jumlah');
         const inputTanggal = document.getElementById('tanggal');
         const emptyState = document.getElementById('empty-state');
@@ -870,7 +886,11 @@
         inputJumlah.addEventListener('keydown', function(e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                inputKategori.focus();
+                if (isPengeluaran) {
+                    inputKategori.focus();
+                } else {
+                    selectKategoriPemasukan.focus();
+                }
             }
         });
         
@@ -878,7 +898,7 @@
             if (e.key === 'Enter') {
                 e.preventDefault();
                 const val = this.value.trim().toLowerCase();
-                const currentList = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
+                const currentList = kategoriData.pengeluaran || [];
                 
                 if (val) {
                     const match = currentList.find(c => c.toLowerCase().startsWith(val));
@@ -886,6 +906,13 @@
                         this.value = match;
                     }
                 }
+                inputKeterangan.focus();
+            }
+        });
+
+        selectKategoriPemasukan.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
                 inputKeterangan.focus();
             }
         });
@@ -947,7 +974,7 @@
                     <label class="block text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-wide mb-1 truncate" title="${walletName}">${walletName}</label>
                     <div class="flex items-center gap-1">
                         <span class="text-[11px] font-bold text-run-purple/50 dark:text-gray-500">Rp</span>
-                        <input type="text" inputmode="decimal" data-wallet="${walletName}" value="${currentVal ? formatNumberForInput(currentVal) : ''}" placeholder="0" class="dompet-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none">
+                        <input type="text" inputmode="decimal" data-wallet="${walletName}" value="${currentVal ? formatNumberForInput(currentVal, true) : ''}" placeholder="0,00" class="dompet-input w-full bg-transparent text-xs font-extrabold text-run-purple dark:text-white outline-none">
                     </div>
                 `;
                 grid.appendChild(wrapper);
@@ -970,6 +997,13 @@
                         saveDompetToFirestore(true);
                     }, 1200);
                 });
+
+                input.addEventListener('blur', function () {
+                    const walletName = this.dataset.wallet;
+                    const parsedVal = parseRupiahInput(this.value);
+                    dompetBalances[walletName] = parsedVal;
+                    this.value = parsedVal ? formatNumberForInput(parsedVal, true) : '';
+                });
             });
 
             updateDompetValidationUI();
@@ -988,11 +1022,11 @@
 
             totalDisplay.innerText = formatRp(totalDompet);
 
-            const roundedDompet = Math.round(totalDompet);
-            const roundedSisa = Math.round(currentSisaBudgetBulanIni);
-            const selisih = roundedDompet - roundedSisa;
+            const centsDompet = Math.round(totalDompet * 100);
+            const centsSisa = Math.round(currentSisaBudgetBulanIni * 100);
+            const selisih = (centsDompet - centsSisa) / 100;
 
-            if (selisih === 0) {
+            if (centsDompet === centsSisa) {
                 if (headerBadge) {
                     headerBadge.className = "text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate";
                     headerBadge.innerText = `${formatRp(totalDompet)} • Sesuai anggaran`;
@@ -1210,8 +1244,8 @@
                 if(docSnap.exists()) planDataCurrentMonth = docSnap.data();
                 else planDataCurrentMonth = { gajiPokok: 0, tukin: 0, isLimpahanAktif: false, realisasi: {} };
                 
-                document.getElementById('input-gaji-pokok').value = planDataCurrentMonth.gajiPokok ? formatNumberForInput(planDataCurrentMonth.gajiPokok) : '';
-                document.getElementById('input-tukin').value = planDataCurrentMonth.tukin ? formatNumberForInput(planDataCurrentMonth.tukin) : '';
+                document.getElementById('input-gaji-pokok').value = planDataCurrentMonth.gajiPokok ? formatNumberForInput(planDataCurrentMonth.gajiPokok, true) : '';
+                document.getElementById('input-tukin').value = planDataCurrentMonth.tukin ? formatNumberForInput(planDataCurrentMonth.tukin, true) : '';
                 
                 toggleLimpahan.checked = !!planDataCurrentMonth.isLimpahanAktif;
                 labelLimpahan.innerText = toggleLimpahan.checked ? "Aktif" : "Nonaktif";
@@ -1231,15 +1265,15 @@
             const totalMain = (planPercentages.expense || 0) + (planPercentages.keluarga || 0) + (planPercentages.sosial || 0) + (planPercentages.investasi || 0);
             const totalSub = Object.values(planPercentages.investasiSub).reduce((a, b) => a + b, 0);
             
-            const mainValid = Math.abs(totalMain - 100) < 0.1;
-            const subValid = Math.abs(totalSub - 100) < 0.1;
+            const mainValid = Math.abs(totalMain - 100) < 0.01;
+            const subValid = Math.abs(totalSub - 100) < 0.01;
 
             const btn = document.getElementById('btn-save-all-plan');
             const warning = document.getElementById('plan-warning');
             
             let msgs = [];
-            if (!mainValid) msgs.push(`Total Alokasi Pos Utama: ${totalMain.toFixed(1)}% (Harus 100%)`);
-            if (!subValid) msgs.push(`Total Alokasi Sub-Pos Investasi: ${totalSub.toFixed(1)}% (Harus 100%)`);
+            if (!mainValid) msgs.push(`Total Alokasi Pos Utama: ${totalMain.toFixed(2).replace('.', ',')}% (Harus 100,00%)`);
+            if (!subValid) msgs.push(`Total Alokasi Sub-Pos Investasi: ${totalSub.toFixed(2).replace('.', ',')}% (Harus 100,00%)`);
 
             if (msgs.length > 0) {
                 if (warning) {
@@ -1280,11 +1314,11 @@
             const updateField = (id, pctVal, nomVal) => {
                 if (!(sourceId === id && sourceField === 'pct')) {
                     const elPct = document.getElementById(`pct-input-${id}`);
-                    if(elPct) elPct.value = parseFloat(pctVal.toFixed(2));
+                    if(elPct) elPct.value = pctVal.toFixed(2);
                 }
                 if (!(sourceId === id && sourceField === 'nom')) {
                     const elNom = document.querySelector(`.nom-input[data-id="${id}"]`);
-                    if(elNom) elNom.value = formatNumberForInput(nomVal);
+                    if(elNom) elNom.value = formatNumberForInput(nomVal, true);
                 }
                 const real = parseFloat(planDataCurrentMonth.realisasi[id]) || 0;
                 const sisa = nomVal - real;
@@ -1310,9 +1344,9 @@
             const extraLabel = document.getElementById('extra-expense-label');
             if(extraLabel) {
                 if (limpahan > 0) {
-                    extraLabel.innerHTML = `<br><span class="text-[10px] text-green-600 dark:text-green-400 font-normal">+Limpahan Rp ${formatRp(limpahan)}</span>`;
+                    extraLabel.innerHTML = `<br><span class="text-[10px] text-green-600 dark:text-green-400 font-normal">+Limpahan ${formatRp(limpahan)}</span>`;
                 } else if (limpahan < 0) {
-                    extraLabel.innerHTML = `<br><span class="text-[10px] text-run-red dark:text-[#ff6b84] font-normal">-Kekurangan Rp ${formatRp(Math.abs(limpahan))}</span>`;
+                    extraLabel.innerHTML = `<br><span class="text-[10px] text-run-red dark:text-[#ff6b84] font-normal">-Kekurangan ${formatRp(Math.abs(limpahan))}</span>`;
                 } else {
                     extraLabel.innerHTML = '';
                 }
@@ -1352,12 +1386,12 @@
                         <td class="p-4 font-extrabold">${item.name}</td>
                         <td class="p-4">
                             <div class="flex items-center gap-1">
-                                <input type="number" step="0.1" data-id="${item.id}" data-type="main" class="pct-input w-16 text-sm font-bold bg-transparent border-b-2 border-run-purple/20 dark:border-gray-500 outline-none text-center focus:border-run-purple dark:focus:border-gray-300" id="pct-input-${item.id}">
+                                <input type="number" step="0.01" data-id="${item.id}" data-type="main" class="pct-input w-20 text-sm font-bold bg-transparent border-b-2 border-run-purple/20 dark:border-gray-500 outline-none text-center focus:border-run-purple dark:focus:border-gray-300" id="pct-input-${item.id}">
                                 <span class="text-xs font-bold text-run-purple/50 dark:text-gray-400">%</span>
                             </div>
                         </td>
                         <td class="p-4">
-                            <input type="text" data-id="${item.id}" data-type="${dataType}" class="nom-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-28 md:w-32 outline-none focus:border-run-purple dark:focus:border-gray-400">
+                            <input type="text" data-id="${item.id}" data-type="${dataType}" class="nom-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-32 md:w-36 outline-none focus:border-run-purple dark:focus:border-gray-400">
                         </td>
                         <td class="p-4 text-run-purple/50 dark:text-gray-500">-</td>
                         <td class="p-4 text-run-purple/50 dark:text-gray-500">-</td>
@@ -1372,15 +1406,15 @@
                         </td>
                         <td class="p-4">
                             <div class="flex items-center gap-1">
-                                <input type="number" step="0.1" data-id="${item.id}" data-type="${dataType}" class="pct-input w-16 text-sm font-bold bg-transparent border-b-2 border-run-purple/20 dark:border-gray-500 outline-none text-center focus:border-run-purple dark:focus:border-gray-300" id="pct-input-${item.id}">
+                                <input type="number" step="0.01" data-id="${item.id}" data-type="${dataType}" class="pct-input w-20 text-sm font-bold bg-transparent border-b-2 border-run-purple/20 dark:border-gray-500 outline-none text-center focus:border-run-purple dark:focus:border-gray-300" id="pct-input-${item.id}">
                                 <span class="text-xs font-bold text-run-purple/50 dark:text-gray-400">%</span>
                             </div>
                         </td>
                         <td class="p-4">
-                            <input type="text" data-id="${item.id}" data-type="${dataType}" class="nom-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-28 md:w-32 outline-none focus:border-run-purple dark:focus:border-gray-400">
+                            <input type="text" data-id="${item.id}" data-type="${dataType}" class="nom-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-32 md:w-36 outline-none focus:border-run-purple dark:focus:border-gray-400">
                         </td>
                         <td class="p-4">
-                            <input type="text" data-id="${item.id}" value="${currentReal ? formatNumberForInput(currentReal) : ''}" placeholder="0" class="realisasi-input bg-run-purple/10 dark:bg-black/40 shadow-inner border border-run-purple/20 dark:border-gray-600 rounded-lg p-2 font-bold text-xs w-28 md:w-32 outline-none focus:border-run-purple dark:focus:border-gray-300 transition-colors">
+                            <input type="text" data-id="${item.id}" value="${currentReal ? formatNumberForInput(currentReal, true) : ''}" placeholder="0,00" class="realisasi-input bg-run-purple/10 dark:bg-black/40 shadow-inner border border-run-purple/20 dark:border-gray-600 rounded-lg p-2 font-bold text-xs w-32 md:w-36 outline-none focus:border-run-purple dark:focus:border-gray-300 transition-colors">
                         </td>
                         <td class="p-4 font-bold" id="sisa-${item.id}">-</td>
                     `;
@@ -1401,6 +1435,13 @@
                     
                     setPercentage(id, val, type);
                     updatePlanVisuals(id, 'pct');
+                });
+
+                el.addEventListener('blur', (e) => {
+                    let val = parseFloat(e.target.value);
+                    if (!isNaN(val)) {
+                        e.target.value = val.toFixed(2);
+                    }
                 });
             });
 
@@ -1431,6 +1472,11 @@
                         updatePlanVisuals(id, 'nom');
                     }
                 });
+
+                input.addEventListener('blur', function() {
+                    const nominal = parseRupiahInput(this.value);
+                    this.value = formatNumberForInput(nominal, true);
+                });
             });
 
             document.querySelectorAll('.realisasi-input').forEach(input => {
@@ -1439,9 +1485,15 @@
                     const parts = val.split(',');
                     if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
                     if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-                    this.value = parts[0];
+                    this.value = parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
                     planDataCurrentMonth.realisasi[this.dataset.id] = parseRupiahInput(this.value);
                     updatePlanVisuals();
+                });
+
+                input.addEventListener('blur', function() {
+                    const parsedVal = parseRupiahInput(this.value);
+                    planDataCurrentMonth.realisasi[this.dataset.id] = parsedVal;
+                    this.value = parsedVal ? formatNumberForInput(parsedVal, true) : '';
                 });
             });
         }
@@ -1482,7 +1534,8 @@
                 if (globalPlanData.isLimpahanAktif) limpahan = hitungLimpahan(totalIncome, globalPlanData.realisasi || {});
             }
             
-            let terpakai = 0;
+            let pengeluaranKhusus = 0;
+            let pengeluaranLainnya = 0;
             let tambahanPemasukan = 0;
             let recapPenambahan = 0;
             let recapPengurangan = 0;
@@ -1490,9 +1543,11 @@
             transaksiData.forEach(t => {
                 if (t.tanggal && t.tanggal.startsWith(currentMonthGlobal)) {
                     if (t.jenis === 'pengeluaran') {
-                        terpakai += t.jumlah;
                         if (t.kategori === 'Pengurangan Khusus') {
+                            pengeluaranKhusus += t.jumlah;
                             recapPengurangan += t.jumlah;
+                        } else {
+                            pengeluaranLainnya += t.jumlah;
                         }
                     } else if (t.jenis === 'pemasukan') {
                         tambahanPemasukan += t.jumlah;
@@ -1501,14 +1556,16 @@
                 }
             });
             
+            const totalPengeluaran = pengeluaranKhusus + pengeluaranLainnya;
             const totalBudget = baseExpense + limpahan + tambahanPemasukan;
-            const sisa = totalBudget - terpakai;
+            const sisa = totalBudget - totalPengeluaran;
             currentSisaBudgetBulanIni = sisa;
             
             const elSaldo = document.getElementById('saldo-total');
             const elBudget = document.getElementById('budget-tersedia');
             const elTambahan = document.getElementById('budget-tambahan');
-            const elTerpakai = document.getElementById('budget-terpakai');
+            const elPengKhusus = document.getElementById('budget-pengurangan-khusus');
+            const elPengLainnya = document.getElementById('budget-pengeluaran-lainnya');
             
             const elRecapTambah = document.getElementById('recap-penambahan');
             const elRecapKurang = document.getElementById('recap-pengurangan');
@@ -1516,7 +1573,8 @@
             if(elSaldo) elSaldo.innerText = formatRp(sisa);
             if(elBudget) elBudget.innerText = formatRp(baseExpense + limpahan);
             if(elTambahan) elTambahan.innerText = '+' + formatRp(tambahanPemasukan);
-            if(elTerpakai) elTerpakai.innerText = formatRp(terpakai);
+            if(elPengKhusus) elPengKhusus.innerText = '-' + formatRp(pengeluaranKhusus);
+            if(elPengLainnya) elPengLainnya.innerText = '-' + formatRp(pengeluaranLainnya);
             
             if(elRecapTambah) elRecapTambah.innerText = '+' + formatRp(recapPenambahan);
             if(elRecapKurang) elRecapKurang.innerText = '-' + formatRp(recapPengurangan);
@@ -1727,10 +1785,10 @@
                     tr.innerHTML = `
                         <td class="p-4 text-xs font-bold text-run-purple dark:text-gray-200 truncate max-w-[200px]" title="${kategori}">${kategori}</td>
                         <td class="p-4">
-                            <input type="text" data-kat="${kategori}" data-idx="${rowIndex}" data-field="jumlah" value="${dataKat.jumlah ? formatNumberForInput(dataKat.jumlah) : ''}" placeholder="0" class="rp-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-16 md:w-20 outline-none focus:border-run-purple dark:focus:border-gray-400 text-center">
+                            <input type="text" data-kat="${kategori}" data-idx="${rowIndex}" data-field="jumlah" value="${dataKat.jumlah ? formatNumberForInput(dataKat.jumlah, true) : ''}" placeholder="0,00" class="rp-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-20 md:w-24 outline-none focus:border-run-purple dark:focus:border-gray-400 text-center">
                         </td>
                         <td class="p-4">
-                            <input type="text" data-kat="${kategori}" data-idx="${rowIndex}" data-field="harga" value="${dataKat.harga ? formatNumberForInput(dataKat.harga) : ''}" placeholder="0" class="rp-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-28 md:w-32 outline-none focus:border-run-purple dark:focus:border-gray-400">
+                            <input type="text" data-kat="${kategori}" data-idx="${rowIndex}" data-field="harga" value="${dataKat.harga ? formatNumberForInput(dataKat.harga, true) : ''}" placeholder="0,00" class="rp-input bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-lg p-2 font-bold text-xs w-32 md:w-36 outline-none focus:border-run-purple dark:focus:border-gray-400">
                         </td>
                         <td class="p-4 font-bold text-run-purple dark:text-gray-100" id="${slug}-total">${formatRp(totalRencana)}</td>
                         <td class="p-4 font-bold text-run-purple/70 dark:text-gray-400" id="${slug}-real">${formatRp(realisasi)}</td>
@@ -1792,6 +1850,14 @@
                         newSumRencana += (rencanaPengeluaranData[key].jumlah || 0) * (rencanaPengeluaranData[key].harga || 0);
                     }
                     document.getElementById('rp-summary-rencana').innerText = formatRp(newSumRencana);
+                });
+
+                input.addEventListener('blur', function() {
+                    const parsedVal = parseRupiahInput(this.value);
+                    const kat = this.dataset.kat;
+                    const field = this.dataset.field;
+                    rencanaPengeluaranData[kat][field] = parsedVal;
+                    this.value = parsedVal ? formatNumberForInput(parsedVal, true) : '';
                 });
             });
         }
@@ -1873,7 +1939,6 @@
             const planSosial = totalIncome * ((planPercentages.sosial || 0) / 100);
             const planInvestasi = totalIncome * ((planPercentages.investasi || 0) / 100);
 
-            // Realisasi Expense: gunakan realisasi['expense'] jika diisi manual di Alokasi Anggaran, atau akumulasi pengeluaran harian
             let actualExpenseDaily = 0;
             let tambahanPemasukan = 0;
             transaksiData.forEach(t => {
@@ -1927,8 +1992,8 @@
             // UPDATE KPI CARDS
             const sisaBudgetDash = (planExpense + tambahanPemasukan) - actualExpenseDaily;
             const pctTerpakai = (planExpense + tambahanPemasukan) > 0 
-                ? ((actualExpenseDaily / (planExpense + tambahanPemasukan)) * 100).toFixed(1) 
-                : 0;
+                ? ((actualExpenseDaily / (planExpense + tambahanPemasukan)) * 100).toFixed(2).replace('.', ',')
+                : '0,00';
 
             document.getElementById('dash-kpi-income').innerText = formatRp(totalIncome);
             document.getElementById('dash-kpi-income-sub').innerText = `Pokok: ${formatRp(gajiPokok)} • Tukin: ${formatRp(tukin)}`;
@@ -1938,7 +2003,7 @@
             
             const elKpiSisa = document.getElementById('dash-kpi-sisa');
             elKpiSisa.innerText = formatRp(sisaBudgetDash);
-            elKpiSisa.className = `text-2xl font-extrabold mt-1 ${sisaBudgetDash < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}`;
+            elKpiSisa.className = `text-xl lg:text-2xl font-extrabold mt-1 ${sisaBudgetDash < 0 ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400'}`;
 
             // RENDER KARTU RINGKASAN ALOKASI UTAMA
             const alokasiCardsContainer = document.getElementById('dash-alokasi-cards');
@@ -1949,14 +2014,14 @@
                 { title: 'Investasi', plan: planInvestasi, real: realInvestasi }
             ];
             alokasiCardsContainer.innerHTML = posList.map(p => {
-                const pct = p.plan > 0 ? Math.min(100, Math.round((p.real / p.plan) * 100)) : 0;
+                const pct = p.plan > 0 ? Math.min(100, (p.real / p.plan) * 100) : 0;
                 const isOver = p.real > p.plan && p.plan > 0;
                 return `
                     <div class="bg-run-purple/5 dark:bg-dark-input p-3 rounded-2xl">
                         <p class="text-[10px] font-bold text-run-purple/60 dark:text-gray-400 uppercase truncate">${p.title}</p>
                         <p class="text-xs font-extrabold text-run-purple dark:text-white mt-0.5">${formatRp(p.real)}</p>
                         <div class="w-full bg-run-purple/10 dark:bg-white/10 h-1.5 rounded-full mt-2 overflow-hidden">
-                            <div class="${isOver ? 'bg-run-red' : 'bg-run-purple dark:bg-indigo-400'} h-full rounded-full" style="width: ${pct}%"></div>
+                            <div class="${isOver ? 'bg-run-red' : 'bg-run-purple dark:bg-indigo-400'} h-full rounded-full" style="width: ${pct.toFixed(2)}%"></div>
                         </div>
                         <p class="text-[9px] text-run-purple/50 dark:text-gray-400 mt-1">Target: ${formatRp(p.plan)}</p>
                     </div>
@@ -1969,15 +2034,15 @@
                 const subPct = (planPercentages.investasiSub && planPercentages.investasiSub[s.key]) || 0;
                 const targetSub = planInvestasi * (subPct / 100);
                 const actualSub = parseFloat(realMap['inv_' + s.key]) || 0;
-                const fillPct = targetSub > 0 ? Math.min(100, Math.round((actualSub / targetSub) * 100)) : 0;
+                const fillPct = targetSub > 0 ? Math.min(100, (actualSub / targetSub) * 100) : 0;
                 return `
                     <div>
-                        <div class="flex justify-between text-[11px] font-bold mb-1">
+                        <div class="flex justify-between text-[11px] font-bold mb-1 gap-2">
                             <span class="text-run-purple dark:text-gray-300 truncate">${s.label}</span>
-                            <span class="text-run-purple/70 dark:text-gray-400">${formatRp(actualSub)} / ${formatRp(targetSub)}</span>
+                            <span class="text-run-purple/70 dark:text-gray-400 shrink-0">${formatRp(actualSub)} / ${formatRp(targetSub)}</span>
                         </div>
                         <div class="w-full bg-run-purple/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
-                            <div class="bg-gradient-to-r from-run-purple to-run-red h-full rounded-full transition-all duration-500" style="width: ${fillPct}%"></div>
+                            <div class="bg-gradient-to-r from-run-purple to-run-red h-full rounded-full transition-all duration-500" style="width: ${fillPct.toFixed(2)}%"></div>
                         </div>
                     </div>
                 `;
@@ -1995,7 +2060,7 @@
                 progressGrid.innerHTML = activeCatDataset.map(item => {
                     const sisaItem = item.rencana - item.realisasi;
                     const badgeHtml = getStatusBadge(item.rencana, sisaItem);
-                    const pct = item.rencana > 0 ? Math.min(100, Math.round((item.realisasi / item.rencana) * 100)) : (item.realisasi > 0 ? 100 : 0);
+                    const pct = item.rencana > 0 ? Math.min(100, (item.realisasi / item.rencana) * 100) : (item.realisasi > 0 ? 100 : 0);
                     const barColor = sisaItem < 0 ? 'bg-run-red' : (sisaItem <= item.rencana * 0.1 && item.rencana > 0 ? 'bg-yellow-500' : 'bg-green-500');
                     return `
                         <div class="bg-run-purple/5 dark:bg-dark-input p-4 rounded-2xl border border-run-purple/5 dark:border-white/5">
@@ -2003,12 +2068,12 @@
                                 <span class="text-xs font-extrabold text-run-purple dark:text-gray-100 truncate" title="${item.name}">${item.name}</span>
                                 <div class="shrink-0">${badgeHtml}</div>
                             </div>
-                            <div class="flex justify-between text-[11px] font-semibold text-run-purple/70 dark:text-gray-400 mb-1.5">
+                            <div class="flex flex-col gap-0.5 text-[11px] font-semibold text-run-purple/70 dark:text-gray-400 mb-2">
                                 <span>Realisasi: <strong class="text-run-purple dark:text-white">${formatRp(item.realisasi)}</strong></span>
                                 <span>Rencana: ${formatRp(item.rencana)}</span>
                             </div>
                             <div class="w-full bg-run-purple/10 dark:bg-white/10 h-2 rounded-full overflow-hidden">
-                                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                                <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct.toFixed(2)}%"></div>
                             </div>
                         </div>
                     `;
@@ -2066,7 +2131,7 @@
                                 ticks: {
                                     color: mutedTextColor,
                                     font: { size: 10 },
-                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(1)}jt` : (val >= 1000 ? `Rp ${(val/1000).toFixed(0)}rb` : `Rp ${val}`)
+                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(2).replace('.', ',')} jt` : formatRp(val)
                                 }
                             }
                         }
@@ -2109,7 +2174,7 @@
                             },
                             tooltip: {
                                 callbacks: {
-                                    label: (ctx) => `${ctx.label}: ${ctx.raw}%`
+                                    label: (ctx) => `${ctx.label}: ${Number(ctx.raw).toFixed(2).replace('.', ',')}%`
                                 }
                             }
                         }
@@ -2175,7 +2240,7 @@
                                 ticks: {
                                     color: mutedTextColor,
                                     font: { size: 10 },
-                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(1)}jt` : (val >= 1000 ? `Rp ${(val/1000).toFixed(0)}rb` : `Rp ${val}`)
+                                    callback: (val) => val >= 1000000 ? `Rp ${(val/1000000).toFixed(2).replace('.', ',')} jt` : formatRp(val)
                                 }
                             }
                         }
@@ -2197,7 +2262,6 @@
 
         function handleRouting() {
             if (!currentUser) return;
-            // Default landing page setelah login adalah #dashboard
             const hash = window.location.hash.toLowerCase() || '#dashboard';
 
             viewDashboard.classList.add('hidden');
@@ -2293,14 +2357,33 @@
         }
 
         function renderDropdownKategori() {
+            // 1. Render Datalist untuk Pengeluaran
             kategoriOptions.innerHTML = '';
             inputKategori.value = '';
-            const dataToRender = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
-            if (dataToRender && dataToRender.length > 0) {
-                dataToRender.forEach(item => {
+            if (kategoriData.pengeluaran && kategoriData.pengeluaran.length > 0) {
+                kategoriData.pengeluaran.forEach(item => {
                     const option = document.createElement('option');
                     option.value = item;
                     kategoriOptions.appendChild(option);
+                });
+            }
+
+            // 2. Render Dropdown Standar untuk Pemasukan
+            selectKategoriPemasukan.innerHTML = '';
+            const placeholderOpt = document.createElement('option');
+            placeholderOpt.value = '';
+            placeholderOpt.textContent = 'Pilih kategori pemasukan...';
+            placeholderOpt.disabled = true;
+            placeholderOpt.selected = true;
+            selectKategoriPemasukan.appendChild(placeholderOpt);
+
+            if (kategoriData.pemasukan && kategoriData.pemasukan.length > 0) {
+                kategoriData.pemasukan.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item;
+                    opt.textContent = item;
+                    opt.className = 'font-medium text-gray-800 dark:text-white dark:bg-gray-800';
+                    selectKategoriPemasukan.appendChild(opt);
                 });
             }
         }
@@ -2310,9 +2393,17 @@
             if (isPengeluaran) {
                 tabPengeluaran.className = "flex-1 py-3 text-sm font-bold rounded-xl bg-run-red text-run-white shadow-md transition-all";
                 tabPemasukan.className = "flex-1 py-3 text-sm font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
+                inputKategori.classList.remove('hidden');
+                inputKategori.required = true;
+                selectKategoriPemasukan.classList.add('hidden');
+                selectKategoriPemasukan.required = false;
             } else {
                 tabPemasukan.className = "flex-1 py-3 text-sm font-bold rounded-xl bg-run-purple dark:bg-gray-600 text-run-white shadow-md transition-all";
                 tabPengeluaran.className = "flex-1 py-3 text-sm font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
+                inputKategori.classList.add('hidden');
+                inputKategori.required = false;
+                selectKategoriPemasukan.classList.remove('hidden');
+                selectKategoriPemasukan.required = true;
             }
             renderDropdownKategori();
         }
@@ -2398,7 +2489,6 @@
                     customCode = getNextCodeForGroup(prefix);
                 }
 
-                // Cek bentrok nomor kode dengan kategori lain
                 const codeConflict = arr.some((c, idx) => {
                     if (isEditingCategory && idx === editingCategoryIndex) return false;
                     const m = c.match(/^(\d+)/);
@@ -2559,7 +2649,7 @@
             transaksiData.forEach(t => {
                 const ket = t.keterangan ? t.keterangan.replace(/,/g, "") : "";
                 const kat = t.kategori ? t.kategori.replace(/,/g, "") : "";
-                csvContent += `${t.tanggal},${ket},${kat},${t.jenis},${t.jumlah}\n`;
+                csvContent += `${t.tanggal},${ket},${kat},${t.jenis},${Number(t.jumlah || 0).toFixed(2)}\n`;
             });
             const encodedUri = encodeURI(csvContent); const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
@@ -2582,11 +2672,21 @@
         renderDompetInputs();
 
         function parseRupiahInput(val) { if(!val) return 0; return parseFloat(val.toString().replace(/\./g, '').replace(',', '.')) || 0; }
-        function formatRp(num) { return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0); }
-        function formatNumberForInput(num) {
+        function formatRp(num) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(num || 0);
+        }
+        function formatNumberForInput(num, forceTwoDecimals = true) {
             if(!num && num !== 0) return '';
-            let str = num.toString().replace('.', ',');
-            let parts = str.split(','); parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            const parsed = parseFloat(num);
+            if (isNaN(parsed)) return '';
+            let str = forceTwoDecimals ? parsed.toFixed(2).replace('.', ',') : parsed.toString().replace('.', ',');
+            let parts = str.split(',');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             return parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
         }
 
@@ -2596,15 +2696,25 @@
             if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
             this.value = parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
         });
+        inputJumlah.addEventListener('blur', function() {
+            const parsedVal = parseRupiahInput(this.value);
+            this.value = parsedVal ? formatNumberForInput(parsedVal, true) : '';
+        });
 
         ['input-gaji-pokok', 'input-tukin'].forEach(id => {
             const el = document.getElementById(id);
-            if(el) el.addEventListener('input', function() {
-                let val = this.value.replace(/[^0-9,]/g, ''); const parts = val.split(',');
-                if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
-                if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-                this.value = parts[0];
-            });
+            if(el) {
+                el.addEventListener('input', function() {
+                    let val = this.value.replace(/[^0-9,]/g, ''); const parts = val.split(',');
+                    if (parts.length > 2) val = parts[0] + ',' + parts.slice(1).join('');
+                    if (parts[0].length > 0) parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                    this.value = parts[1] !== undefined ? parts[0] + ',' + parts[1].substring(0, 2) : parts[0];
+                });
+                el.addEventListener('blur', function() {
+                    const parsedVal = parseRupiahInput(this.value);
+                    this.value = parsedVal ? formatNumberForInput(parsedVal, true) : '';
+                });
+            }
         });
 
         function setTanggalHariIni() {
@@ -2679,16 +2789,25 @@
                 const jumlahFloat = parseRupiahInput(inputJumlah.value);
                 if (isNaN(jumlahFloat) || jumlahFloat <= 0) { showToast("Jumlah tidak valid", 'error'); throw new Error("Invalid Input"); }
                 
-                let catValue = inputKategori.value.trim();
-                const validCats = isPengeluaran ? kategoriData.pengeluaran : kategoriData.pemasukan;
-                
-                if (!validCats.includes(catValue)) {
-                    const match = validCats.find(c => c.toLowerCase().startsWith(catValue.toLowerCase()));
-                    if (match) {
-                        catValue = match;
-                        inputKategori.value = match;
-                    } else {
-                        showToast("Kategori tidak valid/tidak ditemukan. Pilih dari daftar.", 'error');
+                let catValue = '';
+                if (isPengeluaran) {
+                    catValue = inputKategori.value.trim();
+                    const validCats = kategoriData.pengeluaran || [];
+                    if (!validCats.includes(catValue)) {
+                        const match = validCats.find(c => c.toLowerCase().startsWith(catValue.toLowerCase()));
+                        if (match) {
+                            catValue = match;
+                            inputKategori.value = match;
+                        } else {
+                            showToast("Kategori tidak valid/tidak ditemukan. Pilih dari daftar.", 'error');
+                            btnSubmit.disabled = false; textSubmitForm.innerText = currentEditId ? "Update Transaksi" : "Simpan Transaksi";
+                            return;
+                        }
+                    }
+                } else {
+                    catValue = selectKategoriPemasukan.value.trim();
+                    if (!catValue) {
+                        showToast("Silakan pilih kategori pemasukan.", 'error');
                         btnSubmit.disabled = false; textSubmitForm.innerText = currentEditId ? "Update Transaksi" : "Simpan Transaksi";
                         return;
                     }
@@ -2765,9 +2884,25 @@
         window.triggerEdit = (id) => {
             const dataToEdit = transaksiData.find(t => t.id === id);
             if (!dataToEdit) return;
-            currentEditId = id; setModeTransaksi(dataToEdit.jenis === 'pengeluaran');
-            inputKeterangan.value = dataToEdit.keterangan; inputJumlah.value = formatNumberForInput(dataToEdit.jumlah);
-            inputTanggal.value = dataToEdit.tanggal; inputKategori.value = dataToEdit.kategori || ""; 
+            currentEditId = id; 
+            const isEditExpense = dataToEdit.jenis === 'pengeluaran';
+            setModeTransaksi(isEditExpense);
+            inputKeterangan.value = dataToEdit.keterangan; 
+            inputJumlah.value = formatNumberForInput(dataToEdit.jumlah, true);
+            inputTanggal.value = dataToEdit.tanggal; 
+            if (isEditExpense) {
+                inputKategori.value = dataToEdit.kategori || ""; 
+            } else {
+                const catVal = dataToEdit.kategori || "";
+                const hasOpt = Array.from(selectKategoriPemasukan.options).some(opt => opt.value === catVal);
+                if (!hasOpt && catVal) {
+                    const tempOpt = document.createElement('option');
+                    tempOpt.value = catVal;
+                    tempOpt.textContent = catVal;
+                    selectKategoriPemasukan.appendChild(tempOpt);
+                }
+                selectKategoriPemasukan.value = catVal;
+            }
             formTitle.innerText = "Edit Transaksi"; textSubmitForm.innerText = "Update Transaksi";
             btnCancelEdit.classList.remove('hidden'); formTransaksi.classList.add('ring-4', 'ring-run-purple/20', 'dark:ring-white/10');
             formTransaksi.scrollIntoView({ behavior: 'smooth', block: 'center' }); renderUI(); 
