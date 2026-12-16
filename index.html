@@ -42,6 +42,10 @@
     <!-- CHART.JS CDN UNTUK GRAFIK DASHBOARD -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+    <!-- JSPDF & AUTOTABLE CDN UNTUK EKSPOR PDF RINGAN & TAJAM -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
     <!-- FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:wght@600;700;800;900&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -142,14 +146,11 @@
                     Rekam Harian
                 </a>
 
-                <!-- MENU LAPORAN (TERKUNCI SEPERTI INVESTASI) -->
-                <button type="button" id="nav-report" class="w-full flex items-center justify-between px-4 py-3 text-sm font-semibold text-run-purple/45 dark:text-gray-500 hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition cursor-not-allowed">
-                    <span class="flex items-center gap-3">
-                        <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                        Laporan
-                    </span>
-                    <svg class="w-4 h-4 shrink-0 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                </button>
+                <!-- MENU LAPORAN (AKTIF) -->
+                <a href="#report" id="nav-report" class="w-full flex items-center gap-3 px-4 py-3 text-sm font-semibold text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/5 dark:hover:bg-white/5 rounded-xl transition nav-btn">
+                    <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Laporan
+                </a>
 
                 <!-- MENU INVESTASI (DROPDOWN SUB-MENU TERKUNCI) -->
                 <div class="space-y-1">
@@ -192,12 +193,18 @@
 
             <!-- Bottom Sidebar -->
             <div class="p-4 border-t border-run-purple/10 dark:border-white/5 space-y-2">
-                <button id="btn-toggle-dark" class="w-full flex items-center justify-center gap-2 text-sm bg-run-purple/5 dark:bg-white/10 hover:bg-run-purple/10 dark:hover:bg-white/20 text-run-purple dark:text-gray-200 font-bold py-3 px-4 rounded-xl transition duration-300">
-                    <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                    <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <span class="dark:hidden">Mode Gelap</span>
-                    <span class="hidden dark:block">Mode Terang</span>
-                </button>
+                <div class="flex items-center gap-2">
+                    <button id="btn-toggle-dark" class="flex-1 flex items-center justify-center gap-1.5 text-xs bg-run-purple/5 dark:bg-white/10 hover:bg-run-purple/10 dark:hover:bg-white/20 text-run-purple dark:text-gray-200 font-bold py-3 px-2.5 rounded-xl transition duration-300 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <svg class="w-4 h-4 shrink-0 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <span class="dark:hidden">Mode Gelap</span>
+                        <span class="hidden dark:block">Mode Terang</span>
+                    </button>
+                    <a href="/trrack" id="btn-to-trrack" title="Buka AlfReddd Trrack (alfreddd.web.app/trrack)" class="flex items-center justify-center gap-1.5 text-xs bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple hover:text-run-white dark:hover:bg-run-red dark:hover:text-white text-run-purple dark:text-gray-200 font-bold py-3 px-3 rounded-xl transition duration-300 shrink-0 whitespace-nowrap">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        <span>Trrack</span>
+                    </a>
+                </div>
                 <button id="btn-logout" class="w-full flex items-center justify-center gap-2 text-sm bg-run-red/10 dark:bg-run-red/20 hover:bg-run-red hover:text-run-white text-run-red dark:text-[#ff6b84] dark:hover:text-white font-bold py-3 px-4 rounded-xl transition duration-300">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
                     Keluar
@@ -224,307 +231,102 @@
             <main class="flex-1 overflow-y-auto p-4 md:p-8 custom-scroll">
 
                 <!-- ========================================== -->
-                <!-- TAMPILAN: DASHBOARD (DEFAULT LANDING PAGE) -->
+                <!-- TAMPILAN: DASHBOARD UTAMA                  -->
                 <!-- ========================================== -->
                 <div id="view-dashboard" class="max-w-6xl mx-auto pb-24 md:pb-10">
-                    <!-- Header Dashboard -->
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
-                            <h2 class="text-2xl md:text-3xl font-extrabold text-run-purple dark:text-gray-100 tracking-tight">Dashboard Keuangan</h2>
-                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Visualisasi perbandingan Alokasi Anggaran & Realisasi Rencana Pengeluaran</p>
+                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Dashboard Keuangan</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Ringkasan alokasi anggaran dan realisasi pengeluaran bulanan</p>
                         </div>
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5 transition-colors duration-300 flex-1 sm:flex-initial">
+                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
                                 <button type="button" id="dash-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="dash-periode" class="w-full sm:w-auto min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="dash-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="dash-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
                             </div>
-                            <button type="button" id="btn-refresh-dashboard" title="Refresh Data Dashboard" class="p-3 bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 rounded-2xl border border-run-purple/10 dark:border-white/5 transition shrink-0 flex items-center gap-1.5 text-xs font-bold">
+                            <button type="button" id="btn-refresh-dashboard" title="Refresh Dashboard" class="p-3 bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 rounded-2xl border border-run-purple/10 dark:border-white/5 transition shrink-0 flex items-center gap-1.5 text-xs font-bold">
                                 <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
                                 <span class="hidden md:inline">Refresh</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- KPI Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                        <!-- Card 1: Total Pendapatan -->
-                        <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden">
-                            <div class="pointer-events-none absolute -right-6 -top-6 w-24 h-24 bg-run-red rounded-full opacity-60 blur-xl"></div>
-                            <p class="text-[10px] font-bold uppercase tracking-widest text-run-white/75 relative z-10">Pendapatan Bulanan</p>
-                            <h3 id="dash-kpi-income" class="text-xl lg:text-2xl font-extrabold mt-1.5 relative z-10 tabular-nums">Rp 0,00</h3>
-                            <p id="dash-kpi-income-sub" class="text-[10px] text-run-white/60 mt-1 relative z-10">Gaji Pokok + Tukin</p>
+                    <!-- 4 Kartu KPI Utama -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Pendapatan Bulanan</p>
+                            <p id="dash-kpi-income" class="text-xl lg:text-2xl font-extrabold text-run-purple dark:text-white mt-1 tabular-nums">Rp 0,00</p>
+                            <p id="dash-kpi-income-sub" class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400 mt-1 truncate">Gaji: Rp 0,00 • Tukin: Rp 0,00</p>
                         </div>
-
-                        <!-- Card 2: Total Rencana Pengeluaran -->
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <div class="flex items-center justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Rencana Pengeluaran</p>
-                                <span class="w-7 h-7 rounded-xl bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 flex items-center justify-center">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"></path></svg>
-                                </span>
-                            </div>
-                            <h3 id="dash-kpi-rencana" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-purple dark:text-white tabular-nums">Rp 0,00</h3>
-                            <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Target Rencana Kategori</p>
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Rencana Pengeluaran</p>
+                            <p id="dash-kpi-rencana" class="text-xl lg:text-2xl font-extrabold text-run-purple dark:text-white mt-1 tabular-nums">Rp 0,00</p>
+                            <p class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400 mt-1">Total target per kategori</p>
                         </div>
-
-                        <!-- Card 3: Total Realisasi Pengeluaran -->
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <div class="flex items-center justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Realisasi Pengeluaran</p>
-                                <span class="w-7 h-7 rounded-xl bg-run-red/10 dark:bg-run-red/20 text-run-red dark:text-[#ff6b84] flex items-center justify-center">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
-                                </span>
-                            </div>
-                            <h3 id="dash-kpi-realisasi" class="text-xl lg:text-2xl font-extrabold mt-1 text-run-red dark:text-[#ff6b84] tabular-nums">Rp 0,00</h3>
-                            <p id="dash-kpi-persen-terpakai" class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">0,00% dari Budget Belanja</p>
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Realisasi Pengeluaran</p>
+                            <p id="dash-kpi-realisasi" class="text-xl lg:text-2xl font-extrabold text-run-red dark:text-[#ff6b84] mt-1 tabular-nums">Rp 0,00</p>
+                            <p id="dash-kpi-persen-terpakai" class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400 mt-1">0,00% dari Budget Belanja</p>
                         </div>
-
-                        <!-- Card 4: Sisa Budget Pengeluaran Belanja -->
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm">
-                            <div class="flex items-center justify-between">
-                                <p class="text-[10px] font-bold uppercase tracking-widest text-run-purple/60 dark:text-gray-400">Sisa Budget Belanja</p>
-                                <span class="w-7 h-7 rounded-xl bg-green-500/10 text-green-600 dark:text-green-400 flex items-center justify-center">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                </span>
-                            </div>
-                            <h3 id="dash-kpi-sisa" class="text-xl lg:text-2xl font-extrabold mt-1 text-green-600 dark:text-green-400 tabular-nums">Rp 0,00</h3>
-                            <p class="text-[10px] text-run-purple/40 dark:text-gray-500 mt-1">Tersedia bulan ini</p>
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Sisa Budget Belanja</p>
+                            <p id="dash-kpi-sisa" class="text-xl lg:text-2xl font-extrabold text-green-600 dark:text-green-400 mt-1 tabular-nums">Rp 0,00</p>
+                            <p class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400 mt-1">Sisa dana belanja periode ini</p>
                         </div>
                     </div>
 
-                    <!-- BAGIAN 1: GRAFIK REALISASI ALOKASI ANGGARAN -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-                        <!-- Grouped Bar Chart: Rencana vs Realisasi Pos Utama -->
-                        <div class="lg:col-span-8 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col justify-between transition-colors duration-300">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                    <!-- Grafik Realisasi Alokasi Anggaran -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+                        <div class="lg:col-span-7 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col">
+                            <div class="flex flex-wrap justify-between items-center gap-2 mb-4">
                                 <div>
-                                    <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Realisasi Alokasi Anggaran</h3>
-                                    <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Perbandingan Rencana Alokasi vs Realisasi per Pos Utama</p>
+                                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Realisasi Alokasi Anggaran</h3>
+                                    <p class="text-xs text-run-purple/55 dark:text-gray-400">Perbandingan Rencana vs Realisasi per Pos Utama</p>
                                 </div>
                                 <div class="flex items-center gap-3 text-[11px] font-bold">
-                                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-run-purple inline-block"></span> Rencana</span>
-                                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-run-red inline-block"></span> Realisasi</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-run-purple"></span>Rencana</span>
+                                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-run-red"></span>Realisasi</span>
                                 </div>
                             </div>
-                            <div class="relative h-72 w-full">
+                            <div class="relative h-64 w-full">
                                 <canvas id="chart-alokasi-utama"></canvas>
                             </div>
-                            <!-- Ringkasan Kartu Pos Utama -->
-                            <div id="dash-alokasi-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-4 border-t border-run-purple/10 dark:border-white/5">
-                                <!-- Dynamic Cards -->
-                            </div>
+                            <div id="dash-alokasi-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4"></div>
                         </div>
 
-                        <!-- Doughnut & Sub-Pos -->
-                        <div class="lg:col-span-4 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col justify-between transition-colors duration-300">
-                            <div class="mb-4 border-b border-run-purple/10 dark:border-white/5 pb-4">
-                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Porsi & Rincian Sub-Pos</h3>
-                                <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Komposisi alokasi gaji & realisasi sub-pos</p>
-                            </div>
-                            <div class="relative h-44 w-full flex items-center justify-center mb-4">
+                        <div class="lg:col-span-5 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col">
+                            <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Komposisi & Sub-Pos</h3>
+                            <p class="text-xs text-run-purple/55 dark:text-gray-400 mb-4">Proporsi alokasi dan progres sub-pos</p>
+                            <div class="relative h-44 w-full mb-4">
                                 <canvas id="chart-alokasi-komposisi"></canvas>
                             </div>
-                            <div class="space-y-2.5 max-h-56 overflow-y-auto custom-scroll pr-1" id="dash-investasi-sub-list">
-                                <!-- Dynamic Sub-Pos Progress -->
-                            </div>
+                            <div id="dash-investasi-sub-list" class="space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
                         </div>
                     </div>
 
-                    <!-- BAGIAN 2: GRAFIK REALISASI PER KATEGORI (RENCANA PENGELUARAN) -->
-                    <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                    <!-- Grafik & Progress Realisasi per Kategori -->
+                    <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
                             <div>
-                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-100 uppercase tracking-wider">Realisasi Rencana Pengeluaran per Kategori</h3>
-                                <p class="text-xs text-run-purple/50 dark:text-gray-400 mt-0.5">Perbandingan Target Rencana vs Realisasi Pengeluaran Harian</p>
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Realisasi per Kategori (Rencana Pengeluaran)</h3>
+                                <p class="text-xs text-run-purple/55 dark:text-gray-400">Monitoring serapan anggaran per grup maupun detail kategori</p>
                             </div>
-                            <div class="flex gap-1.5 p-1 bg-run-purple/5 dark:bg-dark-input rounded-xl self-start md:self-auto">
+                            <div class="flex p-1 bg-run-purple/5 dark:bg-dark-input rounded-xl border border-run-purple/10 dark:border-white/5">
                                 <button type="button" id="dash-cat-mode-group" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition">Per Grup</button>
                                 <button type="button" id="dash-cat-mode-detail" class="px-3 py-1.5 text-xs font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition">Detail Kategori</button>
                             </div>
                         </div>
 
-                        <div class="relative h-80 w-full mb-6">
+                        <div class="relative h-72 w-full mb-6">
                             <canvas id="chart-rencana-kategori"></canvas>
                         </div>
 
-                        <!-- Progress Cards per Grup/Kategori -->
-                        <div id="dash-kategori-progress-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-run-purple/10 dark:border-white/5">
-                            <!-- Dynamic Progress Cards -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ========================================== -->
-                <!-- TAMPILAN: REKAM HARIAN                     -->
-                <!-- ========================================== -->
-                <div id="view-rekam" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
-                    <div class="flex justify-between items-center gap-4 mb-6">
-                        <div>
-                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Rekam Transaksi Harian</h2>
-                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-0.5">Catat pengeluaran & pemasukan harian Anda dengan cepat</p>
-                        </div>
-                        <button type="button" id="btn-refresh-rekam" title="Refresh Data Rekam Harian" class="p-3 bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 rounded-2xl border border-run-purple/10 dark:border-white/5 transition shrink-0 flex items-center gap-1.5 text-xs font-bold">
-                            <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                            <span class="hidden sm:inline">Refresh</span>
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
-                        
-                        <!-- KIRI: Budget Info, Dompet & Form -->
-                        <div class="lg:col-span-5 flex flex-col">
-                            
-                            <!-- Saldo/Budget Card -->
-                            <div class="bg-gradient-to-br from-run-purple to-[#3a1f50] dark:from-gray-800 dark:to-gray-900 text-white rounded-3xl p-6 sm:p-7 mb-6 shadow-xl border border-run-purple/20 dark:border-white/10 relative overflow-hidden transition-colors duration-300">
-                                <div class="pointer-events-none select-none absolute -right-10 -top-10 w-40 h-40 bg-run-red rounded-full opacity-70 blur-3xl"></div>
-                                <div class="pointer-events-none select-none absolute -left-6 -bottom-6 w-32 h-32 bg-white rounded-full opacity-10 blur-2xl"></div>
-                                
-                                <!-- Header & Nominal Utama Sisa Budget -->
-                                <div class="relative z-20">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <p class="text-white/80 dark:text-gray-300 text-[11px] font-bold uppercase tracking-widest">Sisa Budget Belanja (Bulan Ini)</p>
-                                        <span class="w-8 h-8 rounded-xl bg-white/10 flex items-center justify-center text-white/90 shrink-0">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                        </span>
-                                    </div>
-                                    <h2 id="saldo-total" class="block text-2xl sm:text-3xl xl:text-[34px] font-extrabold tracking-tight text-white dark:text-white leading-tight mt-2 break-words tabular-nums">Rp 0,00</h2>
-                                </div>
-                                
-                                <!-- Rincian Komponen Budget (2x2 Grid Rapi) -->
-                                <div class="relative z-20 mt-5 pt-4 border-t border-white/15 dark:border-white/10 grid grid-cols-2 gap-2.5">
-                                    <div class="bg-white/10 dark:bg-white/[0.06] backdrop-blur-sm px-3.5 py-2.5 rounded-2xl border border-white/10 flex flex-col justify-between">
-                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-white/70 dark:text-gray-400">Anggaran</span>
-                                        <strong id="budget-tersedia" class="text-xs sm:text-[13px] font-extrabold text-white dark:text-gray-100 mt-1 tabular-nums">Rp 0,00</strong>
-                                    </div>
-                                    <div class="bg-white/10 dark:bg-white/[0.06] backdrop-blur-sm px-3.5 py-2.5 rounded-2xl border border-white/10 flex flex-col justify-between">
-                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-white/70 dark:text-gray-400">Tambahan</span>
-                                        <strong id="budget-tambahan" class="text-xs sm:text-[13px] font-extrabold text-emerald-300 dark:text-emerald-400 mt-1 tabular-nums">+Rp 0,00</strong>
-                                    </div>
-                                    <div class="bg-white/10 dark:bg-white/[0.06] backdrop-blur-sm px-3.5 py-2.5 rounded-2xl border border-white/10 flex flex-col justify-between">
-                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-white/70 dark:text-gray-400">Pengurangan Khusus</span>
-                                        <strong id="budget-pengurangan-khusus" class="text-xs sm:text-[13px] font-extrabold text-amber-300 dark:text-amber-400 mt-1 tabular-nums">-Rp 0,00</strong>
-                                    </div>
-                                    <div class="bg-white/10 dark:bg-white/[0.06] backdrop-blur-sm px-3.5 py-2.5 rounded-2xl border border-white/10 flex flex-col justify-between">
-                                        <span class="text-[10px] font-semibold uppercase tracking-wider text-white/70 dark:text-gray-400">Pengeluaran Lainnya</span>
-                                        <strong id="budget-pengeluaran-lainnya" class="text-xs sm:text-[13px] font-extrabold text-rose-300 dark:text-[#ff6b84] mt-1 tabular-nums">-Rp 0,00</strong>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- FITUR DOMPET / SUMBER DANA (COLLAPSIBLE) -->
-                            <div class="mb-6 bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm transition-colors duration-300">
-                                <button type="button" id="btn-toggle-dompet" class="w-full flex items-center justify-between gap-3 text-left group focus:outline-none">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="w-9 h-9 rounded-xl bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 flex items-center justify-center shrink-0">
-                                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
-                                        </div>
-                                        <div class="min-w-0">
-                                            <h4 class="text-xs font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Dompet & Sumber Dana</h4>
-                                            <p id="dompet-header-badge" class="text-[11px] font-bold text-green-600 dark:text-green-400 mt-0.5 truncate">Rp 0,00 • Sesuai anggaran</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 bg-run-purple/5 dark:bg-dark-input group-hover:bg-run-purple/10 dark:group-hover:bg-white/10 text-run-purple dark:text-gray-200 px-3 py-1.5 rounded-xl transition shrink-0">
-                                        <span id="dompet-toggle-text" class="text-[11px] font-bold">Buka</span>
-                                        <svg id="dompet-chevron" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
-                                    </div>
-                                </button>
-
-                                <!-- Konten Dompet yang Dapat Dibuka / Tutup -->
-                                <div id="dompet-collapsible-content" class="hidden mt-3 pt-3 border-t border-run-purple/10 dark:border-white/5">
-                                    <div class="flex items-center justify-between gap-2 mb-3">
-                                        <p class="text-[10px] text-run-purple/50 dark:text-gray-400 font-medium">Total saldo dompet harus sesuai dengan sisa anggaran</p>
-                                        <button type="button" id="btn-save-dompet" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-[11px] font-bold py-1.5 px-3 rounded-xl transition shadow-sm shrink-0">
-                                            Simpan
-                                        </button>
-                                    </div>
-
-                                    <!-- Ringkasan Total Dompet & Status Kesesuaian -->
-                                    <div class="bg-run-purple/5 dark:bg-dark-input rounded-2xl p-3.5 mb-3">
-                                        <div class="flex justify-between items-center">
-                                            <span class="text-xs font-bold text-run-purple/70 dark:text-gray-300">Total Saldo Dompet:</span>
-                                            <span id="dompet-total-display" class="text-base font-extrabold text-run-purple dark:text-white tabular-nums">Rp 0,00</span>
-                                        </div>
-                                        <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-start gap-2 bg-green-500/15 text-green-700 dark:text-green-400">
-                                            <!-- Dynamic Status / Warning -->
-                                        </div>
-                                    </div>
-
-                                    <!-- Daftar 10 Sumber Dana (Manual Input) -->
-                                    <div id="dompet-inputs-grid" class="grid grid-cols-2 gap-2.5">
-                                        <!-- Dynamic Wallet Inputs -->
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Form Input Transaksi -->
-                            <form id="form-transaksi" class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm relative transition-colors duration-300">
-                                <h3 id="form-title" class="text-sm font-bold text-run-purple dark:text-gray-200 mb-5 uppercase tracking-widest border-b border-run-purple/10 dark:border-white/5 pb-4">Tambah Transaksi Baru</h3>
-                                
-                                <div class="flex gap-2 p-1.5 bg-run-purple/5 dark:bg-dark-input rounded-2xl mb-6">
-                                    <button type="button" id="tab-pengeluaran" class="flex-1 py-3 text-sm font-bold rounded-xl bg-run-red text-run-white shadow-md transition-all">Pengeluaran</button>
-                                    <button type="button" id="tab-pemasukan" class="flex-1 py-3 text-sm font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all">Pemasukan</button>
-                                </div>
-                                
-                                <div class="flex flex-col sm:flex-row gap-4 mb-4">
-                                    <div class="w-full sm:w-2/5">
-                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Jumlah (Rp)</label>
-                                        <input type="text" id="jumlah" inputmode="decimal" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition" placeholder="10.000,50">
-                                    </div>
-                                    <div class="w-full sm:w-3/5">
-                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Kategori</label>
-                                        <!-- Mode Pengeluaran: Ketik Kode / Datalist -->
-                                        <input type="text" id="kategori" list="kategori-options" autocomplete="off" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition" placeholder="Cth: 11 (Ketik kode)">
-                                        <datalist id="kategori-options"></datalist>
-                                        <!-- Mode Pemasukan: Dropdown Standar -->
-                                        <select id="kategori-pemasukan-select" class="hidden w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-purple outline-none transition cursor-pointer">
-                                        </select>
-                                    </div>
-                                </div>
-                                
-                                <div class="flex flex-col sm:flex-row gap-4 mb-6">
-                                    <div class="w-full sm:w-2/3">
-                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Nama Transaksi <span class="text-[10px] font-normal text-run-purple/50 dark:text-gray-400 normal-case">(Opsional)</span></label>
-                                        <input type="text" id="keterangan" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red dark:focus:border-run-red outline-none transition" placeholder="Kosong = otomatis nama kategori">
-                                    </div>
-                                    <div class="w-full sm:w-1/3">
-                                        <label class="block text-run-purple dark:text-gray-300 text-xs font-bold mb-2 uppercase tracking-wide">Tanggal</label>
-                                        <input type="date" id="tanggal" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3.5 px-4 text-run-purple dark:text-white font-medium focus:bg-run-white dark:focus:bg-gray-800 focus:ring-0 focus:border-run-red outline-none transition cursor-pointer">
-                                    </div>
-                                </div>
-
-                                <div class="flex gap-2">
-                                    <button type="button" id="btn-cancel-edit" class="hidden bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-3.5 px-4 rounded-xl transition duration-300 w-1/3">Batal</button>
-                                    <button type="submit" id="btn-submit-form" class="flex-1 bg-run-red hover:bg-[#c40024] text-run-white font-bold py-3.5 px-4 rounded-xl transition duration-300 shadow-lg shadow-run-red/20 flex items-center justify-center gap-2">
-                                        <svg class="w-5 h-5 icon-submit" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
-                                        <span id="text-submit-form">Simpan Transaksi</span>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-
-                        <!-- KANAN: Daftar Transaksi -->
-                        <div class="lg:col-span-7 mt-4 lg:mt-0">
-                            <div class="flex justify-between items-end mb-5 px-1">
-                                <h3 class="text-lg font-extrabold text-run-purple dark:text-gray-100">Riwayat Terakhir</h3>
-                            </div>
-                            
-                            <div>
-                                <ul id="daftar-transaksi" class="space-y-4"></ul>
-                                
-                                <div id="empty-state" class="hidden text-center py-16 bg-run-purple/5 dark:bg-dark-card rounded-3xl border-2 border-dashed border-run-purple/10 dark:border-white/5 transition-colors duration-300">
-                                    <div class="w-20 h-20 bg-run-white dark:bg-dark-input rounded-full flex items-center justify-center mx-auto mb-5 shadow-sm text-run-purple/30 dark:text-gray-500">
-                                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                                    </div>
-                                    <p class="text-run-purple/60 dark:text-gray-400 font-bold text-base">Belum ada transaksi dicatat.</p>
-                                    <p class="text-run-purple/40 dark:text-gray-500 text-sm mt-1">Isi form di samping untuk memulai.</p>
-                                </div>
-                            </div>
-                        </div>
+                        <div id="dash-kategori-progress-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
                     </div>
                 </div>
 
@@ -532,19 +334,17 @@
                 <!-- TAMPILAN: ALOKASI ANGGARAN                 -->
                 <!-- ========================================== -->
                 <div id="view-perencanaan" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
-                    
-                    <!-- Header & Pilihan Periode -->
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Pendapatan dan Alokasi Anggaran</h2>
-                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Atur pembagian gaji bulanan dan rincian pos anggaran secara fleksibel</p>
+                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Alokasi Anggaran</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Atur sumber pendapatan dan pembagian persentase pos anggaran bulanan</p>
                         </div>
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5 transition-colors duration-300 flex-1 sm:flex-initial">
+                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
                                 <button type="button" id="plan-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="plan-periode" class="w-full sm:w-auto min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="plan-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="plan-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -556,116 +356,102 @@
                         </div>
                     </div>
 
-                    <!-- Panel Pendapatan & Ringkasan -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
-                        <div class="lg:col-span-5 bg-run-purple dark:bg-gray-800 text-run-white rounded-3xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between transition-colors duration-300">
-                            <div class="pointer-events-none absolute -right-8 -top-8 w-36 h-36 bg-run-red rounded-full opacity-80 blur-2xl"></div>
-                            <div class="relative z-10">
-                                <span class="text-xs font-bold uppercase tracking-widest text-run-white/70 dark:text-gray-300">Total Pendapatan Bulanan</span>
-                                <h3 id="plan-total-income" class="text-3xl lg:text-4xl font-extrabold tracking-tight mt-1 text-run-white tabular-nums">Rp 0,00</h3>
+                    <!-- Kartu Pendapatan Bulanan -->
+                    <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm mb-6">
+                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-5 border-b border-run-purple/10 dark:border-white/5 pb-4">
+                            <div>
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Sumber Pendapatan Bulanan</h3>
+                                <p class="text-xs text-run-purple/55 dark:text-gray-400">Dasar penghitungan nominal tiap pos alokasi</p>
                             </div>
-                            <div class="relative z-10 mt-6 pt-4 border-t border-run-white/10 flex flex-wrap justify-between items-center gap-2 text-xs text-run-white/80 dark:text-gray-300">
-                                <span>Gaji Pokok: <strong id="summary-gaji-pokok" class="tabular-nums">Rp 0,00</strong></span>
-                                <span>Tukin: <strong id="summary-tukin" class="tabular-nums">Rp 0,00</strong></span>
+                            <div class="bg-run-purple/5 dark:bg-dark-input px-4 py-2.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
+                                <span class="text-[10px] font-bold uppercase text-run-purple/55 dark:text-gray-400 block">Total Pendapatan</span>
+                                <span id="plan-total-income" class="text-lg font-extrabold text-run-purple dark:text-white tabular-nums">Rp 0,00</span>
                             </div>
                         </div>
 
-                        <!-- Form Input Pendapatan Bulanan -->
-                        <div class="lg:col-span-7 bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col justify-center transition-colors duration-300">
-                            <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider mb-4 border-b border-run-purple/10 dark:border-white/5 pb-3">Input Gaji & Tunjangan</h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-400 uppercase mb-1.5">Gaji Pokok (Rp)</label>
-                                    <input type="text" id="input-gaji-pokok" inputmode="decimal" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-400 uppercase mb-1.5">Tunjangan Kinerja (Rp)</label>
-                                    <input type="text" id="input-tukin" inputmode="decimal" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border border-run-purple/10 dark:border-white/5 rounded-xl py-3 px-4 font-bold text-run-purple dark:text-white outline-none focus:border-run-red transition">
-                                </div>
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-300 mb-1.5">Gaji Pokok (Rp)</label>
+                                <input type="text" inputmode="decimal" id="input-gaji-pokok" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:border-run-purple outline-none transition">
+                                <p class="text-[11px] text-run-purple/50 dark:text-gray-400 mt-1">Tersimpan: <span id="summary-gaji-pokok" class="font-bold">Rp 0,00</span></p>
                             </div>
-                            <button id="btn-save-income" class="mt-4 bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white font-bold py-3 px-6 rounded-xl transition shadow-md text-xs tracking-wider uppercase flex items-center justify-center gap-2">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                Simpan Pendapatan
-                            </button>
+                            <div class="md:col-span-4">
+                                <label class="block text-xs font-bold text-run-purple/70 dark:text-gray-300 mb-1.5">Tunjangan Kinerja (Rp)</label>
+                                <input type="text" inputmode="decimal" id="input-tukin" placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-2.5 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:border-run-purple outline-none transition">
+                                <p class="text-[11px] text-run-purple/50 dark:text-gray-400 mt-1">Tersimpan: <span id="summary-tukin" class="font-bold">Rp 0,00</span></p>
+                            </div>
+                            <div class="md:col-span-4">
+                                <button type="button" id="btn-save-income" class="w-full bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-3 px-5 rounded-xl transition shadow-md text-sm">Simpan Pendapatan</button>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- BANNER Cerdas Limpahan Sisa Anggaran -->
-                    <div class="bg-gradient-to-r from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white rounded-3xl p-6 shadow-md mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border dark:border-gray-700 transition-colors duration-300">
-                        <div class="flex items-center gap-4">
-                            <div class="w-12 h-12 bg-run-white/10 rounded-2xl flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6 text-run-red dark:text-[#ff6b84]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <!-- Banner Fitur Limpahan Sisa Otomatis -->
+                    <div class="bg-gradient-to-r from-run-purple to-[#3d1d56] text-white p-5 rounded-3xl shadow-md mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="flex items-start sm:items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-run-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                             </div>
                             <div>
-                                <h4 class="font-bold text-base">Fitur Limpahan Sisa Otomatis</h4>
-                                <p class="text-xs text-run-white/70 dark:text-gray-400 mt-0.5">Jumlah bersih sisa anggaran (positif maupun negatif) dari realisasi pos lain akan <strong>otomatis & seketika</strong> dialihkan ke Pengeluaran Belanja.</p>
+                                <h4 class="text-sm font-extrabold">Fitur Limpahan Sisa Otomatis</h4>
+                                <p class="text-xs text-white/75 mt-0.5">Jumlah bersih sisa anggaran (positif maupun negatif) dari realisasi pos lain akan <strong>otomatis &amp; seketika</strong> dialihkan ke Pengeluaran Belanja.</p>
                             </div>
                         </div>
-                        
-                        <div class="flex items-center gap-3 shrink-0 bg-run-white/10 dark:bg-black/20 py-2.5 px-4 rounded-xl">
-                            <span class="text-xs font-bold text-run-white/90 uppercase tracking-wide" id="label-limpahan">Nonaktif</span>
-                            <label class="relative inline-flex items-center cursor-pointer">
-                                <input type="checkbox" id="toggle-limpahan" class="sr-only peer">
-                                <div class="w-12 h-6 bg-run-purple/40 dark:bg-gray-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-run-red"></div>
-                            </label>
-                        </div>
+                        <label class="relative inline-flex items-center gap-2.5 cursor-pointer bg-white/10 px-4 py-2 rounded-2xl shrink-0 select-none">
+                            <span id="label-limpahan" class="text-xs font-extrabold uppercase tracking-wider">Nonaktif</span>
+                            <input type="checkbox" id="toggle-limpahan" class="sr-only peer">
+                            <span class="w-10 h-5 bg-white/25 rounded-full relative transition peer-checked:bg-green-500 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-all peer-checked:after:translate-x-5"></span>
+                        </label>
                     </div>
 
-                    <!-- Tabel / List Perencanaan & Realisasi (FLEKSIBEL) -->
-                    <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden transition-colors duration-300">
-                        <div class="p-5 border-b border-run-purple/10 dark:border-white/5 bg-run-purple/5 dark:bg-white/5 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                    <!-- Tabel Rincian Pos Anggaran & Realisasi -->
+                    <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-run-purple/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                             <div>
-                                <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Rincian Pos Anggaran & Realisasi</h3>
-                                <p class="text-[11px] text-run-purple/50 dark:text-gray-400 mt-0.5">Klik nama pos untuk mengubahnya, aktifkan <strong>Bagi Pos</strong> untuk memecah sub-pos, dan pastikan total alokasi = 100,00%</p>
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Rincian Pos Anggaran &amp; Realisasi</h3>
+                                <p class="text-xs text-run-purple/55 dark:text-gray-400 mt-0.5">Klik nama pos untuk mengubahnya, aktifkan <strong>Bagi Pos</strong> untuk memecah sub-pos, dan pastikan total alokasi = 100,00%</p>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
-                                <button type="button" id="btn-add-main-pos" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-xs font-bold py-2 px-3.5 rounded-xl transition shadow-sm whitespace-nowrap flex items-center gap-1.5">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-                                    <span>Tambah Pos</span>
-                                </button>
-                                <button type="button" id="btn-save-all-plan" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap">Simpan Perubahan</button>
+                            <div class="flex items-center gap-2 w-full sm:w-auto">
+                                <button type="button" id="btn-add-main-pos" class="flex-1 sm:flex-initial bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-4 rounded-xl transition text-xs whitespace-nowrap">+ Tambah Pos</button>
+                                <button type="button" id="btn-save-all-plan" class="flex-1 sm:flex-initial bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md text-xs whitespace-nowrap">Simpan Perubahan</button>
                             </div>
                         </div>
 
-                        <!-- Bar Peringatan Validasi Total 100% -->
-                        <div id="plan-warning" class="hidden mx-5 mt-4 text-run-red dark:text-[#ff6b84] text-xs font-bold bg-run-red/10 dark:bg-red-900/30 border border-run-red/20 py-3 px-4 rounded-2xl"></div>
-                        
+                        <div id="plan-warning" class="hidden mx-6 mt-4 p-3.5 rounded-2xl bg-run-red/10 border border-run-red/25 text-run-red dark:text-[#ff6b84] text-xs font-bold space-y-1"></div>
+
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="text-[11px] uppercase font-extrabold text-run-purple/60 dark:text-gray-400 border-b border-run-purple/10 dark:border-white/5 bg-run-white dark:bg-dark-card transition-colors duration-300">
-                                        <th class="p-4 min-w-[260px]">Nama Pos & Opsi Bagi Pos</th>
-                                        <th class="p-4 min-w-[130px]">% Alokasi</th>
-                                        <th class="p-4 min-w-[155px]">Target Rencana (Rp)</th>
-                                        <th class="p-4 min-w-[155px]">Realisasi (Rp)</th>
-                                        <th class="p-4 min-w-[150px]">Sisa / Selisih (Rp)</th>
-                                        <th class="p-4 text-center w-16">Aksi</th>
+                                    <tr class="border-b border-run-purple/10 dark:border-white/5 text-[11px] font-extrabold uppercase tracking-wider text-run-purple/55 dark:text-gray-400 bg-run-purple/[0.02] dark:bg-white/[0.02]">
+                                        <th class="p-4 min-w-[230px]">Nama Pos &amp; Opsi Bagi Pos</th>
+                                        <th class="p-4 w-32">% Alokasi</th>
+                                        <th class="p-4 w-40">Target Rencana (Rp)</th>
+                                        <th class="p-4 w-40">Realisasi (Rp)</th>
+                                        <th class="p-4 w-40">Sisa / Selisih (Rp)</th>
+                                        <th class="p-4 w-20 text-center">Aksi</th>
                                     </tr>
                                 </thead>
-                                <tbody id="table-plan-body" class="divide-y divide-run-purple/5 dark:divide-white/5 text-sm font-semibold text-run-purple dark:text-gray-200">
-                                    <!-- Dynamic rows rendering -->
-                                </tbody>
+                                <tbody id="table-plan-body" class="divide-y divide-run-purple/10 dark:divide-white/5 text-sm"></tbody>
                             </table>
                         </div>
                     </div>
-
                 </div>
-                
+
                 <!-- ========================================== -->
                 <!-- TAMPILAN: RENCANA PENGELUARAN              -->
                 <!-- ========================================== -->
                 <div id="view-rencana-pengeluaran" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Rencana Pengeluaran Terperinci</h2>
-                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Rincikan budget Anda ke setiap kategori dan pantau batas pengeluarannya.</p>
+                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Rencana Pengeluaran</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Rincian target kuantitas, harga satuan, dan realisasi per kategori</p>
                         </div>
                         <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5 transition-colors duration-300 flex-1 sm:flex-initial">
+                            <div class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
                                 <button type="button" id="rencana-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
                                 </button>
-                                <input type="month" id="rencana-periode" class="w-full sm:w-auto min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <input type="month" id="rencana-periode" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
                                 <button type="button" id="rencana-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                                 </button>
@@ -677,57 +463,280 @@
                         </div>
                     </div>
 
-                    <!-- Ringkasan Dashboard Rencana -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                        <div class="bg-gradient-to-br from-run-purple to-indigo-900 dark:from-gray-800 dark:to-gray-900 text-run-white p-5 rounded-3xl shadow-lg relative overflow-hidden flex flex-col justify-center">
-                            <div class="pointer-events-none absolute -right-6 -top-6 w-28 h-28 bg-run-red rounded-full opacity-50 blur-xl"></div>
-                            <p class="text-[10px] font-bold text-run-white/70 uppercase tracking-widest relative z-10">Budget Tersedia</p>
-                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 relative z-10 tabular-nums" id="rp-summary-budget">Rp 0,00</h4>
-                            <p class="text-[10px] mt-1 text-run-white/60 relative z-10 leading-tight">Anggaran + Pemasukan Khusus - Peng. Khusus</p>
+                    <!-- 3 Kartu Ringkasan Atas -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Budget Tersedia</p>
+                            <p id="rp-summary-budget" class="text-xl lg:text-2xl font-extrabold text-run-purple dark:text-white mt-1 tabular-nums">Rp 0,00</p>
+                            <p class="text-[11px] font-medium text-run-purple/55 dark:text-gray-400 mt-1">Anggaran + Pemasukan - Pengurangan Khusus</p>
                         </div>
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
-                            <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Rencana (Rp)</p>
-                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100 tabular-nums" id="rp-summary-rencana">Rp 0,00</h4>
-                            <p class="text-[10px] mt-1 text-run-purple/40 dark:text-gray-500 leading-tight">Akumulasi Qty × Harga Satuan</p>
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Total Rencana</p>
+                            <p id="rp-summary-rencana" class="text-xl lg:text-2xl font-extrabold text-run-purple dark:text-white mt-1 tabular-nums">Rp 0,00</p>
+                            <p class="text-[11px] font-medium text-run-purple/55 dark:text-gray-400 mt-1">Akumulasi Qty × Harga Satuan</p>
                         </div>
-                        <div class="bg-run-white dark:bg-dark-card border border-run-purple/10 dark:border-white/5 p-5 rounded-3xl shadow-sm flex flex-col justify-center">
-                            <p class="text-[10px] font-bold text-run-purple/70 dark:text-gray-400 uppercase tracking-widest">Total Realisasi (Rp)</p>
-                            <h4 class="text-2xl lg:text-3xl font-extrabold mt-1 text-run-purple dark:text-gray-100 tabular-nums" id="rp-summary-realisasi">Rp 0,00</h4>
-                            <p class="text-[10px] mt-1 text-run-purple/40 dark:text-gray-500 leading-tight">Total pengeluaran kategori di bawah</p>
+                        <div class="bg-run-white dark:bg-dark-card p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-run-purple/50 dark:text-gray-400">Total Realisasi</p>
+                            <p id="rp-summary-realisasi" class="text-xl lg:text-2xl font-extrabold text-run-red dark:text-[#ff6b84] mt-1 tabular-nums">Rp 0,00</p>
+                            <p class="text-[11px] font-medium text-run-purple/55 dark:text-gray-400 mt-1">Total pengeluaran tercatat bulan ini</p>
                         </div>
                     </div>
-                    
-                    <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden transition-colors duration-300">
-                        <div class="p-5 border-b border-run-purple/10 dark:border-white/5 bg-run-purple/5 dark:bg-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
-                            <h3 class="text-sm font-extrabold text-run-purple dark:text-gray-200 uppercase tracking-wider">Detail Kategori Pengeluaran</h3>
-                            <div class="flex flex-wrap items-center justify-center gap-2 w-full md:w-auto">
-                                <button type="button" id="btn-copy-prev-rencana" class="bg-run-purple dark:bg-gray-700 hover:bg-[#3d1d56] dark:hover:bg-gray-600 text-run-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    <span>Gunakan Rencana Bulan Lalu</span>
-                                </button>
-                                <button type="button" id="btn-save-rencana" class="bg-green-600 hover:bg-green-700 text-white text-xs font-bold py-2 px-4 rounded-xl transition shadow-sm whitespace-nowrap flex items-center gap-1.5">
-                                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
-                                    <span>Simpan Rencana</span>
-                                </button>
+
+                    <!-- Tabel Rencana Pengeluaran -->
+                    <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden">
+                        <div class="p-5 sm:p-6 border-b border-run-purple/10 dark:border-white/5 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-3">
+                            <p class="text-xs font-bold text-run-purple/60 dark:text-gray-400">Isi jumlah dan harga satuan per kategori lalu klik Simpan Rencana</p>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <button type="button" id="btn-copy-prev-rencana" class="bg-run-purple/10 dark:bg-white/10 hover:bg-run-purple/20 dark:hover:bg-white/20 text-run-purple dark:text-white font-bold py-2.5 px-4 rounded-xl transition text-xs whitespace-nowrap">Gunakan Rencana Bulan Lalu</button>
+                                <button type="button" id="btn-save-rencana" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-5 rounded-xl transition shadow-md text-xs whitespace-nowrap">Simpan Rencana</button>
                             </div>
                         </div>
-                        
+
                         <div class="overflow-x-auto">
                             <table class="w-full text-left border-collapse">
                                 <thead>
-                                    <tr class="text-[11px] uppercase font-extrabold text-run-purple/60 dark:text-gray-400 border-b border-run-purple/10 dark:border-white/5 bg-run-white dark:bg-dark-card transition-colors duration-300">
-                                        <th class="p-4 min-w-[220px]">Kategori Pengeluaran</th>
-                                        <th class="p-4 min-w-[100px]">Jumlah (Qty)</th>
-                                        <th class="p-4 min-w-[150px]">Harga Satuan (Rp)</th>
-                                        <th class="p-4 min-w-[150px]">Total Rencana (Rp)</th>
-                                        <th class="p-4 min-w-[150px]">Realisasi (Rp)</th>
-                                        <th class="p-4 text-center">Status</th>
+                                    <tr class="border-b border-run-purple/10 dark:border-white/5 text-[11px] font-extrabold uppercase tracking-wider text-run-purple/55 dark:text-gray-400 bg-run-purple/[0.02] dark:bg-white/[0.02]">
+                                        <th class="p-4 min-w-[210px]">Kategori</th>
+                                        <th class="p-4 w-28">Jumlah (Qty)</th>
+                                        <th class="p-4 w-40">Harga Satuan (Rp)</th>
+                                        <th class="p-4 w-40">Total Rencana (Rp)</th>
+                                        <th class="p-4 w-40">Realisasi (Rp)</th>
+                                        <th class="p-4 w-32 text-center">Status</th>
                                     </tr>
                                 </thead>
-                                <tbody id="table-rencana-body" class="divide-y divide-run-purple/5 dark:divide-white/5 text-sm font-semibold text-run-purple dark:text-gray-200">
-                                    <!-- Dynamic Render: Rencana Pengeluaran -->
-                                </tbody>
+                                <tbody id="table-rencana-body" class="divide-y divide-run-purple/10 dark:divide-white/5 text-sm"></tbody>
                             </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAMPILAN: REKAM HARIAN                     -->
+                <!-- ========================================== -->
+                <div id="view-rekam" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
+                    <div class="flex justify-between items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Rekam Harian</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-0.5">Catat pengeluaran dan pemasukan harian dengan cepat</p>
+                        </div>
+                        <button type="button" id="btn-refresh-rekam" title="Refresh Rekam Harian" class="p-3 bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 rounded-2xl border border-run-purple/10 dark:border-white/5 transition shrink-0 flex items-center gap-1.5 text-xs font-bold">
+                            <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span class="hidden sm:inline">Refresh</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                        <!-- Kolom Kiri: Kartu Sisa Budget, Dompet, & Form Transaksi -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <!-- Highlight Sisa Budget Expense -->
+                            <div class="relative overflow-hidden rounded-3xl p-6 bg-gradient-to-br from-run-purple via-[#4a2366] to-[#7a1638] text-white shadow-xl">
+                                <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+                                <div class="relative z-20">
+                                    <p class="text-[11px] font-bold uppercase tracking-widest text-white/75">Sisa Budget Expense (Bulan Ini)</p>
+                                    <span id="saldo-total" class="block text-2xl sm:text-3xl xl:text-[34px] font-extrabold tracking-tight leading-tight mt-2 break-words tabular-nums text-white">Rp 0,00</span>
+
+                                    <div class="h-px bg-white/15 my-4"></div>
+
+                                    <div class="grid grid-cols-2 gap-2.5">
+                                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3">
+                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-white/70">Anggaran</span>
+                                            <span id="budget-tersedia" class="block text-xs sm:text-sm font-extrabold text-white mt-0.5 tabular-nums break-words">Rp 0,00</span>
+                                        </div>
+                                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3">
+                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-white/70">Tambahan</span>
+                                            <span id="budget-tambahan" class="block text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5 tabular-nums break-words">+Rp 0,00</span>
+                                        </div>
+                                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3">
+                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-white/70">Pengurangan Khusus</span>
+                                            <span id="budget-pengurangan-khusus" class="block text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5 tabular-nums break-words">-Rp 0,00</span>
+                                        </div>
+                                        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-3">
+                                            <span class="block text-[10px] font-bold uppercase tracking-wider text-white/70">Pengeluaran Lainnya</span>
+                                            <span id="budget-pengeluaran-lainnya" class="block text-xs sm:text-sm font-extrabold text-rose-300 mt-0.5 tabular-nums break-words">-Rp 0,00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Dompet & Sumber Dana (Collapsible) -->
+                            <div class="bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden">
+                                <button type="button" id="btn-toggle-dompet" class="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02] transition">
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-xs font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Dompet &amp; Sumber Dana</h3>
+                                        <p id="dompet-header-badge" class="text-[11px] font-bold text-run-purple/60 dark:text-gray-400 mt-0.5 truncate">Rp 0,00 • Sesuai anggaran</p>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 text-xs font-bold text-run-purple dark:text-gray-300 bg-run-purple/5 dark:bg-dark-input px-3 py-1.5 rounded-xl shrink-0">
+                                        <span id="dompet-toggle-text">Buka</span>
+                                        <svg id="dompet-chevron" class="w-4 h-4 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+                                    </div>
+                                </button>
+
+                                <div id="dompet-collapsible-content" class="hidden px-4 sm:px-5 pb-5 pt-2 border-t border-run-purple/10 dark:border-white/5">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <span class="text-xs font-bold text-run-purple/60 dark:text-gray-400">Total Saldo Dompet:</span>
+                                        <span id="dompet-total-display" class="text-sm font-extrabold text-run-purple dark:text-white tabular-nums">Rp 0,00</span>
+                                    </div>
+                                    <div id="dompet-inputs-grid" class="grid grid-cols-2 gap-2.5"></div>
+                                    <div id="dompet-status-alert" class="mt-2.5 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 bg-green-500/15 text-green-700 dark:text-green-400"></div>
+                                    <button type="button" id="btn-save-dompet" class="w-full mt-3 bg-run-purple hover:bg-[#3d1d56] text-run-white font-bold py-2.5 px-4 rounded-xl transition text-xs">Simpan Saldo Dompet</button>
+                                </div>
+                            </div>
+
+                            <!-- Form Tambah Transaksi Baru -->
+                            <div class="bg-run-white dark:bg-dark-card p-6 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm">
+                                <div class="flex justify-between items-center mb-4 border-b border-run-purple/10 dark:border-white/5 pb-3">
+                                    <h3 id="form-title" class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-white">Tambah Transaksi Baru</h3>
+                                    <button type="button" id="btn-cancel-edit" class="hidden text-xs font-bold text-run-red hover:underline">Batal Edit</button>
+                                </div>
+
+                                <form id="form-transaksi" class="space-y-4">
+                                    <div class="flex gap-2 p-1.5 bg-run-purple/5 dark:bg-dark-input rounded-2xl">
+                                        <button type="button" id="tab-pengeluaran" class="flex-1 py-3 text-sm font-bold rounded-xl bg-run-red text-run-white shadow-md transition-all">Pengeluaran</button>
+                                        <button type="button" id="tab-pemasukan" class="flex-1 py-3 text-sm font-bold rounded-xl text-run-purple/50 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all">Pemasukan</button>
+                                    </div>
+
+                                    <!-- Baris 1: Jumlah (40%) & Kategori (60%) -->
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <div class="w-full sm:w-[40%]">
+                                            <label for="jumlah" class="block text-[11px] font-bold uppercase tracking-wider text-run-purple/70 dark:text-gray-300 mb-1.5">Jumlah (Rp)</label>
+                                            <input type="text" inputmode="decimal" id="jumlah" required placeholder="0,00" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3 px-3.5 text-sm font-extrabold text-run-purple dark:text-white focus:bg-run-white dark:focus:bg-gray-800 focus:border-run-red outline-none transition">
+                                        </div>
+                                        <div class="w-full sm:w-[60%]">
+                                            <label class="block text-[11px] font-bold uppercase tracking-wider text-run-purple/70 dark:text-gray-300 mb-1.5">Kategori</label>
+                                            <input type="text" id="kategori" list="kategori-options" autocomplete="off" required placeholder="Ketik kode / kategori..." class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3 px-3.5 text-sm font-bold text-run-purple dark:text-white focus:bg-run-white dark:focus:bg-gray-800 focus:border-run-red outline-none transition">
+                                            <datalist id="kategori-options"></datalist>
+                                            <select id="kategori-pemasukan-select" class="hidden w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3 px-3.5 text-sm font-bold text-run-purple dark:text-white focus:bg-run-white dark:focus:bg-gray-800 focus:border-run-purple outline-none transition cursor-pointer"></select>
+                                        </div>
+                                    </div>
+
+                                    <!-- Baris 2: Nama Transaksi (Opsional) & Tanggal -->
+                                    <div class="flex flex-col sm:flex-row gap-3">
+                                        <div class="w-full sm:w-[60%]">
+                                            <label for="keterangan" class="block text-[11px] font-bold uppercase tracking-wider text-run-purple/70 dark:text-gray-300 mb-1.5">Nama Transaksi <span class="font-normal normal-case text-run-purple/45 dark:text-gray-500">(Opsional)</span></label>
+                                            <input type="text" id="keterangan" placeholder="Otomatis dari kategori jika kosong" class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3 px-3.5 text-sm font-semibold text-run-purple dark:text-white focus:bg-run-white dark:focus:bg-gray-800 focus:border-run-purple outline-none transition">
+                                        </div>
+                                        <div class="w-full sm:w-[40%]">
+                                            <label for="tanggal" class="block text-[11px] font-bold uppercase tracking-wider text-run-purple/70 dark:text-gray-300 mb-1.5">Tanggal</label>
+                                            <input type="date" id="tanggal" required class="w-full bg-run-purple/5 dark:bg-dark-input border-2 border-transparent dark:border-white/5 rounded-xl py-3 px-3 text-sm font-bold text-run-purple dark:text-white focus:bg-run-white dark:focus:bg-gray-800 focus:border-run-purple outline-none transition cursor-pointer">
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" id="btn-submit-form" class="w-full bg-run-red hover:bg-[#c40024] text-run-white font-bold py-3.5 px-5 rounded-2xl transition shadow-lg shadow-run-red/20 flex items-center justify-center gap-2 text-sm">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                        <span id="text-submit-form">Simpan Transaksi</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Kanan: Riwayat Transaksi Terakhir -->
+                        <div class="lg:col-span-7">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-gray-200">Riwayat Transaksi Terakhir</h3>
+                                <span class="text-[11px] font-semibold text-run-purple/50 dark:text-gray-400">100 transaksi terbaru</span>
+                            </div>
+
+                            <div id="empty-state" class="hidden bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 p-12 text-center">
+                                <p class="text-sm font-extrabold text-run-purple dark:text-white">Belum ada transaksi dicatat.</p>
+                                <p class="text-xs text-run-purple/55 dark:text-gray-400 mt-1">Isi form di samping untuk mulai mencatat transaksi Anda.</p>
+                            </div>
+
+                            <ul id="daftar-transaksi" class="space-y-3"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- TAMPILAN: LAPORAN KEUANGAN                 -->
+                <!-- ========================================== -->
+                <div id="view-report" class="hidden max-w-6xl mx-auto pb-24 md:pb-10">
+                    <!-- Header & Kontrol Filter Periode -->
+                    <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-run-purple dark:text-gray-100">Laporan Keuangan</h2>
+                            <p class="text-xs text-run-purple/60 dark:text-gray-400 font-semibold mt-1">Pratinjau resmi dengan kop surat dan unduh laporan dalam format PDF ringan</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-between lg:justify-end">
+                            <!-- Pemilih Mode Periode: Per Bulan vs Kurun Waktu -->
+                            <div class="flex p-1 bg-run-purple/5 dark:bg-dark-card rounded-2xl border border-run-purple/10 dark:border-white/5">
+                                <button type="button" id="rep-period-mode-month" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-run-purple text-run-white shadow-sm transition">Per Bulan</button>
+                                <button type="button" id="rep-period-mode-range" class="px-3 py-1.5 text-xs font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition">Kurun Waktu</button>
+                            </div>
+
+                            <!-- Input Periode Per Bulan (Utama) -->
+                            <div id="rep-month-picker-wrap" class="flex items-center gap-1 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
+                                <button type="button" id="rep-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <input type="month" id="rep-periode-month" class="min-w-[130px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <button type="button" id="rep-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
+                            </div>
+
+                            <!-- Input Kurun Waktu Tertentu -->
+                            <div id="rep-range-picker-wrap" class="hidden flex flex-wrap items-center gap-1.5 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5">
+                                <input type="date" id="rep-start-date" class="bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer">
+                                <span class="text-xs font-bold text-run-purple/50 dark:text-gray-400 px-1">s/d</span>
+                                <input type="date" id="rep-end-date" class="bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer">
+                            </div>
+
+                            <!-- Tombol Refresh -->
+                            <button type="button" id="btn-refresh-report" title="Refresh Data Laporan" class="p-3 bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 rounded-2xl border border-run-purple/10 dark:border-white/5 transition shrink-0 flex items-center gap-1.5 text-xs font-bold">
+                                <svg class="w-4 h-4 refresh-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                <span class="hidden md:inline">Refresh</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Jenis Laporan & Tombol Download PDF -->
+                    <div class="bg-run-white dark:bg-dark-card p-4 sm:p-5 rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm mb-6 flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+                        <div class="flex gap-2 p-1.5 bg-run-purple/5 dark:bg-dark-input rounded-2xl">
+                            <button type="button" id="tab-rep-labarugi" class="flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-run-purple text-run-white shadow-md transition-all">Laporan Laba Rugi</button>
+                            <button type="button" id="tab-rep-realisasi" class="flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all">Laporan Realisasi Anggaran</button>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between md:justify-end gap-3">
+                            <label class="inline-flex items-center gap-2 text-xs font-bold text-run-purple/70 dark:text-gray-300 cursor-pointer select-none">
+                                <input type="checkbox" id="chk-rep-hide-zero" class="w-4 h-4 rounded accent-run-purple cursor-pointer">
+                                <span>Sembunyikan baris Rp 0,00</span>
+                            </label>
+
+                            <button type="button" id="btn-download-report-pdf" class="bg-run-red hover:bg-[#c40024] text-run-white font-bold py-3 px-5 rounded-2xl transition shadow-lg shadow-run-red/20 flex items-center justify-center gap-2 text-xs sm:text-sm">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span>Unduh PDF</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dokumen Pratinjau Laporan (Paper Sheet) -->
+                    <div id="report-paper-preview" class="bg-white dark:bg-dark-card rounded-3xl border border-run-purple/15 dark:border-white/10 shadow-md p-6 sm:p-10 transition-colors duration-300">
+                        <!-- KOP SURAT -->
+                        <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-4 pb-5 border-b-2 border-run-purple dark:border-white/20 relative">
+                            <!-- Kiri: Logo AlfReddd Finance -->
+                            <div class="sm:col-span-4 flex items-center justify-center sm:justify-start">
+                                <img src="finance_logo.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain block dark:hidden" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-light').classList.remove('hidden');">
+                                <img src="finance_logo_putih.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain hidden dark:block" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-dark').classList.remove('hidden');">
+                                <div id="rep-logo-fallback-light" class="hidden font-montserrat font-extrabold text-xl text-run-purple">Alf<span class="text-run-red">Reddd</span> <span class="text-xs font-bold block tracking-widest uppercase text-run-purple/60">Finance</span></div>
+                                <div id="rep-logo-fallback-dark" class="hidden font-montserrat font-extrabold text-xl text-white">Alf<span class="text-run-red">Reddd</span> <span class="text-xs font-bold block tracking-widest uppercase text-gray-400">Finance</span></div>
+                            </div>
+                            <!-- Tengah: Judul Laporan -->
+                            <div class="sm:col-span-4 text-center">
+                                <h3 id="rep-doc-title" class="text-base sm:text-lg font-extrabold tracking-wide uppercase text-run-purple dark:text-white">LAPORAN LABA RUGI</h3>
+                                <p id="rep-doc-period" class="text-xs font-bold text-run-purple/70 dark:text-gray-300 mt-1">Periode: Desember 2026</p>
+                                <p id="rep-doc-owner" class="text-[11px] font-medium text-run-purple/50 dark:text-gray-400 mt-0.5">AlfReddd Finance</p>
+                            </div>
+                            <!-- Kanan: Penyeimbang Simetris Kop Surat -->
+                            <div class="hidden sm:block sm:col-span-4 text-right">
+                                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-run-purple/5 dark:bg-white/5 text-run-purple/60 dark:text-gray-400" id="rep-doc-generated">Dicetak: -</span>
+                            </div>
+                        </div>
+                        <div class="h-0.5 bg-run-red/70 mb-6"></div>
+
+                        <!-- Konten Dinamis Laporan (Laba Rugi / Realisasi Anggaran) -->
+                        <div id="report-content-body" class="overflow-x-auto">
+                            <!-- Rendered by JS -->
                         </div>
                     </div>
                 </div>
@@ -934,6 +943,7 @@
         const viewRekam = document.getElementById('view-rekam');
         const viewPerencanaan = document.getElementById('view-perencanaan');
         const viewRencanaPengeluaran = document.getElementById('view-rencana-pengeluaran');
+        const viewReport = document.getElementById('view-report');
         const viewPengaturan = document.getElementById('view-pengaturan');
         const navBtns = document.querySelectorAll('.nav-btn');
 
@@ -3354,11 +3364,788 @@
                 updateDashboardUI();
                 if (!viewRencanaPengeluaran.classList.contains('hidden')) renderRencanaPengeluaranTable();
                 if (!viewDashboard.classList.contains('hidden')) renderDashboardCharts();
+                if (!viewReport.classList.contains('hidden')) renderReportPreview();
             }, (error) => {
                 console.error("Error membaca transaksi:", error);
                 showToast("Gagal memuat riwayat transaksi dari Cloud.", "error");
             });
         }
+
+        // ----------------------------------------------------
+        // LOGIKA MENU LAPORAN (LABA RUGI & REALISASI ANGGARAN + PDF)
+        // ----------------------------------------------------
+        let activeReportType = 'labarugi'; // 'labarugi' | 'realisasi'
+        let reportPeriodMode = 'month'; // 'month' | 'range'
+        let currentReportMonth = new Date().toISOString().slice(0, 7);
+        let reportStartDate = `${currentReportMonth}-01`;
+        let reportEndDate = new Date(
+            parseInt(currentReportMonth.slice(0, 4), 10),
+            parseInt(currentReportMonth.slice(5, 7), 10),
+            0
+        ).toISOString().split('T')[0];
+
+        let reportPlansByMonth = {};
+        let reportRencanaByMonth = {};
+
+        const OTHER_INCOME_CATEGORIES_LOWER = [
+            'dibayar piutang periode lalu',
+            'sisa aset liquid periode lalu',
+            'tambahan saldo dari blu'
+        ];
+
+        const repPeriodeMonthInput = document.getElementById('rep-periode-month');
+        const repStartDateInput = document.getElementById('rep-start-date');
+        const repEndDateInput = document.getElementById('rep-end-date');
+
+        if (repPeriodeMonthInput) repPeriodeMonthInput.value = currentReportMonth;
+        if (repStartDateInput) repStartDateInput.value = reportStartDate;
+        if (repEndDateInput) repEndDateInput.value = reportEndDate;
+
+        function getMonthsInReportPeriod() {
+            if (reportPeriodMode === 'month') {
+                return [currentReportMonth];
+            }
+            const start = reportStartDate || `${currentReportMonth}-01`;
+            const end = reportEndDate || start;
+            const sYm = start.slice(0, 7);
+            const eYm = end.slice(0, 7);
+            if (!/^\d{4}-\d{2}$/.test(sYm) || !/^\d{4}-\d{2}$/.test(eYm)) {
+                return [currentReportMonth];
+            }
+            const months = [];
+            let cur = sYm <= eYm ? sYm : eYm;
+            const targetEnd = sYm <= eYm ? eYm : sYm;
+            let guard = 0;
+            while (cur <= targetEnd && guard < 60) {
+                months.push(cur);
+                cur = shiftMonthString(cur, 1);
+                guard++;
+            }
+            return months.length > 0 ? months : [currentReportMonth];
+        }
+
+        function formatIndonesianMonthYear(ymStr) {
+            const bulanNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const [y, m] = (ymStr || '').split('-');
+            const mIdx = parseInt(m, 10) - 1;
+            if (mIdx >= 0 && mIdx < 12) return `${bulanNames[mIdx]} ${y}`;
+            return ymStr;
+        }
+
+        function formatIndonesianDate(dateStr) {
+            const bulanNames = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            const parts = (dateStr || '').split('-');
+            if (parts.length !== 3) return dateStr;
+            const mIdx = parseInt(parts[1], 10) - 1;
+            return `${parseInt(parts[2], 10)} ${bulanNames[mIdx] || parts[1]} ${parts[0]}`;
+        }
+
+        function getReportPeriodLabel() {
+            if (reportPeriodMode === 'month') {
+                return `Periode: ${formatIndonesianMonthYear(currentReportMonth)}`;
+            }
+            return `Periode: ${formatIndonesianDate(reportStartDate)} s.d. ${formatIndonesianDate(reportEndDate)}`;
+        }
+
+        function isTransactionInReportPeriod(t) {
+            if (!t || !t.tanggal) return false;
+            if (reportPeriodMode === 'month') {
+                return t.tanggal.startsWith(currentReportMonth);
+            }
+            const s = reportStartDate <= reportEndDate ? reportStartDate : reportEndDate;
+            const e = reportStartDate <= reportEndDate ? reportEndDate : reportStartDate;
+            return t.tanggal >= s && t.tanggal <= e;
+        }
+
+        async function loadReportData() {
+            if (!currentUser) return;
+            const months = getMonthsInReportPeriod();
+            try {
+                const planPromises = months.map(m =>
+                    getDoc(doc(db, 'users', currentUser.uid, 'perencanaan', m)).then(snap => ({ m, snap }))
+                );
+                const rencanaPromises = months.map(m =>
+                    getDoc(doc(db, 'users', currentUser.uid, 'rencana_pengeluaran', m)).then(snap => ({ m, snap }))
+                );
+
+                const [planResults, rencanaResults] = await Promise.all([
+                    Promise.all(planPromises),
+                    Promise.all(rencanaPromises)
+                ]);
+
+                reportPlansByMonth = {};
+                planResults.forEach(({ m, snap }) => {
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        reportPlansByMonth[m] = {
+                            gajiPokok: parseFloat(d.gajiPokok) || 0,
+                            tukin: parseFloat(d.tukin) || 0
+                        };
+                    } else {
+                        reportPlansByMonth[m] = { gajiPokok: 0, tukin: 0 };
+                    }
+                });
+
+                reportRencanaByMonth = {};
+                rencanaResults.forEach(({ m, snap }) => {
+                    reportRencanaByMonth[m] = extractRencanaItems(snap);
+                });
+
+                renderReportPreview();
+            } catch (e) {
+                console.error("Gagal memuat data laporan:", e);
+                showToast("Gagal memuat data laporan!", "error");
+            }
+        }
+
+        function buildLabaRugiDataset() {
+            const months = getMonthsInReportPeriod();
+            let totalGajiPokok = 0;
+            let totalTukin = 0;
+            months.forEach(m => {
+                const p = reportPlansByMonth[m] || { gajiPokok: 0, tukin: 0 };
+                totalGajiPokok += p.gajiPokok;
+                totalTukin += p.tukin;
+            });
+
+            const tambahanIncomeMap = {};
+            (kategoriData.pemasukan || []).forEach(cat => {
+                if (!OTHER_INCOME_CATEGORIES_LOWER.includes(cat.trim().toLowerCase())) {
+                    tambahanIncomeMap[cat] = 0;
+                }
+            });
+
+            const otherItemsMap = {
+                'Dibayar Piutang Periode Lalu': 0,
+                'Sisa Aset Liquid Periode Lalu': 0,
+                'Tambahan Saldo dari Blu': 0
+            };
+
+            const expenseMap = {};
+            (kategoriData.pengeluaran || []).forEach(cat => {
+                expenseMap[cat] = 0;
+            });
+
+            transaksiData.forEach(t => {
+                if (!isTransactionInReportPeriod(t)) return;
+                const nom = parseFloat(t.jumlah) || 0;
+                const rawCat = (t.kategori || 'Lainnya').trim();
+                const lowerCat = rawCat.toLowerCase();
+
+                if (t.jenis === 'pemasukan') {
+                    if (lowerCat === 'dibayar piutang periode lalu') {
+                        otherItemsMap['Dibayar Piutang Periode Lalu'] += nom;
+                    } else if (lowerCat === 'sisa aset liquid periode lalu') {
+                        otherItemsMap['Sisa Aset Liquid Periode Lalu'] += nom;
+                    } else if (lowerCat === 'tambahan saldo dari blu') {
+                        otherItemsMap['Tambahan Saldo dari Blu'] += nom;
+                    } else {
+                        const existingKey = Object.keys(tambahanIncomeMap).find(k => k.toLowerCase() === lowerCat);
+                        const targetKey = existingKey || rawCat;
+                        tambahanIncomeMap[targetKey] = (tambahanIncomeMap[targetKey] || 0) + nom;
+                    }
+                } else {
+                    const existingKey = Object.keys(expenseMap).find(k => k.toLowerCase() === lowerCat);
+                    const targetKey = existingKey || rawCat;
+                    expenseMap[targetKey] = (expenseMap[targetKey] || 0) + nom;
+                }
+            });
+
+            const hideZero = document.getElementById('chk-rep-hide-zero')?.checked || false;
+
+            const incomeRows = [
+                { label: 'Gaji Pokok', amount: totalGajiPokok, alwaysShow: true },
+                { label: 'Tunjangan Kinerja', amount: totalTukin, alwaysShow: true }
+            ];
+            Object.keys(tambahanIncomeMap).forEach(cat => {
+                const amt = tambahanIncomeMap[cat] || 0;
+                if (!hideZero || amt !== 0) {
+                    incomeRows.push({ label: `Pemasukan Tambahan - ${cat}`, amount: amt, alwaysShow: false });
+                }
+            });
+            const totalPendapatan = incomeRows.reduce((sum, r) => sum + r.amount, 0);
+
+            const expenseKeys = Object.keys(expenseMap).sort((a, b) => {
+                if (a === 'Pengurangan Khusus') return 1;
+                if (b === 'Pengurangan Khusus') return -1;
+                const mA = a.match(/^(\d+)/);
+                const mB = b.match(/^(\d+)/);
+                const nA = mA ? parseInt(mA[1], 10) : 999999;
+                const nB = mB ? parseInt(mB[1], 10) : 999999;
+                if (nA !== nB) return nA - nB;
+                return a.localeCompare(b);
+            });
+
+            const expenseRows = [];
+            expenseKeys.forEach(cat => {
+                const amt = expenseMap[cat] || 0;
+                if (!hideZero || amt !== 0) {
+                    expenseRows.push({ label: cat, amount: amt });
+                }
+            });
+            const totalPengeluaran = Object.values(expenseMap).reduce((sum, v) => sum + v, 0);
+
+            const otherRows = Object.keys(otherItemsMap).map(k => ({
+                label: k,
+                amount: otherItemsMap[k] || 0
+            }));
+            const totalLainLain = otherRows.reduce((sum, r) => sum + r.amount, 0);
+
+            const operatingIncome = totalPendapatan - totalPengeluaran;
+            const netIncome = operatingIncome + totalLainLain;
+
+            return {
+                incomeRows,
+                totalPendapatan,
+                expenseRows,
+                totalPengeluaran,
+                operatingIncome,
+                otherRows,
+                totalLainLain,
+                netIncome
+            };
+        }
+
+        function buildRealisasiAnggaranDataset() {
+            const months = getMonthsInReportPeriod();
+            const hideZero = document.getElementById('chk-rep-hide-zero')?.checked || false;
+            const cats = (kategoriData.pengeluaran || []).filter(c => c !== 'Pengurangan Khusus');
+
+            const rows = [];
+            let totalRencanaAll = 0;
+            let totalRealisasiAll = 0;
+            let lastGroupPrefix = null;
+
+            cats.forEach(cat => {
+                let qtySum = 0;
+                let totalRencanaCat = 0;
+                let lastHarga = 0;
+
+                months.forEach(m => {
+                    const itemsMap = reportRencanaByMonth[m] || {};
+                    const entry = getRencanaItemForCategory(itemsMap, cat);
+                    const q = parseFloat(entry.qty) || 0;
+                    const h = parseFloat(entry.harga) || 0;
+                    qtySum += q;
+                    totalRencanaCat += q * h;
+                    if (h > 0) lastHarga = h;
+                });
+
+                const hargaSatuanDisplay = months.length === 1
+                    ? lastHarga
+                    : (qtySum > 0 ? totalRencanaCat / qtySum : lastHarga);
+
+                let realisasiCat = 0;
+                transaksiData.forEach(t => {
+                    if (t.jenis === 'pengeluaran' && t.kategori === cat && isTransactionInReportPeriod(t)) {
+                        realisasiCat += (parseFloat(t.jumlah) || 0);
+                    }
+                });
+
+                totalRencanaAll += totalRencanaCat;
+                totalRealisasiAll += realisasiCat;
+
+                if (hideZero && totalRencanaCat === 0 && realisasiCat === 0) {
+                    return;
+                }
+
+                const prefix = getGroupPrefixFromCategory(cat);
+                if (prefix !== lastGroupPrefix) {
+                    lastGroupPrefix = prefix;
+                    const groupTitle = groupMapping[prefix] || (prefix > 0 ? `Grup ${prefix}` : 'Lainnya');
+                    rows.push({ isGroupHeader: true, groupTitle });
+                }
+
+                rows.push({
+                    isGroupHeader: false,
+                    kategori: cat,
+                    qty: qtySum,
+                    hargaSatuan: hargaSatuanDisplay,
+                    totalRencana: totalRencanaCat,
+                    realisasi: realisasiCat
+                });
+            });
+
+            return {
+                rows,
+                totalRencanaAll,
+                totalRealisasiAll
+            };
+        }
+
+        function renderReportPreview() {
+            const titleEl = document.getElementById('rep-doc-title');
+            const periodEl = document.getElementById('rep-doc-period');
+            const ownerEl = document.getElementById('rep-doc-owner');
+            const genEl = document.getElementById('rep-doc-generated');
+            const bodyEl = document.getElementById('report-content-body');
+            if (!bodyEl) return;
+
+            if (titleEl) {
+                titleEl.innerText = activeReportType === 'labarugi'
+                    ? 'LAPORAN LABA RUGI'
+                    : 'LAPORAN REALISASI ANGGARAN';
+            }
+            if (periodEl) periodEl.innerText = getReportPeriodLabel();
+            if (ownerEl && currentUser) {
+                ownerEl.innerText = currentUser.isAnonymous
+                    ? 'AlfReddd Finance • Akun Tamu'
+                    : `AlfReddd Finance • ${currentUser.displayName || currentUser.email || 'Pengguna'}`;
+            }
+            if (genEl) {
+                genEl.innerText = `Dicetak: ${formatIndonesianDate(new Date().toISOString().split('T')[0])}`;
+            }
+
+            if (activeReportType === 'labarugi') {
+                const lr = buildLabaRugiDataset();
+                let html = `
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-run-purple text-run-white uppercase text-[11px] tracking-wider">
+                                <th class="py-3 px-4 rounded-tl-xl">Keterangan / Pos Akun</th>
+                                <th class="py-3 px-4 text-right rounded-tr-xl w-48">Jumlah (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-run-purple/10 dark:divide-white/10 text-run-purple dark:text-gray-200">
+                            <tr class="bg-run-purple/10 dark:bg-white/10 font-extrabold">
+                                <td colspan="2" class="py-2.5 px-4 uppercase tracking-wider text-xs">A. PENDAPATAN</td>
+                            </tr>
+                            ${lr.incomeRows.map(r => `
+                                <tr class="hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02]">
+                                    <td class="py-2.5 px-4 pl-7 font-semibold">${r.label}</td>
+                                    <td class="py-2.5 px-4 text-right font-bold tabular-nums">${formatRp(r.amount)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr class="bg-run-purple/5 dark:bg-white/5 font-extrabold">
+                                <td class="py-3 px-4">Total Pendapatan</td>
+                                <td class="py-3 px-4 text-right text-green-700 dark:text-green-400 tabular-nums">${formatRp(lr.totalPendapatan)}</td>
+                            </tr>
+
+                            <tr class="bg-run-purple/10 dark:bg-white/10 font-extrabold">
+                                <td colspan="2" class="py-2.5 px-4 uppercase tracking-wider text-xs">B. PENGELUARAN</td>
+                            </tr>
+                            ${lr.expenseRows.length === 0 ? `
+                                <tr>
+                                    <td colspan="2" class="py-4 px-4 pl-7 text-xs italic text-run-purple/50 dark:text-gray-400">Tidak ada pengeluaran pada periode ini.</td>
+                                </tr>
+                            ` : lr.expenseRows.map(r => `
+                                <tr class="hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02]">
+                                    <td class="py-2.5 px-4 pl-7 font-semibold">${r.label}</td>
+                                    <td class="py-2.5 px-4 text-right font-bold tabular-nums">${formatRp(r.amount)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr class="bg-run-purple/5 dark:bg-white/5 font-extrabold">
+                                <td class="py-3 px-4">Total Pengeluaran</td>
+                                <td class="py-3 px-4 text-right text-run-red dark:text-[#ff6b84] tabular-nums">(${formatRp(lr.totalPengeluaran)})</td>
+                            </tr>
+
+                            <tr class="bg-run-purple/[0.07] dark:bg-white/[0.07] font-extrabold">
+                                <td class="py-3 px-4">Laba / (Rugi) Operasional</td>
+                                <td class="py-3 px-4 text-right tabular-nums">${formatRp(lr.operatingIncome)}</td>
+                            </tr>
+
+                            <tr class="bg-run-purple/10 dark:bg-white/10 font-extrabold">
+                                <td colspan="2" class="py-2.5 px-4 uppercase tracking-wider text-xs">C. PENDAPATAN / POS LAIN-LAIN</td>
+                            </tr>
+                            ${lr.otherRows.map(r => `
+                                <tr class="hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02]">
+                                    <td class="py-2.5 px-4 pl-7 font-semibold">${r.label}</td>
+                                    <td class="py-2.5 px-4 text-right font-bold tabular-nums">${formatRp(r.amount)}</td>
+                                </tr>
+                            `).join('')}
+                            <tr class="bg-run-purple/5 dark:bg-white/5 font-extrabold">
+                                <td class="py-3 px-4">Total Lain-Lain</td>
+                                <td class="py-3 px-4 text-right tabular-nums">${formatRp(lr.totalLainLain)}</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-run-purple text-run-white font-extrabold text-sm">
+                                <td class="py-3.5 px-4 rounded-bl-xl uppercase tracking-wider">LABA / (RUGI) BERSIH (NET INCOME)</td>
+                                <td class="py-3.5 px-4 text-right rounded-br-xl tabular-nums ${lr.netIncome < 0 ? 'text-rose-300' : 'text-emerald-300'}">${formatRp(lr.netIncome)}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                `;
+                bodyEl.innerHTML = html;
+            } else {
+                const ra = buildRealisasiAnggaranDataset();
+                let html = `
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-run-purple text-run-white uppercase text-[11px] tracking-wider">
+                                <th class="py-3 px-4 rounded-tl-xl">Kategori Pengeluaran</th>
+                                <th class="py-3 px-4 text-center w-24">Jumlah (Qty)</th>
+                                <th class="py-3 px-4 text-right w-40">Harga Satuan (Rp)</th>
+                                <th class="py-3 px-4 text-right w-44">Total Rencana (Rp)</th>
+                                <th class="py-3 px-4 text-right rounded-tr-xl w-44">Realisasi (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-run-purple/10 dark:divide-white/10 text-run-purple dark:text-gray-200">
+                            ${ra.rows.length === 0 ? `
+                                <tr>
+                                    <td colspan="5" class="py-6 px-4 text-center text-xs italic text-run-purple/50 dark:text-gray-400">Tidak ada data rencana maupun realisasi pada periode ini.</td>
+                                </tr>
+                            ` : ra.rows.map(r => {
+                                if (r.isGroupHeader) {
+                                    return `
+                                        <tr class="bg-run-purple/10 dark:bg-white/10">
+                                            <td colspan="5" class="py-2 px-4 text-xs font-extrabold uppercase tracking-wider">${r.groupTitle}</td>
+                                        </tr>
+                                    `;
+                                }
+                                return `
+                                    <tr class="hover:bg-run-purple/[0.02] dark:hover:bg-white/[0.02]">
+                                        <td class="py-2.5 px-4 font-bold">${r.kategori}</td>
+                                        <td class="py-2.5 px-4 text-center font-semibold tabular-nums">${r.qty ? r.qty.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : '0'}</td>
+                                        <td class="py-2.5 px-4 text-right font-semibold tabular-nums">${formatRp(r.hargaSatuan)}</td>
+                                        <td class="py-2.5 px-4 text-right font-extrabold tabular-nums">${formatRp(r.totalRencana)}</td>
+                                        <td class="py-2.5 px-4 text-right font-bold text-run-purple/80 dark:text-gray-300 tabular-nums">${formatRp(r.realisasi)}</td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-run-purple text-run-white font-extrabold text-xs sm:text-sm">
+                                <td colspan="3" class="py-3.5 px-4 rounded-bl-xl uppercase tracking-wider">TOTAL KESELURUHAN</td>
+                                <td class="py-3.5 px-4 text-right tabular-nums">${formatRp(ra.totalRencanaAll)}</td>
+                                <td class="py-3.5 px-4 text-right rounded-br-xl tabular-nums">${formatRp(ra.totalRealisasiAll)}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                `;
+                bodyEl.innerHTML = html;
+            }
+        }
+
+        function loadLogoForPdf(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                img.onload = () => {
+                    try {
+                        const maxH = 90;
+                        const scale = maxH / (img.naturalHeight || maxH);
+                        const w = Math.round((img.naturalWidth || 260) * scale);
+                        const h = Math.round((img.naturalHeight || maxH) * scale);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve({ dataUrl: canvas.toDataURL('image/png'), width: w, height: h });
+                    } catch (e) {
+                        resolve(null);
+                    }
+                };
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        async function downloadReportPDF() {
+            if (!window.jspdf || !window.jspdf.jsPDF) {
+                showToast("Library PDF belum siap, silakan coba sesaat lagi.", "error");
+                return;
+            }
+            const { jsPDF } = window.jspdf;
+            const docPdf = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4',
+                compress: true
+            });
+
+            const pageWidth = docPdf.internal.pageSize.getWidth();
+            const marginX = 14;
+
+            // 1. KOP SURAT (Logo kiri, Judul di tengah)
+            const logoAsset = await loadLogoForPdf('finance_logo.png');
+            if (logoAsset && logoAsset.dataUrl) {
+                const logoHeightMm = 12;
+                const logoWidthMm = (logoAsset.width / logoAsset.height) * logoHeightMm;
+                docPdf.addImage(logoAsset.dataUrl, 'PNG', marginX, 11, Math.min(44, logoWidthMm), logoHeightMm, undefined, 'FAST');
+            } else {
+                docPdf.setFont('helvetica', 'bold');
+                docPdf.setFontSize(14);
+                docPdf.setTextColor(81, 45, 109);
+                docPdf.text('AlfReddd', marginX, 17);
+                docPdf.setTextColor(228, 0, 43);
+                docPdf.text('Finance', marginX + 23, 17);
+            }
+
+            const reportTitle = activeReportType === 'labarugi'
+                ? 'LAPORAN LABA RUGI'
+                : 'LAPORAN REALISASI ANGGARAN';
+            const periodLabel = getReportPeriodLabel();
+            const userLabel = currentUser
+                ? (currentUser.isAnonymous ? 'Akun Tamu' : (currentUser.displayName || currentUser.email || 'Pengguna'))
+                : 'AlfReddd Finance';
+
+            docPdf.setFont('helvetica', 'bold');
+            docPdf.setFontSize(13);
+            docPdf.setTextColor(81, 45, 109);
+            docPdf.text(reportTitle, pageWidth / 2, 16, { align: 'center' });
+
+            docPdf.setFont('helvetica', 'normal');
+            docPdf.setFontSize(9);
+            docPdf.setTextColor(90, 90, 90);
+            docPdf.text(periodLabel, pageWidth / 2, 21, { align: 'center' });
+
+            docPdf.setFontSize(8);
+            docPdf.setTextColor(120, 120, 120);
+            docPdf.text(`AlfReddd Finance • ${userLabel}`, pageWidth / 2, 25.5, { align: 'center' });
+
+            // Garis pemisah kop surat
+            docPdf.setDrawColor(81, 45, 109);
+            docPdf.setLineWidth(0.7);
+            docPdf.line(marginX, 29, pageWidth - marginX, 29);
+            docPdf.setDrawColor(228, 0, 43);
+            docPdf.setLineWidth(0.3);
+            docPdf.line(marginX, 30.2, pageWidth - marginX, 30.2);
+
+            // 2. TABEL LAPORAN
+            if (activeReportType === 'labarugi') {
+                const lr = buildLabaRugiDataset();
+                const tableBody = [];
+
+                tableBody.push([{ content: 'A. PENDAPATAN', colSpan: 2, styles: { fillColor: [240, 234, 246], textColor: [81, 45, 109], fontStyle: 'bold' } }]);
+                lr.incomeRows.forEach(r => {
+                    tableBody.push([
+                        { content: `    ${r.label}` },
+                        { content: formatRp(r.amount), styles: { halign: 'right' } }
+                    ]);
+                });
+                tableBody.push([
+                    { content: 'Total Pendapatan', styles: { fontStyle: 'bold', fillColor: [248, 246, 250] } },
+                    { content: formatRp(lr.totalPendapatan), styles: { halign: 'right', fontStyle: 'bold', textColor: [21, 128, 61], fillColor: [248, 246, 250] } }
+                ]);
+
+                tableBody.push([{ content: 'B. PENGELUARAN', colSpan: 2, styles: { fillColor: [240, 234, 246], textColor: [81, 45, 109], fontStyle: 'bold' } }]);
+                if (lr.expenseRows.length === 0) {
+                    tableBody.push([{ content: '    Tidak ada pengeluaran pada periode ini.', colSpan: 2, styles: { fontStyle: 'italic', textColor: [130, 130, 130] } }]);
+                } else {
+                    lr.expenseRows.forEach(r => {
+                        tableBody.push([
+                            { content: `    ${r.label}` },
+                            { content: formatRp(r.amount), styles: { halign: 'right' } }
+                        ]);
+                    });
+                }
+                tableBody.push([
+                    { content: 'Total Pengeluaran', styles: { fontStyle: 'bold', fillColor: [248, 246, 250] } },
+                    { content: `(${formatRp(lr.totalPengeluaran)})`, styles: { halign: 'right', fontStyle: 'bold', textColor: [228, 0, 43], fillColor: [248, 246, 250] } }
+                ]);
+
+                tableBody.push([
+                    { content: 'Laba / (Rugi) Operasional', styles: { fontStyle: 'bold', fillColor: [243, 239, 248] } },
+                    { content: formatRp(lr.operatingIncome), styles: { halign: 'right', fontStyle: 'bold', fillColor: [243, 239, 248] } }
+                ]);
+
+                tableBody.push([{ content: 'C. PENDAPATAN / POS LAIN-LAIN', colSpan: 2, styles: { fillColor: [240, 234, 246], textColor: [81, 45, 109], fontStyle: 'bold' } }]);
+                lr.otherRows.forEach(r => {
+                    tableBody.push([
+                        { content: `    ${r.label}` },
+                        { content: formatRp(r.amount), styles: { halign: 'right' } }
+                    ]);
+                });
+                tableBody.push([
+                    { content: 'Total Lain-Lain', styles: { fontStyle: 'bold', fillColor: [248, 246, 250] } },
+                    { content: formatRp(lr.totalLainLain), styles: { halign: 'right', fontStyle: 'bold', fillColor: [248, 246, 250] } }
+                ]);
+
+                tableBody.push([
+                    { content: 'LABA / (RUGI) BERSIH (NET INCOME)', styles: { fontStyle: 'bold', fillColor: [81, 45, 109], textColor: [255, 255, 255] } },
+                    { content: formatRp(lr.netIncome), styles: { halign: 'right', fontStyle: 'bold', fillColor: [81, 45, 109], textColor: [255, 255, 255] } }
+                ]);
+
+                docPdf.autoTable({
+                    startY: 34,
+                    margin: { left: marginX, right: marginX },
+                    head: [['Keterangan / Pos Akun', 'Jumlah (Rp)']],
+                    body: tableBody,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [81, 45, 109],
+                        textColor: [255, 255, 255],
+                        fontStyle: 'bold',
+                        fontSize: 9
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 'auto' },
+                        1: { cellWidth: 48, halign: 'right' }
+                    },
+                    styles: {
+                        font: 'helvetica',
+                        fontSize: 8.5,
+                        cellPadding: 2.5,
+                        lineColor: [230, 225, 236],
+                        lineWidth: 0.2
+                    }
+                });
+            } else {
+                const ra = buildRealisasiAnggaranDataset();
+                const tableBody = [];
+
+                if (ra.rows.length === 0) {
+                    tableBody.push([{ content: 'Tidak ada data rencana maupun realisasi pada periode ini.', colSpan: 5, styles: { halign: 'center', fontStyle: 'italic' } }]);
+                } else {
+                    ra.rows.forEach(r => {
+                        if (r.isGroupHeader) {
+                            tableBody.push([{
+                                content: r.groupTitle.toUpperCase(),
+                                colSpan: 5,
+                                styles: { fillColor: [240, 234, 246], textColor: [81, 45, 109], fontStyle: 'bold', fontSize: 8 }
+                            }]);
+                        } else {
+                            tableBody.push([
+                                r.kategori,
+                                { content: r.qty ? r.qty.toLocaleString('id-ID', { maximumFractionDigits: 2 }) : '0', styles: { halign: 'center' } },
+                                { content: formatRp(r.hargaSatuan), styles: { halign: 'right' } },
+                                { content: formatRp(r.totalRencana), styles: { halign: 'right', fontStyle: 'bold' } },
+                                { content: formatRp(r.realisasi), styles: { halign: 'right' } }
+                            ]);
+                        }
+                    });
+                }
+
+                tableBody.push([
+                    { content: 'TOTAL KESELURUHAN', colSpan: 3, styles: { fontStyle: 'bold', fillColor: [81, 45, 109], textColor: [255, 255, 255] } },
+                    { content: formatRp(ra.totalRencanaAll), styles: { halign: 'right', fontStyle: 'bold', fillColor: [81, 45, 109], textColor: [255, 255, 255] } },
+                    { content: formatRp(ra.totalRealisasiAll), styles: { halign: 'right', fontStyle: 'bold', fillColor: [81, 45, 109], textColor: [255, 255, 255] } }
+                ]);
+
+                docPdf.autoTable({
+                    startY: 34,
+                    margin: { left: marginX, right: marginX },
+                    head: [['Kategori Pengeluaran', 'Qty', 'Harga Satuan', 'Total Rencana', 'Realisasi']],
+                    body: tableBody,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: [81, 45, 109],
+                        textColor: [255, 255, 255],
+                        fontStyle: 'bold',
+                        fontSize: 8.5
+                    },
+                    columnStyles: {
+                        0: { cellWidth: 'auto' },
+                        1: { cellWidth: 16, halign: 'center' },
+                        2: { cellWidth: 34, halign: 'right' },
+                        3: { cellWidth: 36, halign: 'right' },
+                        4: { cellWidth: 36, halign: 'right' }
+                    },
+                    styles: {
+                        font: 'helvetica',
+                        fontSize: 8,
+                        cellPadding: 2.3,
+                        lineColor: [230, 225, 236],
+                        lineWidth: 0.2
+                    }
+                });
+            }
+
+            // Footer halaman
+            const totalPages = docPdf.internal.getNumberOfPages();
+            for (let i = 1; i <= totalPages; i++) {
+                docPdf.setPage(i);
+                docPdf.setFontSize(7.5);
+                docPdf.setTextColor(140, 140, 140);
+                docPdf.text(
+                    `Dicetak melalui AlfReddd Finance • Halaman ${i} dari ${totalPages}`,
+                    pageWidth / 2,
+                    docPdf.internal.pageSize.getHeight() - 8,
+                    { align: 'center' }
+                );
+            }
+
+            const suffix = reportPeriodMode === 'month' ? currentReportMonth : `${reportStartDate}_sd_${reportEndDate}`;
+            const fileName = activeReportType === 'labarugi'
+                ? `Laporan_Laba_Rugi_${suffix}.pdf`
+                : `Laporan_Realisasi_Anggaran_${suffix}.pdf`;
+
+            docPdf.save(fileName);
+            showToast(`PDF "${fileName}" berhasil diunduh!`);
+        }
+
+        // Event Listeners Menu Laporan
+        document.getElementById('tab-rep-labarugi').addEventListener('click', () => {
+            activeReportType = 'labarugi';
+            document.getElementById('tab-rep-labarugi').className = "flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-run-purple text-run-white shadow-md transition-all";
+            document.getElementById('tab-rep-realisasi').className = "flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
+            renderReportPreview();
+        });
+
+        document.getElementById('tab-rep-realisasi').addEventListener('click', () => {
+            activeReportType = 'realisasi';
+            document.getElementById('tab-rep-realisasi').className = "flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-run-purple text-run-white shadow-md transition-all";
+            document.getElementById('tab-rep-labarugi').className = "flex-1 md:flex-initial px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white hover:bg-run-purple/10 dark:hover:bg-white/10 transition-all";
+            renderReportPreview();
+        });
+
+        document.getElementById('rep-period-mode-month').addEventListener('click', () => {
+            reportPeriodMode = 'month';
+            document.getElementById('rep-period-mode-month').className = "px-3 py-1.5 text-xs font-bold rounded-xl bg-run-purple text-run-white shadow-sm transition";
+            document.getElementById('rep-period-mode-range').className = "px-3 py-1.5 text-xs font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition";
+            document.getElementById('rep-month-picker-wrap').classList.remove('hidden');
+            document.getElementById('rep-range-picker-wrap').classList.add('hidden');
+            loadReportData();
+        });
+
+        document.getElementById('rep-period-mode-range').addEventListener('click', () => {
+            reportPeriodMode = 'range';
+            document.getElementById('rep-period-mode-range').className = "px-3 py-1.5 text-xs font-bold rounded-xl bg-run-purple text-run-white shadow-sm transition";
+            document.getElementById('rep-period-mode-month').className = "px-3 py-1.5 text-xs font-bold rounded-xl text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition";
+            document.getElementById('rep-range-picker-wrap').classList.remove('hidden');
+            document.getElementById('rep-month-picker-wrap').classList.add('hidden');
+            loadReportData();
+        });
+
+        repPeriodeMonthInput.addEventListener('change', (e) => {
+            currentReportMonth = e.target.value;
+            loadReportData();
+        });
+
+        document.getElementById('rep-prev-month').addEventListener('click', () => {
+            currentReportMonth = shiftMonthString(currentReportMonth, -1);
+            repPeriodeMonthInput.value = currentReportMonth;
+            loadReportData();
+        });
+
+        document.getElementById('rep-next-month').addEventListener('click', () => {
+            currentReportMonth = shiftMonthString(currentReportMonth, 1);
+            repPeriodeMonthInput.value = currentReportMonth;
+            loadReportData();
+        });
+
+        repStartDateInput.addEventListener('change', (e) => {
+            reportStartDate = e.target.value;
+            loadReportData();
+        });
+
+        repEndDateInput.addEventListener('change', (e) => {
+            reportEndDate = e.target.value;
+            loadReportData();
+        });
+
+        document.getElementById('chk-rep-hide-zero').addEventListener('change', () => {
+            renderReportPreview();
+        });
+
+        document.getElementById('btn-download-report-pdf').addEventListener('click', () => {
+            downloadReportPDF();
+        });
+
+        document.getElementById('btn-refresh-report').addEventListener('click', function () {
+            handlePageRefresh(this, async () => {
+                await Promise.all([loadKategoriSettings(), loadPerencanaanSettings()]);
+                await loadReportData();
+            }, "Data Laporan diperbarui!");
+        });
 
         // ----------------------------------------------------
         // TOMBOL REFRESH DI SETIAP PAGE
@@ -3400,42 +4187,8 @@
         });
 
         // ----------------------------------------------------
-        // EKSPOR DATA KE CSV
+        // MENU TERKUNCI (INVESTASI)
         // ----------------------------------------------------
-        window.eksporKeCSV = () => {
-            if (transaksiData.length === 0) {
-                showToast("Belum ada data transaksi untuk diekspor!", "error");
-                return;
-            }
-            const headers = ["Tanggal", "Jenis", "Kategori", "Keterangan", "Jumlah"];
-            const rows = transaksiData.map(t => [
-                t.tanggal || "",
-                t.jenis || "",
-                `"${(t.kategori || "").replace(/"/g, '""')}"`,
-                `"${(t.keterangan || "").replace(/"/g, '""')}"`,
-                (parseFloat(t.jumlah) || 0).toFixed(2)
-            ]);
-            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `AlfReddd_Transaksi_${new Date().toISOString().slice(0, 10)}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast("File CSV berhasil diunduh!");
-        };
-
-        // ----------------------------------------------------
-        // MENU TERKUNCI (LAPORAN & INVESTASI)
-        // ----------------------------------------------------
-        const navReportLocked = document.getElementById('nav-report');
-        if (navReportLocked) {
-            navReportLocked.addEventListener('click', () => {
-                showToast("Menu Laporan masih terkunci.", "info");
-            });
-        }
-
         const navInvestasiToggle = document.getElementById('nav-investasi-toggle');
         const submenuInvestasi = document.getElementById('submenu-investasi');
         const investasiChevron = document.getElementById('investasi-chevron');
@@ -3470,13 +4223,7 @@
         sidebarOverlay.addEventListener('click', closeSidebar);
 
         function switchView(route) {
-            if (route === '#report') {
-                showToast("Menu Laporan masih terkunci.", "info");
-                route = '#dashboard';
-                window.history.replaceState(null, '', '#dashboard');
-            }
-
-            const views = [viewDashboard, viewRekam, viewPerencanaan, viewRencanaPengeluaran, viewPengaturan];
+            const views = [viewDashboard, viewRekam, viewPerencanaan, viewRencanaPengeluaran, viewReport, viewPengaturan];
             views.forEach(v => { if (v) v.classList.add('hidden'); });
 
             navBtns.forEach(btn => {
@@ -3502,6 +4249,10 @@
                 viewRekam.classList.remove('hidden');
                 setActiveNav('nav-rekam');
                 updateDashboardUI();
+            } else if (route === '#report') {
+                viewReport.classList.remove('hidden');
+                setActiveNav('nav-report');
+                loadReportData();
             } else if (route === '#pengaturan') {
                 viewPengaturan.classList.remove('hidden');
                 setActiveNav('nav-pengaturan');
@@ -3552,6 +4303,30 @@
             }
         });
 
+        window.eksporKeCSV = () => {
+            if (!transaksiData || transaksiData.length === 0) {
+                showToast("Belum ada data transaksi untuk diekspor.", "info");
+                return;
+            }
+            const headers = ["Tanggal", "Jenis", "Kategori", "Keterangan", "Jumlah"];
+            const rows = transaksiData.map(t => [
+                t.tanggal || '',
+                t.jenis || '',
+                `"${(t.kategori || '').replace(/"/g, '""')}"`,
+                `"${(t.keterangan || '').replace(/"/g, '""')}"`,
+                t.jumlah || 0
+            ]);
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `AlfReddd_Finance_Transaksi_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("File CSV berhasil diunduh!");
+        };
+
         onAuthStateChanged(auth, async (user) => {
             viewLoading.classList.add('hidden');
             if (user) {
@@ -3571,7 +4346,7 @@
                 listenTransaksiFirestore();
 
                 const initialHash = window.location.hash;
-                if (['#perencanaan', '#rencana', '#rekam', '#pengaturan'].includes(initialHash)) {
+                if (['#perencanaan', '#rencana', '#rekam', '#report', '#pengaturan'].includes(initialHash)) {
                     switchView(initialHash);
                 } else {
                     window.history.replaceState(null, '', '#dashboard');
