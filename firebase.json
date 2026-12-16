@@ -2,16 +2,16 @@
      "hosting": {
        "site": "alfreddd",
        "public": ".",
+       "cleanUrls": true,
        "ignore": [
          "firebase.json",
          "**/.*",
          "**/node_modules/**"
        ],
-       "cleanUrls": true,
        "rewrites": [
          {
-           "source": "/healthy/**",
-           "destination": "/healthy/index.html"
+           "source": "/trrack{,/**}",
+           "destination": "/trrack/index.html"
          },
          {
            "source": "**",
