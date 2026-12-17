@@ -75,8 +75,8 @@
     <!-- Loading Screen -->
     <div id="loading-screen" class="fixed inset-0 bg-run-white dark:bg-dark-bg z-50 flex flex-col items-center justify-center transition-colors duration-300">
         <div class="animate-spin rounded-full h-12 w-12 border-b-4 border-run-red mb-6"></div>
-        <img src="finance_logo.png" alt="AlfReddd" class="h-14 md:h-16 w-auto object-contain block dark:hidden" onerror="this.style.display='none'">
-        <img src="finance_logo_putih.png" alt="AlfReddd" class="h-14 md:h-16 w-auto object-contain hidden dark:block" onerror="this.style.display='none'">
+        <img src="C_Trreasury Logo.png" alt="AlfReddd" class="h-14 md:h-16 w-auto object-contain block dark:hidden" onerror="this.style.display='none'">
+        <img src="BW_Trreasury Logo.png" alt="AlfReddd" class="h-14 md:h-16 w-auto object-contain hidden dark:block" onerror="this.style.display='none'">
     </div>
 
     <!-- Halaman Login -->
@@ -114,8 +114,8 @@
         <aside id="sidebar" class="fixed md:relative inset-y-0 left-0 z-50 w-64 bg-run-white dark:bg-dark-card border-r border-run-purple/10 dark:border-white/5 transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col shadow-2xl md:shadow-none transition-colors duration-300">
             <!-- Header Sidebar -->
             <div class="h-20 flex items-center justify-between px-6 border-b border-run-purple/10 dark:border-white/5 overflow-hidden">
-                <img src="finance_logo.png" alt="AlfReddd" class="w-40 h-auto object-contain object-left transform scale-[1.25] origin-left block dark:hidden" onerror="this.style.display='none'">
-                <img src="finance_logo_putih.png" alt="AlfReddd" class="w-40 h-auto object-contain object-left transform scale-[1.25] origin-left hidden dark:block" onerror="this.style.display='none'">
+                <img src="C_Trreasury Logo.png" alt="AlfReddd" class="w-40 h-auto object-contain object-left transform scale-[1.25] origin-left block dark:hidden" onerror="this.style.display='none'">
+                <img src="BW_Trreasury Logo.png" alt="AlfReddd" class="w-40 h-auto object-contain object-left transform scale-[1.25] origin-left hidden dark:block" onerror="this.style.display='none'">
                 <button id="btn-close-sidebar" class="md:hidden text-run-purple/60 dark:text-gray-400 hover:text-run-red p-2 -mr-2 rounded-lg shrink-0 relative z-10">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
@@ -221,8 +221,8 @@
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
                 </button>
                 <div class="flex-1 flex justify-center px-4">
-                    <img src="finance_logo.png" alt="AlfReddd" class="w-40 h-auto object-contain transform scale-[1.25] block dark:hidden" onerror="this.style.display='none'">
-                    <img src="finance_logo_putih.png" alt="AlfReddd" class="w-40 h-auto object-contain transform scale-[1.25] hidden dark:block" onerror="this.style.display='none'">
+                    <img src="C_Trreasury Logo.png" alt="AlfReddd" class="w-40 h-auto object-contain transform scale-[1.25] block dark:hidden" onerror="this.style.display='none'">
+                    <img src="BW_Trreasury Logo.png" alt="AlfReddd" class="w-40 h-auto object-contain transform scale-[1.25] hidden dark:block" onerror="this.style.display='none'">
                 </div>
                 <div class="w-8 shrink-0 relative z-10"></div>
             </header>
@@ -716,8 +716,8 @@
                         <div class="grid grid-cols-1 sm:grid-cols-12 items-center gap-4 pb-5 border-b-2 border-run-purple dark:border-white/20 relative">
                             <!-- Kiri: Logo AlfReddd Finance -->
                             <div class="sm:col-span-4 flex items-center justify-center sm:justify-start">
-                                <img src="finance_logo.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain block dark:hidden" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-light').classList.remove('hidden');">
-                                <img src="finance_logo_putih.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain hidden dark:block" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-dark').classList.remove('hidden');">
+                                <img src="C_Trreasury Logo.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain block dark:hidden" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-light').classList.remove('hidden');">
+                                <img src="BW_Trreasury Logo.png" alt="AlfReddd Finance" class="h-12 sm:h-14 w-auto object-contain hidden dark:block" onerror="this.style.display='none'; document.getElementById('rep-logo-fallback-dark').classList.remove('hidden');">
                                 <div id="rep-logo-fallback-light" class="hidden font-montserrat font-extrabold text-xl text-run-purple">Alf<span class="text-run-red">Reddd</span> <span class="text-xs font-bold block tracking-widest uppercase text-run-purple/60">Finance</span></div>
                                 <div id="rep-logo-fallback-dark" class="hidden font-montserrat font-extrabold text-xl text-white">Alf<span class="text-run-red">Reddd</span> <span class="text-xs font-bold block tracking-widest uppercase text-gray-400">Finance</span></div>
                             </div>
@@ -3865,7 +3865,7 @@
             const marginX = 14;
 
             // 1. KOP SURAT (Logo kiri, Judul di tengah)
-            const logoAsset = await loadLogoForPdf('finance_logo.png');
+            const logoAsset = await loadLogoForPdf('C_Trreasury Logo.png');
             if (logoAsset && logoAsset.dataUrl) {
                 const logoHeightMm = 12;
                 const logoWidthMm = (logoAsset.width / logoAsset.height) * logoHeightMm;
