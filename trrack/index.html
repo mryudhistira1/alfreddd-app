@@ -74,6 +74,29 @@
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Interactive Body Map Styling (Orisinal AlfReddd Trracker) */
+        .muscle-part {
+            fill: rgba(81, 45, 109, 0.22);
+            stroke: #512D6D;
+            stroke-width: 1.2;
+            cursor: pointer;
+            transition: fill 0.16s ease, stroke 0.16s ease, filter 0.16s ease;
+        }
+        .dark .muscle-part {
+            fill: rgba(168, 132, 204, 0.22);
+            stroke: rgba(200, 175, 230, 0.55);
+        }
+        .muscle-part:hover {
+            fill: #74de69;
+            stroke: #249e19;
+            filter: drop-shadow(0 0 4px rgba(116, 222, 105, 0.55));
+        }
+        .muscle-part.active-muscle {
+            fill: #E4002B !important;
+            stroke: #ff7a92 !important;
+            filter: drop-shadow(0 0 5px rgba(228, 0, 43, 0.55));
+        }
     </style>
 </head>
 <body class="bg-alfred-lightBg text-slate-800 dark:bg-alfred-darkBg dark:text-slate-100 antialiased selection:bg-alfred-red/20 selection:text-alfred-red min-h-screen flex flex-col md:flex-row overflow-x-hidden">
@@ -437,14 +460,169 @@
 
                 <!-- Exercise Library & Demonstration Images View -->
                 <div id="gym-library-view" class="hidden space-y-4">
+                    <!-- Interactive MuscleWiki-Style Body Map (Orisinal SVG Depan & Belakang) -->
+                    <div class="bg-white dark:bg-alfred-darkCard rounded-2xl border border-alfred-purple/15 dark:border-alfred-darkBorder p-4 sm:p-5 shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-alfred-green/25 text-alfred-greenDeep dark:text-alfred-green text-[10px] font-extrabold uppercase tracking-wider">Peta Otot Interaktif</span>
+                                    <span id="bm-selected-badge" class="text-[11px] font-extrabold text-alfred-red">Semua Otot</span>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Klik area otot di tubuh depan atau belakang untuk langsung memfilter daftar gerakan.</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button onclick="resetBodyMapFilter()" class="px-3 py-1.5 rounded-xl bg-alfred-lightBg dark:bg-white/10 text-alfred-purple dark:text-slate-200 text-xs font-bold hover:bg-alfred-purple/15 transition">
+                                    Reset Otot
+                                </button>
+                                <a id="bm-mw-link" href="https://musclewiki.com/exercises" target="_blank" rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-xl bg-alfred-purple/10 dark:bg-alfred-purple/30 text-alfred-purple dark:text-purple-200 text-xs font-extrabold hover:bg-alfred-purple hover:text-white transition">
+                                    Buka MuscleWiki ↗
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+                            <!-- Body Map Depan (Front) -->
+                            <div class="bg-alfred-lightBg dark:bg-black/25 rounded-2xl p-3 flex flex-col items-center border border-alfred-purple/10 dark:border-alfred-darkBorder">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Tampak Depan (Front)</span>
+                                <svg viewBox="0 0 200 290" class="w-44 sm:w-48 h-auto select-none" aria-label="Peta otot tampak depan">
+                                    <!-- Siluet Dasar Kepala & Tubuh -->
+                                    <circle cx="100" cy="24" r="14" class="fill-alfred-purple/10 dark:fill-white/10 stroke-alfred-purple/30 dark:stroke-white/20" stroke-width="1.2"/>
+                                    <rect x="93" y="38" width="14" height="10" rx="4" class="fill-alfred-purple/10 dark:fill-white/10"/>
+                                    <path d="M72 52 Q100 44 128 52 L123 136 L118 156 L82 156 L77 136 Z" class="fill-alfred-purple/5 dark:fill-white/5 stroke-alfred-purple/25 dark:stroke-white/15" stroke-width="1"/>
+                                    <!-- Kaki dasar -->
+                                    <path d="M80 156 L74 226 L77 272 L91 272 L94 226 L98 164 L102 164 L106 226 L109 272 L123 272 L126 226 L120 156 Z" class="fill-alfred-purple/5 dark:fill-white/5 stroke-alfred-purple/25 dark:stroke-white/15" stroke-width="1"/>
+
+                                    <!-- Shoulders / Front Delts -->
+                                    <path data-muscle="Shoulders" data-sub="Front Delts" data-label="Bahu Depan (Front Delts)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M68 52 Q57 56 56 72 Q65 76 72 68 Z"/>
+                                    <path data-muscle="Shoulders" data-sub="Front Delts" data-label="Bahu Depan (Front Delts)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M132 52 Q143 56 144 72 Q135 76 128 68 Z"/>
+
+                                    <!-- Traps (Front upper neck) -->
+                                    <path data-muscle="Back" data-sub="Traps" data-label="Traps Atas" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M75 50 L92 43 L92 50 L75 54 Z"/>
+                                    <path data-muscle="Back" data-sub="Traps" data-label="Traps Atas" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M125 50 L108 43 L108 50 L125 54 Z"/>
+
+                                    <!-- Chest / Pectorals -->
+                                    <path data-muscle="Chest" data-sub="Chest" data-label="Dada (Chest / Pectorals)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M73 57 L98 57 L98 83 Q84 87 72 78 Z"/>
+                                    <path data-muscle="Chest" data-sub="Chest" data-label="Dada (Chest / Pectorals)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M127 57 L102 57 L102 83 Q116 87 128 78 Z"/>
+
+                                    <!-- Biceps -->
+                                    <path data-muscle="Arms" data-sub="Biceps" data-label="Biceps" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M55 75 L68 74 L65 104 Q56 106 53 96 Z"/>
+                                    <path data-muscle="Arms" data-sub="Biceps" data-label="Biceps" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M145 75 L132 74 L135 104 Q144 106 147 96 Z"/>
+
+                                    <!-- Forearms -->
+                                    <path data-muscle="Arms" data-sub="Forearms" data-label="Forearms (Lengan Bawah)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M52 106 L64 107 L56 140 L46 138 Z"/>
+                                    <path data-muscle="Arms" data-sub="Forearms" data-label="Forearms (Lengan Bawah)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M148 106 L136 107 L144 140 L154 138 Z"/>
+
+                                    <!-- Abdominals (Abs) -->
+                                    <rect x="88" y="88" width="24" height="54" rx="6" data-muscle="Core" data-sub="Abs" data-label="Perut (Abdominals)" onclick="selectBodyMapMuscle(this)" class="muscle-part"/>
+
+                                    <!-- Obliques -->
+                                    <path data-muscle="Core" data-sub="Obliques" data-label="Perut Samping (Obliques)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M75 88 L85 90 L85 138 L78 134 Z"/>
+                                    <path data-muscle="Core" data-sub="Obliques" data-label="Perut Samping (Obliques)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M125 88 L115 90 L115 138 L122 134 Z"/>
+
+                                    <!-- Quads -->
+                                    <path data-muscle="Legs" data-sub="Quads" data-label="Paha Depan (Quads)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M79 158 L97 162 L94 214 Q84 220 77 212 Z"/>
+                                    <path data-muscle="Legs" data-sub="Quads" data-label="Paha Depan (Quads)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M121 158 L103 162 L106 214 Q116 220 123 212 Z"/>
+
+                                    <!-- Calves Front -->
+                                    <path data-muscle="Legs" data-sub="Calves" data-label="Betis (Calves)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M76 224 L92 224 L89 260 L78 260 Z"/>
+                                    <path data-muscle="Legs" data-sub="Calves" data-label="Betis (Calves)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M124 224 L108 224 L111 260 L122 260 Z"/>
+                                </svg>
+                            </div>
+
+                            <!-- Body Map Belakang (Back) -->
+                            <div class="bg-alfred-lightBg dark:bg-black/25 rounded-2xl p-3 flex flex-col items-center border border-alfred-purple/10 dark:border-alfred-darkBorder">
+                                <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1">Tampak Belakang (Back)</span>
+                                <svg viewBox="0 0 200 290" class="w-44 sm:w-48 h-auto select-none" aria-label="Peta otot tampak belakang">
+                                    <!-- Siluet Dasar -->
+                                    <circle cx="100" cy="24" r="14" class="fill-alfred-purple/10 dark:fill-white/10 stroke-alfred-purple/30 dark:stroke-white/20" stroke-width="1.2"/>
+                                    <rect x="93" y="38" width="14" height="10" rx="4" class="fill-alfred-purple/10 dark:fill-white/10"/>
+                                    <path d="M72 52 Q100 44 128 52 L123 136 L118 156 L82 156 L77 136 Z" class="fill-alfred-purple/5 dark:fill-white/5 stroke-alfred-purple/25 dark:stroke-white/15" stroke-width="1"/>
+                                    <path d="M80 156 L74 226 L77 272 L91 272 L94 226 L98 164 L102 164 L106 226 L109 272 L123 272 L126 226 L120 156 Z" class="fill-alfred-purple/5 dark:fill-white/5 stroke-alfred-purple/25 dark:stroke-white/15" stroke-width="1"/>
+
+                                    <!-- Traps & Mid Back -->
+                                    <path data-muscle="Back" data-sub="Traps" data-label="Traps & Punggung Atas" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M76 52 L100 44 L124 52 L112 78 L88 78 Z"/>
+
+                                    <!-- Rear Delts -->
+                                    <path data-muscle="Shoulders" data-sub="Rear Delts" data-label="Bahu Belakang (Rear Delts)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M68 53 Q57 57 56 73 Q66 76 72 67 Z"/>
+                                    <path data-muscle="Shoulders" data-sub="Rear Delts" data-label="Bahu Belakang (Rear Delts)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M132 53 Q143 57 144 73 Q134 76 128 67 Z"/>
+
+                                    <!-- Lats -->
+                                    <path data-muscle="Back" data-sub="Lats" data-label="Lats (Sayap Punggung)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M72 74 L91 81 L90 120 L77 118 Z"/>
+                                    <path data-muscle="Back" data-sub="Lats" data-label="Lats (Sayap Punggung)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M128 74 L109 81 L110 120 L123 118 Z"/>
+
+                                    <!-- Lower Back -->
+                                    <rect x="90" y="114" width="20" height="28" rx="5" data-muscle="Back" data-sub="Lower Back" data-label="Punggung Bawah (Lower Back)" onclick="selectBodyMapMuscle(this)" class="muscle-part"/>
+
+                                    <!-- Triceps -->
+                                    <path data-muscle="Arms" data-sub="Triceps" data-label="Triceps" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M55 75 L68 74 L65 104 Q56 106 53 96 Z"/>
+                                    <path data-muscle="Arms" data-sub="Triceps" data-label="Triceps" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M145 75 L132 74 L135 104 Q144 106 147 96 Z"/>
+
+                                    <!-- Forearms Back -->
+                                    <path data-muscle="Arms" data-sub="Forearms" data-label="Forearms (Lengan Bawah)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M52 106 L64 107 L56 140 L46 138 Z"/>
+                                    <path data-muscle="Arms" data-sub="Forearms" data-label="Forearms (Lengan Bawah)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M148 106 L136 107 L144 140 L154 138 Z"/>
+
+                                    <!-- Glutes -->
+                                    <path data-muscle="Legs" data-sub="Glutes" data-label="Glutes (Bokong)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M80 144 L99 144 L98 171 Q85 174 79 164 Z"/>
+                                    <path data-muscle="Legs" data-sub="Glutes" data-label="Glutes (Bokong)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M120 144 L101 144 L102 171 Q115 174 121 164 Z"/>
+
+                                    <!-- Hamstrings -->
+                                    <path data-muscle="Legs" data-sub="Hamstrings" data-label="Paha Belakang (Hamstrings)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M79 173 L97 173 L94 218 Q84 222 77 214 Z"/>
+                                    <path data-muscle="Legs" data-sub="Hamstrings" data-label="Paha Belakang (Hamstrings)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M121 173 L103 173 L106 218 Q116 222 123 214 Z"/>
+
+                                    <!-- Calves Back -->
+                                    <path data-muscle="Legs" data-sub="Calves" data-label="Betis (Calves)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M76 224 L92 224 L89 262 L78 262 Z"/>
+                                    <path data-muscle="Legs" data-sub="Calves" data-label="Betis (Calves)" onclick="selectBodyMapMuscle(this)"
+                                        class="muscle-part" d="M124 224 L108 224 L111 262 L122 262 Z"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="flex flex-col sm:flex-row gap-3 justify-between">
-                        <input id="lib-search-input" type="text" placeholder="Cari nama gerakan atau kelompok otot..." oninput="renderExerciseLibraryView()"
+                        <input id="lib-search-input" type="text" placeholder="Cari gerakan, otot (Lats/Quads), atau alat (Dumbbell/Cable)..." oninput="renderExerciseLibraryView()"
                             class="flex-1 px-4 py-2.5 rounded-xl bg-white dark:bg-alfred-darkCard border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm focus:outline-none focus:border-alfred-purple">
-                        <button onclick="openCustomExerciseModal()" class="px-4 py-2.5 rounded-xl bg-alfred-green text-slate-950 text-xs sm:text-sm font-extrabold hover:brightness-105 transition shrink-0">
-                            + Tambah Gerakan & Upload Gambar
-                        </button>
+                        <div class="flex flex-wrap gap-2 shrink-0">
+                            <button id="btn-sync-opendb" onclick="syncOpenExerciseDB()" class="px-3.5 py-2.5 rounded-xl bg-alfred-purple text-white text-xs sm:text-sm font-extrabold hover:bg-purple-900 transition">
+                                ⬇ Muat 800+ Gerakan (Open DB)
+                            </button>
+                            <button onclick="openCustomExerciseModal()" class="px-4 py-2.5 rounded-xl bg-alfred-green text-slate-950 text-xs sm:text-sm font-extrabold hover:brightness-105 transition">
+                                + Gerakan Custom
+                            </button>
+                        </div>
                     </div>
                     <div id="lib-muscle-chips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+                    <div id="lib-equip-chips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
                     <div id="gym-library-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
@@ -699,10 +877,32 @@
                     </select>
                 </div>
 
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold block mb-1">Alat (Equipment)</label>
+                        <select id="ce-equipment" class="w-full px-3 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs font-semibold">
+                            <option value="Dumbbell">Dumbbell</option>
+                            <option value="Barbell">Barbell</option>
+                            <option value="Machine">Machine</option>
+                            <option value="Cable">Cable</option>
+                            <option value="Bodyweight">Bodyweight</option>
+                            <option value="Kettlebell">Kettlebell</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold block mb-1">Tingkat Kesulitan</label>
+                        <select id="ce-level" class="w-full px-3 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs font-semibold">
+                            <option value="Pemula">Pemula</option>
+                            <option value="Menengah" selected>Menengah</option>
+                            <option value="Lanjut">Lanjut</option>
+                        </select>
+                    </div>
+                </div>
+
                 <div>
                     <label class="font-bold block mb-1">Catatan Teknik / Cue (Opsional)</label>
                     <input id="ce-notes" type="text" placeholder="Contoh: Turunkan perlahan 3 detik, dorong eksplosif"
-                        class="w-full px-3.5 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs">
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs">
                 </div>
 
                 <div>
@@ -727,71 +927,99 @@
 
     <!-- 3. Modal Preview Gambar Contoh Gerakan -->
     <div id="modal-exercise-preview" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModal('modal-exercise-preview')">
-        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-md rounded-2xl border border-alfred-purple/25 dark:border-alfred-darkBorder p-5 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-lg rounded-2xl border border-alfred-purple/25 dark:border-alfred-darkBorder p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-2">
                 <div>
-                    <span id="prev-ex-muscle" class="px-2 py-0.5 rounded-md bg-alfred-purple/10 dark:bg-alfred-purple/30 text-alfred-purple dark:text-purple-300 text-[10px] font-extrabold uppercase">Chest</span>
-                    <h3 id="prev-ex-name" class="font-extrabold text-lg text-slate-900 dark:text-white mt-1">Bench Press</h3>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span id="prev-ex-muscle" class="px-2 py-0.5 rounded-md bg-alfred-purple/10 dark:bg-alfred-purple/30 text-alfred-purple dark:text-purple-300 text-[10px] font-extrabold uppercase">Chest</span>
+                        <span id="prev-ex-sub" class="px-2 py-0.5 rounded-md bg-alfred-red/10 text-alfred-red text-[10px] font-extrabold uppercase">Upper Chest</span>
+                        <span id="prev-ex-equip" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 text-[10px] font-bold uppercase">Barbell</span>
+                        <span id="prev-ex-level" class="px-2 py-0.5 rounded-md bg-alfred-green/25 text-alfred-greenDeep dark:text-alfred-green text-[10px] font-extrabold uppercase">Menengah</span>
+                    </div>
+                    <h3 id="prev-ex-name" class="font-extrabold text-lg text-slate-900 dark:text-white mt-1.5">Bench Press</h3>
                 </div>
                 <button onclick="closeModal('modal-exercise-preview')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10">✕</button>
             </div>
             <div class="rounded-2xl overflow-hidden border border-alfred-purple/15 dark:border-alfred-darkBorder bg-alfred-lightBg dark:bg-alfred-darkBg flex items-center justify-center p-3">
-                <img id="prev-ex-img" src="" alt="Contoh Gerakan" class="max-h-64 w-auto object-contain rounded-xl">
+                <img id="prev-ex-img" src="" alt="Contoh Gerakan" class="max-h-56 w-auto object-contain rounded-xl">
             </div>
-            <p id="prev-ex-notes" class="text-xs text-slate-500 dark:text-slate-300 leading-relaxed"></p>
+            <div id="prev-ex-secondary-wrap" class="hidden text-xs">
+                <span class="font-extrabold text-slate-500 dark:text-slate-400">Otot Sekunder: </span>
+                <span id="prev-ex-secondary" class="font-semibold text-alfred-purple dark:text-purple-300"></span>
+            </div>
+            <p id="prev-ex-notes" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-alfred-lightBg dark:bg-black/25 p-3 rounded-xl border border-alfred-purple/10 dark:border-alfred-darkBorder"></p>
+            <div id="prev-ex-steps-wrap" class="hidden space-y-1.5">
+                <div class="text-xs font-extrabold text-alfred-purple dark:text-alfred-green uppercase tracking-wider">Panduan Langkah Demi Langkah</div>
+                <ol id="prev-ex-steps" class="list-decimal list-inside space-y-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></ol>
+            </div>
+            <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100 dark:border-alfred-darkBorder">
+                <a id="prev-ex-mw-link" href="https://musclewiki.com/exercises" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 text-center py-2.5 px-3 rounded-xl bg-alfred-purple hover:bg-purple-900 text-white text-xs font-extrabold transition">
+                    🎬 Cari Video Demo di MuscleWiki ↗
+                </a>
+                <button id="prev-ex-add-session" class="hidden py-2.5 px-4 rounded-xl bg-alfred-green text-slate-950 text-xs font-extrabold hover:brightness-105 transition">
+                    + Tambah ke Sesi
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- 4. Modal Create/Edit Routine (Gym) -->
+    <!-- 4. Modal Create/Edit Rutinitas Latihan -->
     <div id="modal-routine" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-lg rounded-2xl border border-alfred-purple/20 dark:border-alfred-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-lg rounded-2xl border border-alfred-purple/20 dark:border-alfred-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
             <div class="p-4 border-b border-slate-200 dark:border-alfred-darkBorder flex items-center justify-between">
                 <h3 id="routine-modal-title" class="font-extrabold text-base text-alfred-purple dark:text-white">Buat Rutinitas Baru</h3>
                 <button onclick="closeModal('modal-routine')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10">✕</button>
             </div>
-            <div class="p-4 space-y-4 overflow-y-auto flex-1">
+            <div class="p-4 space-y-4 overflow-y-auto flex-1 text-xs">
                 <div>
-                    <label class="block text-xs font-bold mb-1">Nama Rutinitas</label>
-                    <input id="routine-name-input" type="text" placeholder="Contoh: Push Day / Upper Body Power"
+                    <label class="font-bold block mb-1">Nama Rutinitas *</label>
+                    <input id="routine-name-input" type="text" placeholder="Contoh: Upper Body A / Push Day"
                         class="w-full px-3.5 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-semibold focus:outline-none focus:border-alfred-purple">
                 </div>
-                <div>
-                    <div class="flex items-center justify-between mb-2">
-                        <label class="text-xs font-bold">Daftar Gerakan & Target Set</label>
-                        <button onclick="openExercisePicker('routine')" class="text-xs font-extrabold text-alfred-red hover:underline">+ Tambah Gerakan</button>
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="font-bold">Daftar Gerakan</label>
+                        <button type="button" onclick="openExercisePicker('routine')" class="px-3 py-1.5 rounded-lg bg-alfred-green text-slate-950 text-xs font-extrabold hover:brightness-105 transition">
+                            + Tambah Gerakan
+                        </button>
                     </div>
                     <div id="routine-draft-exercises" class="space-y-2"></div>
                 </div>
             </div>
             <div class="p-4 border-t border-slate-200 dark:border-alfred-darkBorder flex justify-end gap-2">
                 <button onclick="closeModal('modal-routine')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500">Batal</button>
-                <button onclick="saveRoutine()" class="px-5 py-2 rounded-xl bg-alfred-purple text-white text-xs font-extrabold hover:bg-purple-900">Simpan Rutinitas</button>
+                <button onclick="saveRoutine()" class="px-5 py-2 rounded-xl bg-alfred-purple hover:bg-purple-900 text-white text-xs font-extrabold transition">Simpan Rutinitas</button>
             </div>
         </div>
     </div>
 
-    <!-- 5. Modal Add Food (Database Lengkap 65+ Makanan + Multiplier Porsi + Custom) -->
+    <!-- 5. Modal Tambah Makanan (Database Lengkap & Input Manual) -->
     <div id="modal-add-food" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-xl rounded-2xl border border-alfred-purple/20 dark:border-alfred-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div class="p-4 border-b border-slate-200 dark:border-alfred-darkBorder flex items-center justify-between">
+        <div class="bg-white dark:bg-alfred-darkCard w-full max-w-xl rounded-2xl border border-alfred-purple/20 dark:border-alfred-darkBorder shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="p-4 border-b border-slate-200 dark:border-alfred-darkBorder flex items-center justify-between gap-2">
                 <div>
                     <h3 class="font-extrabold text-base text-alfred-purple dark:text-white">Tambah Makanan</h3>
-                    <p id="food-modal-meal-label" class="text-xs text-alfred-red font-extrabold">Sarapan</p>
+                    <p id="food-modal-meal-label" class="text-[11px] font-bold text-alfred-red">Sarapan</p>
                 </div>
                 <button onclick="closeModal('modal-add-food')" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10">✕</button>
             </div>
 
-            <!-- Tabs: Database Lengkap vs Input Manual -->
-            <div class="px-4 pt-3 flex items-center justify-between gap-2 border-b border-slate-200 dark:border-alfred-darkBorder pb-3">
-                <div class="flex gap-2">
-                    <button id="food-tab-db" onclick="switchFoodModalTab('db')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-alfred-red text-white">Database Makanan (<span id="food-db-count">0</span>)</button>
-                    <button id="food-tab-custom" onclick="switchFoodModalTab('custom')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">Input Manual</button>
+            <!-- Switcher Tab Database vs Input Manual -->
+            <div class="px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-alfred-darkBorder">
+                <div class="flex gap-1.5">
+                    <button id="food-tab-db" onclick="switchFoodModalTab('db')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-alfred-red text-white">
+                        Database (<span id="food-db-count">0</span>)
+                    </button>
+                    <button id="food-tab-custom" onclick="switchFoodModalTab('custom')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
+                        Input Manual
+                    </button>
                 </div>
-                <!-- Pengali Porsi -->
                 <div id="food-portion-box" class="flex items-center gap-1.5 text-xs">
                     <span class="text-slate-400 font-semibold">Porsi:</span>
                     <select id="food-portion-multiplier" onchange="renderFoodPresetList()" class="px-2 py-1 rounded-lg bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder font-mono font-bold text-xs">
                         <option value="0.5">0.5×</option>
+                        <option value="0.75">0.75×</option>
                         <option value="1" selected>1×</option>
                         <option value="1.5">1.5×</option>
                         <option value="2">2×</option>
@@ -801,62 +1029,69 @@
                 </div>
             </div>
 
-            <!-- Database Food View -->
-            <div id="food-view-db" class="p-4 flex-1 overflow-y-auto space-y-3">
-                <input id="food-search-input" type="text" placeholder="Cari ayam, nasi, telur, rendang, tempe, whey, kopi..." oninput="renderFoodPresetList()"
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm focus:outline-none focus:border-alfred-red">
-                <div id="food-category-chips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-                <div id="food-preset-list" class="divide-y divide-slate-100 dark:divide-alfred-darkBorder"></div>
+            <!-- Tab 1: Database Makanan -->
+            <div id="food-view-db" class="flex-1 flex flex-col overflow-hidden">
+                <div class="p-4 pb-2 space-y-2.5 border-b border-slate-100 dark:border-alfred-darkBorder">
+                    <input id="food-search-input" type="text" placeholder="Cari makanan (misal: Ayam, Nasi, Telur, Kopi)..." oninput="renderFoodPresetList()"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm focus:outline-none focus:border-alfred-purple">
+                    <div id="food-category-chips" class="flex gap-1.5 overflow-x-auto pb-1"></div>
+                </div>
+                <div id="food-preset-list" class="flex-1 overflow-y-auto px-4 divide-y divide-slate-100 dark:divide-alfred-darkBorder"></div>
             </div>
 
-            <!-- Custom Food Form View -->
-            <div id="food-view-custom" class="hidden p-4 flex-1 overflow-y-auto space-y-3">
+            <!-- Tab 2: Input Manual -->
+            <div id="food-view-custom" class="hidden flex-1 overflow-y-auto p-4 space-y-3 text-xs">
                 <div>
-                    <label class="block text-xs font-bold mb-1">Nama Makanan / Minuman *</label>
-                    <input id="cf-name" type="text" placeholder="Contoh: Nasi Goreng Kambing" class="w-full px-3.5 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm">
+                    <label class="font-bold block mb-1">Nama Makanan / Minuman *</label>
+                    <input id="cf-name" type="text" placeholder="Contoh: Nasi Padang Ayam Bakar"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-semibold">
                 </div>
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold mb-1">Kategori</label>
-                        <select id="cf-category" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs font-semibold">
-                            <option value="Menu Harian">Menu Harian</option>
+                        <label class="font-bold block mb-1">Kategori</label>
+                        <select id="cf-category" class="w-full px-3 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs font-semibold">
                             <option value="Protein">Protein</option>
                             <option value="Karbohidrat">Karbohidrat</option>
+                            <option value="Menu Harian" selected>Menu Harian</option>
                             <option value="Suplemen & Dairy">Suplemen & Dairy</option>
                             <option value="Buah & Sayur">Buah & Sayur</option>
                             <option value="Minuman & Camilan">Minuman & Camilan</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1">Ukuran Porsi</label>
-                        <input id="cf-serving" type="text" value="1 porsi" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs">
+                        <label class="font-bold block mb-1">Takaran / Porsi</label>
+                        <input id="cf-serving" type="text" placeholder="1 porsi / 100g" value="1 porsi"
+                            class="w-full px-3 py-2.5 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-xs">
                     </div>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     <div>
-                        <label class="block text-xs font-bold mb-1 text-alfred-red">Kalori (kcal)*</label>
-                        <input id="cf-cal" type="number" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-mono font-bold">
+                        <label class="font-bold block mb-1 text-alfred-red">Kalori (kcal) *</label>
+                        <input id="cf-cal" type="number" min="0" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder font-mono font-bold">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1 text-alfred-greenDeep dark:text-alfred-green">Protein (g)</label>
-                        <input id="cf-protein" type="number" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-mono">
+                        <label class="font-bold block mb-1 text-alfred-greenDeep dark:text-alfred-green">Protein (g)</label>
+                        <input id="cf-protein" type="number" min="0" step="0.1" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder font-mono">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1 text-alfred-purple dark:text-purple-300">Karbo (g)</label>
-                        <input id="cf-carbs" type="number" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-mono">
+                        <label class="font-bold block mb-1 text-alfred-purple dark:text-purple-300">Karbo (g)</label>
+                        <input id="cf-carbs" type="number" min="0" step="0.1" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder font-mono">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1 text-alfred-red">Lemak (g)</label>
-                        <input id="cf-fat" type="number" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder text-sm font-mono">
+                        <label class="font-bold block mb-1 text-alfred-red">Lemak (g)</label>
+                        <input id="cf-fat" type="number" min="0" step="0.1" placeholder="0" class="w-full px-3 py-2 rounded-xl bg-alfred-lightBg dark:bg-alfred-darkBg border border-alfred-purple/20 dark:border-alfred-darkBorder font-mono">
                     </div>
                 </div>
-                <label class="flex items-center gap-2 text-xs font-semibold pt-1 cursor-pointer">
-                    <input id="cf-save-preset" type="checkbox" checked class="rounded text-alfred-red">
-                    <span>Simpan juga ke Database Makanan saya</span>
+                <label class="flex items-center gap-2 pt-1 cursor-pointer select-none">
+                    <input id="cf-save-preset" type="checkbox" class="rounded accent-alfred-purple">
+                    <span class="text-slate-500 dark:text-slate-400">Simpan juga ke database makanan untuk dipakai lagi</span>
                 </label>
-                <button onclick="saveCustomFoodEntry()" class="w-full py-2.5 rounded-xl bg-alfred-red hover:bg-red-700 text-white text-sm font-extrabold transition mt-2">
-                    Tambahkan ke Jurnal Kalori
-                </button>
+                <div class="pt-2 flex justify-end gap-2">
+                    <button onclick="closeModal('modal-add-food')" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-500">Batal</button>
+                    <button onclick="saveCustomFoodEntry()" class="px-5 py-2.5 rounded-xl bg-alfred-green text-slate-950 text-xs font-extrabold hover:brightness-105 transition">
+                        Simpan Makanan
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1199,6 +1434,30 @@
                     <!-- Heartbeat / Speed Lines -->
                     <path d="M28 46 L42 46 L46 36 L52 56 L56 46 L66 46" stroke="#E4002B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
                     <circle cx="80" cy="54" r="5" fill="#74de69"/>
+                `,
+                lunge: `
+                    <!-- Split Squat / Lunge -->
+                    <circle cx="80" cy="32" r="8" fill="#512D6D"/>
+                    <rect x="73" y="42" width="14" height="30" rx="6" fill="#512D6D"/>
+                    <path d="M78 70 L102 74 L106 104" stroke="#512D6D" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <path d="M76 70 L56 88 L42 98" stroke="#512D6D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    <!-- Dumbbells -->
+                    <rect x="64" y="64" width="11" height="6" rx="2" fill="#E4002B"/>
+                    <rect x="86" y="64" width="11" height="6" rx="2" fill="#E4002B"/>
+                    <!-- Glute/Quad Highlight -->
+                    <ellipse cx="92" cy="74" rx="9" ry="5" fill="#74de69"/>
+                    <path d="M128 52 L128 80 M123 75 L128 80 L133 75" stroke="#74de69" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                `,
+                dip: `
+                    <!-- Dip Bars -->
+                    <path d="M40 60 L66 60 L66 106 M120 60 L94 60 L94 106" stroke="#512D6D" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="80" cy="30" r="7.5" fill="#512D6D"/>
+                    <path d="M72 42 L88 42 L86 74 L74 74 Z" fill="#512D6D"/>
+                    <path d="M72 46 L58 60 M88 46 L102 60" stroke="#512D6D" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M76 74 L78 96 M84 74 L86 96" stroke="#512D6D" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="64" cy="52" r="4.5" fill="#74de69"/>
+                    <circle cx="96" cy="52" r="4.5" fill="#74de69"/>
+                    <path d="M128 46 L128 72 M123 67 L128 72 L133 67" stroke="#E4002B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                 `
             };
 
@@ -1239,31 +1498,96 @@
         }
 
         /* =========================================================================
-           2. SEED DATA: DEFAULT EXERCISES (DENGAN POSE & TIPS) & DATABASE MAKANAN LENGKAP (65+)
+           2. SEED DATA: DEFAULT EXERCISES (60 GERAKAN LENGKAP ALA MUSCLEWIKI) & DATABASE MAKANAN LENGKAP (65+)
            ========================================================================= */
         const STORAGE_KEY = 'alfreddd_trracker_v1';
+        const OPEN_DB_STORAGE_KEY = 'alfreddd_trracker_opendb_v1';
+
+        const MUSCLEWIKI_CATEGORY_URLS = {
+            'Chest': 'https://musclewiki.com/exercises/upper-pectoralis',
+            'Back': 'https://musclewiki.com/exercises/traps-middle',
+            'Legs': 'https://musclewiki.com/exercises/quads/barbell',
+            'Shoulders': 'https://musclewiki.com/exercises',
+            'Arms': 'https://musclewiki.com/exercises',
+            'Core': 'https://musclewiki.com/exercises/upper-abdominals',
+            'Cardio': 'https://musclewiki.com/exercises',
+            'Default': 'https://musclewiki.com/exercises'
+        };
 
         const DEFAULT_EXERCISES = [
-            { id: 'ex_1', name: 'Barbell Bench Press', muscle: 'Chest', pose: 'bench', notes: 'Tarik belikat ke belakang, turunkan bar ke garis dada bawah, dorong eksplosif.' },
-            { id: 'ex_2', name: 'Incline Dumbbell Press', muscle: 'Chest', pose: 'bench', notes: 'Atur bangku 30-45 derajat untuk fokus pada dada bagian atas (upper chest).' },
-            { id: 'ex_3', name: 'Cable Chest Fly', muscle: 'Chest', pose: 'bench', notes: 'Jaga siku sedikit menekuk, pertemukan kedua tangan di depan dada dan tahan 1 detik.' },
-            { id: 'ex_4', name: 'Lat Pulldown (Wide Grip)', muscle: 'Back', pose: 'pulldown', notes: 'Busungkan dada, tarik bar ke arah tulang selangka dengan menarik siku ke bawah.' },
-            { id: 'ex_5', name: 'Barbell Bent-Over Row', muscle: 'Back', pose: 'row', notes: 'Condongkan tubuh sekitar 45 derajat dengan punggung netral, tarik bar ke perut bawah.' },
-            { id: 'ex_6', name: 'Seated Cable Row', muscle: 'Back', pose: 'row', notes: 'Hindari mengayun punggung berlebihan, rapatkan tulang belikat saat menarik handle.' },
-            { id: 'ex_7', name: 'Pull Up / Assisted Pull Up', muscle: 'Back', pose: 'pulldown', notes: 'Genggam bar sedikit lebih lebar dari bahu, tarik dagu hingga melewati mistar.' },
-            { id: 'ex_8', name: 'Barbell Back Squat', muscle: 'Legs', pose: 'squat', notes: 'Kencangkan core, dorong pinggul ke belakang dan tekuk lutut sejajar ujung kaki.' },
-            { id: 'ex_9', name: 'Leg Press', muscle: 'Legs', pose: 'squat', notes: 'Jangan mengunci lutut (lockout) di puncak gerakan; turunkan beban secara terkontrol.' },
-            { id: 'ex_10', name: 'Romanian Deadlift (RDL)', muscle: 'Legs', pose: 'deadlift', notes: 'Dorong pinggul ke belakang dengan lutut sedikit menekuk hingga hamstring terasa teregang.' },
-            { id: 'ex_11', name: 'Conventional Deadlift', muscle: 'Legs', pose: 'deadlift', notes: 'Jaga batang bar menempel dekat tulang kering, dorong lantai dengan kaki saat mengangkat.' },
-            { id: 'ex_12', name: 'Leg Extension', muscle: 'Legs', pose: 'squat', notes: 'Fokus isolasi otot paha depan (quadriceps), tahan kontraksi di puncak 1 detik.' },
-            { id: 'ex_13', name: 'Overhead Shoulder Press', muscle: 'Shoulders', pose: 'shoulder', notes: 'Kencangkan perut dan bokong agar pinggang tidak melengkung saat mendorong beban ke atas.' },
-            { id: 'ex_14', name: 'Dumbbell Lateral Raise', muscle: 'Shoulders', pose: 'shoulder', notes: 'Angkat dumbbell ke samping sejajar bahu dengan siku sedikit lebih tinggi dari pergelangan.' },
-            { id: 'ex_15', name: 'Dumbbell Bicep Curl', muscle: 'Arms', pose: 'arms', notes: 'Kunci siku di sisi tubuh agar bahu tidak ikut mengayun saat mengangkat dumbbell.' },
-            { id: 'ex_16', name: 'Hammer Curl', muscle: 'Arms', pose: 'arms', notes: 'Genggam dumbbell dengan posisi telapak tangan saling berhadapan untuk melatih brachialis.' },
-            { id: 'ex_17', name: 'Tricep Rope Pushdown', muscle: 'Arms', pose: 'arms', notes: 'Kunci siku di samping rusuk, rentangkan tali ke bawah hingga tricep berkontraksi penuh.' },
-            { id: 'ex_18', name: 'Hanging Leg Raise', muscle: 'Core', pose: 'core', notes: 'Angkat kaki ke atas dengan menggulung panggul ke depan, turunkan perlahan tanpa mengayun.' },
-            { id: 'ex_19', name: 'Plank Hold (Detik = Reps)', muscle: 'Core', pose: 'core', notes: 'Isi kolom Reps dengan durasi detik (misal 60 detik) dan beban tambahan jika memakai plate.' },
-            { id: 'ex_20', name: 'Incline Treadmill Walk (Menit = Reps)', muscle: 'Cardio', pose: 'cardio', notes: 'Isi kolom Reps dengan durasi menit (misal 20) dan Beban dengan tingkat incline/speed.' }
+            // --- CHEST (DADA) ---
+            { id: 'ex_1', name: 'Barbell Bench Press', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Barbell', level: 'Menengah', secondary: ['Front Delts', 'Triceps'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises/chest/barbell', notes: 'Tarik belikat ke belakang, turunkan bar ke garis dada bawah, dorong eksplosif.', steps: ['Berbaring telentang di bench dengan kaki menapak kuat di lantai.', 'Genggam barbell sedikit lebih lebar dari bahu dan turunkan perlahan ke dada tengah.', 'Dorong bar kembali ke atas sambil menghembuskan napas hingga siku lurus terkontrol.'] },
+            { id: 'ex_2', name: 'Incline Dumbbell Press', muscle: 'Chest', subMuscle: 'Upper Chest', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Front Delts', 'Triceps'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises/upper-pectoralis', notes: 'Atur bangku 30-45 derajat untuk fokus pada dada bagian atas (upper chest).', steps: ['Atur sudut bench pada kemiringan 30°–45°.', 'Angkat sepasang dumbbell lurus di atas dada atas.', 'Turunkan perlahan hingga siku sedikit di bawah bahu, lalu dorong kembali ke atas.'] },
+            { id: 'ex_3', name: 'Cable Chest Fly', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Cable', level: 'Pemula', secondary: ['Front Delts'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises', notes: 'Jaga siku sedikit menekuk, pertemukan kedua tangan di depan dada dan tahan 1 detik.', steps: ['Pasang pulley sejajar dada dan langkahkan satu kaki ke depan untuk stabilitas.', 'Tarik kedua handle ke depan dada seperti gerakan memeluk pohon besar.', 'Kembali perlahan hingga otot dada terasa teregang penuh.'] },
+            { id: 'ex_21', name: 'Barbell Incline Bench Press', muscle: 'Chest', subMuscle: 'Upper Chest', equipment: 'Barbell', level: 'Menengah', secondary: ['Front Delts', 'Triceps'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises/upper-pectoralis', notes: 'Fokuskan turunan barbell di dada bagian atas tepat di bawah tulang selangka.', steps: ['Atur bench 30°–45° dan rapatkan tulang belikat.', 'Unrack barbell lurus di atas bahu lalu turunkan terkontrol ke dada atas.', 'Dorong naik hingga lengan lurus tanpa mengunci bahu ke depan.'] },
+            { id: 'ex_22', name: 'Dumbbell Flat Bench Press', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Front Delts', 'Triceps'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises', notes: 'Rentang gerak lebih bebas dibanding barbell untuk menyeimbangkan sisi kiri dan kanan.', steps: ['Berbaring di flat bench memegang dumbbell di sisi dada.', 'Dorong kedua dumbbell ke atas hingga hampir bersentuhan.', 'Turunkan kembali secara terkontrol selama 2–3 detik.'] },
+            { id: 'ex_23', name: 'Push-Up', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Bodyweight', level: 'Pemula', secondary: ['Triceps', 'Core'], pose: 'dip', mwUrl: 'https://musclewiki.com/exercises/chest/bodyweight/4', notes: 'Jaga tubuh lurus dari kepala hingga tumit tanpa membuat pinggul turun.', steps: ['Posisikan tangan sedikit lebih lebar dari bahu dengan core terkencang.', 'Turunkan dada hingga hampir menyentuh lantai dengan siku sudut ±45°.', 'Dorong telapak tangan kuat ke lantai untuk kembali ke posisi awal.'] },
+            { id: 'ex_24', name: 'Chest Dips', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Bodyweight', level: 'Menengah', secondary: ['Triceps', 'Front Delts'], pose: 'dip', mwUrl: 'https://musclewiki.com/exercises', notes: 'Condongkan tubuh sedikit ke depan agar beban dominan masuk ke dada bawah.', steps: ['Pegang parallel bars dengan lengan lurus dan condongkan dada sedikit ke depan.', 'Tekuk siku perlahan hingga sudut siku sekitar 90°.', 'Dorong naik kembali sambil menjaga bahu tetap turun menjauh dari telinga.'] },
+            { id: 'ex_25', name: 'Machine Pec Deck Fly', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Machine', level: 'Pemula', secondary: ['Front Delts'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises', notes: 'Sangat ideal untuk isolasi dada tanpa perlu menjaga keseimbangan beban.', steps: ['Atur tinggi kursi agar handle sejajar dengan tengah dada.', 'Tutup kedua lengan ke tengah sambil memeras otot dada 1 detik.', 'Buka kembali secara perlahan hingga terasa peregangan yang nyaman.'] },
+            { id: 'ex_26', name: 'Decline Dumbbell Press', muscle: 'Chest', subMuscle: 'Chest', equipment: 'Dumbbell', level: 'Menengah', secondary: ['Triceps', 'Front Delts'], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises', notes: 'Menargetkan bagian dada bawah dengan tekanan bahu depan lebih rendah.', steps: ['Kaitkan kaki di decline bench dan berbaring memegang dumbbell.', 'Dorong beban lurus ke atas dari sisi dada bawah.', 'Turunkan perlahan dan ulangi repetisi secara stabil.'] },
+
+            // --- BACK (PUNGGUNG) ---
+            { id: 'ex_4', name: 'Lat Pulldown (Wide Grip)', muscle: 'Back', subMuscle: 'Lats', equipment: 'Cable', level: 'Pemula', secondary: ['Biceps', 'Mid Back'], pose: 'pulldown', mwUrl: 'https://musclewiki.com/exercises/traps-middle/machine', notes: 'Busungkan dada, tarik bar ke arah tulang selangka dengan menarik siku ke bawah.', steps: ['Duduk tegak dan kunci paha di bawah bantalan.', 'Genggam bar lebih lebar dari bahu dan condongkan torso sedikit ke belakang.', 'Tarik bar ke dada atas sambil merapatkan belikat, lalu kembalikan perlahan.'] },
+            { id: 'ex_5', name: 'Barbell Bent-Over Row', muscle: 'Back', subMuscle: 'Mid Back', equipment: 'Barbell', level: 'Menengah', secondary: ['Lats', 'Biceps', 'Lower Back'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Condongkan tubuh sekitar 45° dengan punggung netral, tarik bar ke perut bawah.', steps: ['Tekuk pinggul hingga tubuh condong ±45° dengan punggung lurus.', 'Tarik barbell menuju pusar/perut bawah dengan memimpin gerakan lewat siku.', 'Turunkan bar perlahan tanpa mengayun pinggang.'] },
+            { id: 'ex_6', name: 'Seated Cable Row', muscle: 'Back', subMuscle: 'Mid Back', equipment: 'Cable', level: 'Pemula', secondary: ['Lats', 'Biceps', 'Rear Delts'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises/traps-middle/machine', notes: 'Hindari mengayun punggung berlebihan, rapatkan tulang belikat saat menarik handle.', steps: ['Duduk tegak dengan lutut sedikit menekuk dan dada terangkat.', 'Tarik V-bar atau handle ke arah perut bagian bawah.', 'Tahan kontraksi punggung 1 detik lalu kembalikan tangan lurus terkontrol.'] },
+            { id: 'ex_7', name: 'Pull Up / Assisted Pull Up', muscle: 'Back', subMuscle: 'Lats', equipment: 'Bodyweight', level: 'Menengah', secondary: ['Biceps', 'Traps'], pose: 'pulldown', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Genggam bar sedikit lebih lebar dari bahu, tarik dagu hingga melewati mistar.', steps: ['Gantung dengan lengan lurus dan aktifkan bahu ke bawah.', 'Tarik tubuh ke atas hingga dada atas mendekati atau dagu melewati bar.', 'Turunkan tubuh kembali perlahan hingga lengan kembali lurus.'] },
+            { id: 'ex_27', name: 'Single-Arm Dumbbell Row', muscle: 'Back', subMuscle: 'Lats', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Mid Back', 'Biceps'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Tarik siku ke arah pinggul (bukan lurus ke atas) untuk aktivasi lats maksimal.', steps: ['Tumpukan satu tangan dan lutut pada flat bench.', 'Biarkan tangan lain menggantung memegang dumbbell.', 'Tarik siku ke arah saku celana/pinggul lalu turunkan perlahan.'] },
+            { id: 'ex_28', name: 'Chin Up (Underhand Grip)', muscle: 'Back', subMuscle: 'Lats', equipment: 'Bodyweight', level: 'Menengah', secondary: ['Biceps'], pose: 'pulldown', mwUrl: 'https://musclewiki.com/exercises/male', notes: 'Telapak menghadap ke wajah untuk melibatkan biceps lebih besar bersama lats.', steps: ['Genggam bar selebar bahu dengan telapak tangan menghadap ke arah Anda.', 'Tarik tubuh naik hingga dagu melewati bar.', 'Turunkan tubuh perlahan sambil mempertahankan kontrol penuh.'] },
+            { id: 'ex_29', name: 'T-Bar Row', muscle: 'Back', subMuscle: 'Mid Back', equipment: 'Machine', level: 'Menengah', secondary: ['Lats', 'Rear Delts', 'Biceps'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Sangat efektif menambah ketebalan otot punggung tengah.', steps: ['Posisikan dada di bantalan (atau condongkan torso netral jika tanpa pad).', 'Tarik handle ke arah dada bawah/perut sambil memeras tulang belikat.', 'Turunkan beban perlahan sampai bahu sedikit memanjang.'] },
+            { id: 'ex_30', name: 'Straight-Arm Cable Pulldown', muscle: 'Back', subMuscle: 'Lats', equipment: 'Cable', level: 'Pemula', secondary: ['Core'], pose: 'pulldown', mwUrl: 'https://musclewiki.com/exercises', notes: 'Isolasi lats tanpa melibatkan kerja biceps.', steps: ['Pasang bar/tali di posisi atas dan mundur 1–2 langkah.', 'Dengan siku hampir lurus, tekan bar ke bawah menuju paha.', 'Kembali perlahan hingga terasa peregangan panjang di sisi punggung.'] },
+            { id: 'ex_31', name: 'Barbell / Dumbbell Shrug', muscle: 'Back', subMuscle: 'Traps', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Forearms'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Angkat bahu lurus ke arah telinga tanpa memutar sendi bahu.', steps: ['Berdiri tegak memegang beban di samping paha.', 'Angkat kedua bahu lurus ke atas semaksimal mungkin dan tahan 1 detik.', 'Turunkan perlahan hingga bahu kembali rileks.'] },
+            { id: 'ex_32', name: 'Back Extension (Hyperextension)', muscle: 'Back', subMuscle: 'Lower Back', equipment: 'Bodyweight', level: 'Pemula', secondary: ['Glutes', 'Hamstrings'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises', notes: 'Berhenti saat tubuh membentuk garis lurus; jangan melengkungkan pinggang berlebihan.', steps: ['Atur pad sejajar dengan lipatan pinggul.', 'Turunkan tubuh bagian atas ke bawah dengan punggung lurus.', 'Angkat kembali menggunakan punggung bawah dan glutes hingga tubuh lurus.'] },
+            { id: 'ex_33', name: 'Face Pull (Rope)', muscle: 'Back', subMuscle: 'Traps', equipment: 'Cable', level: 'Pemula', secondary: ['Rear Delts'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises', notes: 'Bagus untuk kesehatan bahu dan postur tubuh tegap.', steps: ['Atur pulley sejajar dahi menggunakan attachment tali.', 'Tarik tali ke arah samping wajah sambil membuka siku keluar.', 'Tahan sebentar lalu kembalikan perlahan.'] },
+
+            // --- LEGS (KAKI & GLUTES) ---
+            { id: 'ex_8', name: 'Barbell Back Squat', muscle: 'Legs', subMuscle: 'Quads', equipment: 'Barbell', level: 'Menengah', secondary: ['Glutes', 'Hamstrings', 'Core'], pose: 'squat', mwUrl: 'https://musclewiki.com/exercises/quads/barbell', notes: 'Kencangkan core, dorong pinggul ke belakang dan tekuk lutut sejajar ujung kaki.', steps: ['Letakkan bar di otot traps atas dan buka kaki selebar bahu.', 'Tarik napas, kencangkan perut, lalu turunkan pinggul hingga paha sejajar lantai.', 'Dorong lantai melalui tengah kaki untuk kembali berdiri tegak.'] },
+            { id: 'ex_9', name: 'Leg Press', muscle: 'Legs', subMuscle: 'Quads', equipment: 'Machine', level: 'Pemula', secondary: ['Glutes', 'Hamstrings'], pose: 'squat', mwUrl: 'https://musclewiki.com/exercises', notes: 'Jangan mengunci lutut (lockout) di puncak gerakan; turunkan beban secara terkontrol.', steps: ['Posisikan kaki selebar bahu di tengah platform.', 'Lepas kunci pengaman dan tekuk lutut menuju dada hingga sudut ±90°.', 'Dorong platform ke atas dengan menjaga punggung bawah menempel di kursi.'] },
+            { id: 'ex_10', name: 'Romanian Deadlift (RDL)', muscle: 'Legs', subMuscle: 'Hamstrings', equipment: 'Barbell', level: 'Menengah', secondary: ['Glutes', 'Lower Back'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises', notes: 'Dorong pinggul ke belakang dengan lutut sedikit menekuk hingga hamstring teregang.', steps: ['Pegang barbell di depan paha dengan punggung lurus.', 'Dorong bokong lurus ke belakang sambil meluncurkan bar menyusuri paha.', 'Setelah terasa regangan penuh di hamstring, dorong pinggul maju kembali berdiri.'] },
+            { id: 'ex_11', name: 'Conventional Deadlift', muscle: 'Legs', subMuscle: 'Hamstrings', equipment: 'Barbell', level: 'Lanjut', secondary: ['Glutes', 'Lower Back', 'Traps'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises/traps-middle', notes: 'Jaga batang bar menempel dekat tulang kering, dorong lantai dengan kaki saat mengangkat.', steps: ['Berdiri dengan tengah telapak kaki berada tepat di bawah barbell.', 'Tekuk pinggul & lutut untuk menggenggam bar, luruskan punggung dan angkat dada.', 'Dorong lantai kuat dengan kaki hingga berdiri tegak, lalu turunkan terkontrol.'] },
+            { id: 'ex_12', name: 'Leg Extension', muscle: 'Legs', subMuscle: 'Quads', equipment: 'Machine', level: 'Pemula', secondary: [], pose: 'squat', mwUrl: 'https://musclewiki.com/exercises', notes: 'Fokus isolasi otot paha depan (quadriceps), tahan kontraksi di puncak 1 detik.', steps: ['Sesuaikan bantalan kaki tepat di atas pergelangan kaki.', 'Angkat kaki lurus ke depan sambil memeras otot paha depan.', 'Turunkan kembali perlahan tanpa membiarkan beban membanting.'] },
+            { id: 'ex_34', name: 'Bulgarian Split Squat', muscle: 'Legs', subMuscle: 'Quads', equipment: 'Dumbbell', level: 'Menengah', secondary: ['Glutes'], pose: 'lunge', mwUrl: 'https://musclewiki.com/exercises', notes: 'Gerakan unilateral terbaik untuk menyeimbangkan kekuatan paha & bokong.', steps: ['Letakkan punggung kaki belakang di atas bench dan majukan kaki depan.', 'Turunkan pinggul lurus ke bawah hingga lutut belakang hampir menyentuh lantai.', 'Dorong tumit kaki depan untuk naik kembali.'] },
+            { id: 'ex_35', name: 'Barbell Hip Thrust', muscle: 'Legs', subMuscle: 'Glutes', equipment: 'Barbell', level: 'Menengah', secondary: ['Hamstrings'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises', notes: 'Gerakan utama pembentuk otot glutes; tahan kontraksi di puncak selama 1–2 detik.', steps: ['Sandarkan punggung atas di bench dan letakkan barbell beralas pad di lipatan pinggul.', 'Dorong pinggul ke atas melalui tumit hingga torso sejajar lantai.', 'Turunkan pinggul terkontrol dan ulangi.'] },
+            { id: 'ex_36', name: 'Seated / Lying Leg Curl', muscle: 'Legs', subMuscle: 'Hamstrings', equipment: 'Machine', level: 'Pemula', secondary: ['Calves'], pose: 'squat', mwUrl: 'https://musclewiki.com/exercises', notes: 'Kunci panggul di bantalan mesin agar fokus penuh di hamstring.', steps: ['Atur pad mesin di belakang pergelangan kaki/betis bawah.', 'Tekuk lutut penuh ke bawah/belakang dan rasakan kontraksi paha belakang.', 'Kembalikan kaki perlahan hingga lurus terkontrol.'] },
+            { id: 'ex_37', name: 'Dumbbell Walking Lunges', muscle: 'Legs', subMuscle: 'Glutes', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Quads', 'Hamstrings'], pose: 'lunge', mwUrl: 'https://musclewiki.com/exercises', notes: 'Jaga dada tegak dan jangan biarkan lutut depan terlalu goyang ke dalam.', steps: ['Pegang sepasang dumbbell di sisi tubuh.', 'Langkahkan satu kaki jauh ke depan lalu turunkan lutut belakang hampir ke lantai.', 'Dorong tubuh maju menggunakan tumit depan ke langkah berikutnya.'] },
+            { id: 'ex_38', name: 'Goblet Squat', muscle: 'Legs', subMuscle: 'Quads', equipment: 'Kettlebell', level: 'Pemula', secondary: ['Glutes', 'Core'], pose: 'squat', mwUrl: 'https://musclewiki.com/exercises', notes: 'Paling ramah pemula untuk melatih pola squat dalam dengan punggung tegak.', steps: ['Pegang kettlebell/dumbbell erat di depan dada.', 'Turunkan badan di antara kedua lutut hingga paha minimal sejajar lantai.', 'Dorong kembali berdiri sambil mengencangkan otot bokong di atas.'] },
+            { id: 'ex_39', name: 'Standing Calf Raise', muscle: 'Legs', subMuscle: 'Calves', equipment: 'Machine', level: 'Pemula', secondary: [], pose: 'lunge', mwUrl: 'https://musclewiki.com/exercises', notes: 'Beri jeda 1 detik di bawah (regangan penuh) dan di atas (puncak kontraksi).', steps: ['Letakkan ujung kaki di tepi pijakan dengan tumit menggantung bebas.', 'Turunkan tumit serendah mungkin untuk meregangkan betis.', 'Angkat tubuh naik setinggi mungkin bertumpu pada jari kaki.'] },
+            { id: 'ex_40', name: 'Sumo Deadlift', muscle: 'Legs', subMuscle: 'Glutes', equipment: 'Barbell', level: 'Menengah', secondary: ['Quads', 'Hamstrings', 'Lower Back'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises/quads/barbell', notes: 'Posisi kaki lebih lebar dengan ujung kaki mengarah keluar ±45°.', steps: ['Buka kaki lebar dan pegang bar di antara kedua lutut.', 'Tegakkan dada, tarik napas, dan dorong lantai ke bawah sambil mengangkat pinggul.', 'Kembali turunkan beban menyusuri tulang kering secara stabil.'] },
+
+            // --- SHOULDERS (BAHU) ---
+            { id: 'ex_13', name: 'Overhead Shoulder Press', muscle: 'Shoulders', subMuscle: 'Front Delts', equipment: 'Barbell', level: 'Menengah', secondary: ['Triceps', 'Core'], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Kencangkan perut dan bokong agar pinggang tidak melengkung saat mendorong ke atas.', steps: ['Berdiri tegak memegang barbell di depan bahu atas.', 'Dorong bar lurus ke atas melewati kepala hingga siku lurus.', 'Turunkan perlahan kembali ke posisi tulang selangka.'] },
+            { id: 'ex_14', name: 'Dumbbell Lateral Raise', muscle: 'Shoulders', subMuscle: 'Front Delts', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Traps'], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Angkat dumbbell ke samping sejajar bahu dengan siku sedikit menekuk.', steps: ['Berdiri memegang dumbbell di samping paha.', 'Angkat kedua tangan ke arah samping sedikit condong ke depan hingga setinggi bahu.', 'Turunkan kembali perlahan sambil menahan gravitasi.'] },
+            { id: 'ex_41', name: 'Seated Dumbbell Shoulder Press', muscle: 'Shoulders', subMuscle: 'Front Delts', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Triceps'], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Sandaran bench tegak memberi stabilitas lebih untuk fokus otot bahu.', steps: ['Duduk bersandar tegak dengan dumbbell sejajar telinga.', 'Dorong kedua beban ke atas hingga hampir bertemu.', 'Turunkan terkontrol ke tinggi rahang/bahu.'] },
+            { id: 'ex_42', name: 'Cable Lateral Raise', muscle: 'Shoulders', subMuscle: 'Front Delts', equipment: 'Cable', level: 'Pemula', secondary: [], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Memberi ketegangan konstan pada bahu samping dari awal hingga puncak gerakan.', steps: ['Pasang pulley paling bawah di samping tubuh.', 'Tarik handle melintasi depan/samping tubuh hingga tangan sejajar bahu.', 'Kembali perlahan ke posisi awal.'] },
+            { id: 'ex_43', name: 'Reverse Pec Deck (Rear Delt Fly)', muscle: 'Shoulders', subMuscle: 'Rear Delts', equipment: 'Machine', level: 'Pemula', secondary: ['Mid Back', 'Traps'], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Fokuskan dorongan lewat punggung bahu (bukan menarik terlalu keras dengan punggung).', steps: ['Duduk menghadap sandaran dada mesin pec deck.', 'Dorong kedua handle ke belakang membentuk huruf T.', 'Kembali perlahan tanpa melepas ketegangan.'] },
+            { id: 'ex_44', name: 'Arnold Press', muscle: 'Shoulders', subMuscle: 'Front Delts', equipment: 'Dumbbell', level: 'Menengah', secondary: ['Triceps', 'Rear Delts'], pose: 'shoulder', mwUrl: 'https://musclewiki.com/exercises', notes: 'Variasi shoulder press berputar untuk aktivasi bahu depan dan samping.', steps: ['Mulai dengan telapak tangan menghadap ke wajah di depan dagu.', 'Putar pergelangan tangan keluar sambil mendorong dumbbell lurus ke atas.', 'Turunkan kembali sambil memutar balik ke posisi awal.'] },
+            { id: 'ex_45', name: 'Bent-Over Rear Delt Raise', muscle: 'Shoulders', subMuscle: 'Rear Delts', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Traps'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises', notes: 'Gunakan beban ringan agar fokus murni di otot bahu belakang.', steps: ['Condongkan badan ke depan hingga hampir sejajar lantai.', 'Rentangkan kedua lengan ke samping dengan siku sedikit menekuk.', 'Turunkan terkontrol ke tengah kembali.'] },
+
+            // --- ARMS (BICEPS, TRICEPS, FOREARMS) ---
+            { id: 'ex_15', name: 'Dumbbell Bicep Curl', muscle: 'Arms', subMuscle: 'Biceps', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Forearms'], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Kunci siku di sisi tubuh agar bahu tidak ikut mengayun saat mengangkat beban.', steps: ['Berdiri tegak dengan telapak menghadap ke depan.', 'Tekuk siku untuk mengangkat dumbbell ke arah bahu.', 'Turunkan perlahan hingga lengan kembali lurus sempurna.'] },
+            { id: 'ex_16', name: 'Hammer Curl', muscle: 'Arms', subMuscle: 'Biceps', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Forearms'], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Genggam dumbbell dengan posisi telapak saling berhadapan untuk melatih brachialis & forearm.', steps: ['Pegang dumbbell dalam posisi netral (ibu jari menghadap atas).', 'Angkat beban ke arah bahu tanpa memutar pergelangan.', 'Turunkan kembali perlahan dan jaga bahu tetap tenang.'] },
+            { id: 'ex_17', name: 'Tricep Rope Pushdown', muscle: 'Arms', subMuscle: 'Triceps', equipment: 'Cable', level: 'Pemula', secondary: [], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Kunci siku di samping rusuk, rentangkan tali ke bawah hingga tricep berkontraksi penuh.', steps: ['Genggam tali pulley atas dan tekuk tubuh sedikit ke depan.', 'Dorong tali ke bawah dan sedikit belah ujung tali keluar di dasar gerakan.', 'Kembali perlahan hingga lengan bawah sejajar lantai.'] },
+            { id: 'ex_46', name: 'Barbell / EZ-Bar Curl', muscle: 'Arms', subMuscle: 'Biceps', equipment: 'Barbell', level: 'Pemula', secondary: ['Forearms'], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Gunakan EZ-bar jika pergelangan tangan terasa kurang nyaman dengan bar lurus.', steps: ['Pegang bar selebar bahu dengan telapak menghadap ke depan.', 'Angkat bar menuju dada atas dengan punggung tetap diam.', 'Turunkan perlahan 2–3 detik.'] },
+            { id: 'ex_47', name: 'Incline Dumbbell Curl', muscle: 'Arms', subMuscle: 'Biceps', equipment: 'Dumbbell', level: 'Menengah', secondary: [], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Memberikan peregangan ekstra pada kepala panjang (long head) biceps.', steps: ['Duduk bersandar pada bench miring 45°.', 'Biarkan lengan menggantung lurus ke belakang tubuh.', 'Curl dumbbell ke atas sambil mempertahankan siku tetap di belakang torso.'] },
+            { id: 'ex_48', name: 'Overhead Cable Tricep Extension', muscle: 'Arms', subMuscle: 'Triceps', equipment: 'Cable', level: 'Menengah', secondary: [], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Sangat efektif melatih kepala panjang triceps (memberi ukuran lengan penuh).', steps: ['Berdiri membelakangi pulley bawah atau tengah memegang tali di belakang kepala.', 'Luruskan siku ke depan atas hingga triceps berkontraksi penuh.', 'Tekuk kembali perlahan ke belakang kepala.'] },
+            { id: 'ex_49', name: 'Skull Crusher (EZ-Bar)', muscle: 'Arms', subMuscle: 'Triceps', equipment: 'Barbell', level: 'Menengah', secondary: [], pose: 'bench', mwUrl: 'https://musclewiki.com/exercises', notes: 'Turunkan beban ke arah dahi/atas kepala secara sangat hati-hati.', steps: ['Berbaring di flat bench memegang EZ-bar lurus di atas dada.', 'Tekuk siku perlahan hingga bar mendekati belakang dahi.', 'Dorong naik kembali tanpa membuka siku terlalu lebar.'] },
+            { id: 'ex_50', name: 'Preacher Curl', muscle: 'Arms', subMuscle: 'Biceps', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Forearms'], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Mencegah momentum tubuh sehingga isolasi biceps sangat murni.', steps: ['Sandarkan lengan atas rapat di pad miring preacher bench.', 'Angkat beban perlahan hingga kontraksi penuh.', 'Turunkan terkontrol tanpa mengunci siku terlalu kasar di bawah.'] },
+            { id: 'ex_51', name: 'Wrist Curl (Forearm)', muscle: 'Arms', subMuscle: 'Forearms', equipment: 'Dumbbell', level: 'Pemula', secondary: [], pose: 'arms', mwUrl: 'https://musclewiki.com/exercises', notes: 'Memperkuat grip dan membentuk otot lengan bawah.', steps: ['Tumpukan lengan bawah di paha atau bench dengan pergelangan menggantung.', 'Tekuk pergelangan ke atas sambil memeras lengan bawah.', 'Turunkan kembali perlahan hingga terbuka penuh.'] },
+
+            // --- CORE (PERUT & OBLIQUES) ---
+            { id: 'ex_18', name: 'Hanging Leg Raise', muscle: 'Core', subMuscle: 'Abs', equipment: 'Bodyweight', level: 'Menengah', secondary: ['Forearms'], pose: 'core', mwUrl: 'https://musclewiki.com/exercises/upper-abdominals', notes: 'Angkat kaki ke atas sambil menggulung panggul ke depan, turunkan perlahan tanpa mengayun.', steps: ['Bergantung pada pull-up bar dengan core aktif.', 'Angkat lutut atau kaki lurus ke atas sambil memiringkan panggul.', 'Turunkan kaki secara terkontrol tanpa membuat tubuh berayun.'] },
+            { id: 'ex_19', name: 'Plank Hold (Detik = Reps)', muscle: 'Core', subMuscle: 'Abs', equipment: 'Bodyweight', level: 'Pemula', secondary: ['Shoulders'], pose: 'core', mwUrl: 'https://musclewiki.com/exercises/upper-abdominals', notes: 'Isi kolom Reps dengan durasi detik (misal 60 detik) dan beban tambahan jika memakai plate.', steps: ['Tumpu tubuh pada lengan bawah dan ujung jari kaki.', 'Jaga garis lurus dari kepala hingga tumit dengan perut dan bokong dikencangkan.', 'Tahan napas normal dan pertahankan durasi target.'] },
+            { id: 'ex_52', name: 'Cable Rope Crunch', muscle: 'Core', subMuscle: 'Abs', equipment: 'Cable', level: 'Menengah', secondary: [], pose: 'core', mwUrl: 'https://musclewiki.com/exercises/upper-abdominals', notes: 'Cara terbaik melatih otot perut dengan beban progresif.', steps: ['Berlutut di depan pulley atas sambil memegang tali di samping kepala.', 'Lengkungkan tulang belakang (bukan hanya menekuk pinggul) menuju lutut.', 'Kembali perlahan hingga otot perut sedikit teregang.'] },
+            { id: 'ex_53', name: 'Russian Twist', muscle: 'Core', subMuscle: 'Obliques', equipment: 'Dumbbell', level: 'Pemula', secondary: ['Abs'], pose: 'core', mwUrl: 'https://musclewiki.com/exercises', notes: 'Putar dada dan bahu ke kanan dan kiri dengan punggung tetap lurus.', steps: ['Duduk dengan lutut ditekuk dan condongkan torso ±45° ke belakang.', 'Pegang dumbbell/plate di depan dada.', 'Putar tubuh bergantian ke kiri dan kanan secara terkontrol.'] },
+            { id: 'ex_54', name: 'Ab Wheel Rollout', muscle: 'Core', subMuscle: 'Abs', equipment: 'Bodyweight', level: 'Lanjut', secondary: ['Lats', 'Shoulders'], pose: 'core', mwUrl: 'https://musclewiki.com/exercises/upper-abdominals', notes: 'Jangan biarkan punggung bawah melengkung turun saat roda bergulir jauh.', steps: ['Berlutut sambil memegang handle ab wheel di bawah bahu.', 'Kencangkan core dan gelindingkan roda ke depan perlahan.', 'Tarik kembali roda menuju lutut menggunakan kekuatan otot perut.'] },
+            { id: 'ex_55', name: 'Side Plank (Detik = Reps)', muscle: 'Core', subMuscle: 'Obliques', equipment: 'Bodyweight', level: 'Pemula', secondary: ['Shoulders'], pose: 'core', mwUrl: 'https://musclewiki.com/exercises', notes: 'Melatih stabilitas sisi pinggang dan obliques kiri/kanan.', steps: ['Tumpukan tubuh menyamping pada satu siku bawah.', 'Angkat pinggul hingga tubuh membentuk garis diagonal lurus.', 'Tahan sesuai durasi lalu ganti sisi.'] },
+
+            // --- CARDIO & CONDITIONING ---
+            { id: 'ex_20', name: 'Incline Treadmill Walk (Menit = Reps)', muscle: 'Cardio', subMuscle: 'Cardio', equipment: 'Machine', level: 'Pemula', secondary: ['Calves', 'Glutes'], pose: 'cardio', mwUrl: 'https://musclewiki.com/exercises', notes: 'Isi kolom Reps dengan durasi menit (misal 20) dan Beban dengan tingkat incline/speed.', steps: ['Atur incline 6–12% dengan kecepatan jalan cepat 4–5 km/jam.', 'Jaga postur tubuh tegap tanpa berpegangan terlalu kuat di handle.', 'Pertahankan napas stabil selama durasi latihan.'] },
+            { id: 'ex_56', name: 'Kettlebell Swing', muscle: 'Cardio', subMuscle: 'Glutes', equipment: 'Kettlebell', level: 'Menengah', secondary: ['Hamstrings', 'Lower Back', 'Core'], pose: 'deadlift', mwUrl: 'https://musclewiki.com/exercises', notes: 'Ayunkan beban dengan dorongan pinggul eksplosif, bukan menarik memakai lengan.', steps: ['Berdiri sedikit lebih lebar dari bahu dengan kettlebell di depan.', 'Dorong pinggul ke belakang lalu sentak maju hingga berdiri tegak.', 'Biarkan beban mengayun setinggi dada lalu ikuti iramanya.'] },
+            { id: 'ex_57', name: 'Stationary Cycling (Menit = Reps)', muscle: 'Cardio', subMuscle: 'Cardio', equipment: 'Machine', level: 'Pemula', secondary: ['Quads', 'Calves'], pose: 'cardio', mwUrl: 'https://musclewiki.com/exercises', notes: 'Isi Reps dengan durasi menit dan Beban dengan level resistensi sepeda.', steps: ['Sesuaikan tinggi sadel agar lutut sedikit menekuk di titik bawah kayuhan.', 'Mulai dengan pemanasan 3 menit lalu tingkatkan resistensi.', 'Jaga irama kayuhan (RPM) konsisten hingga selesai.'] },
+            { id: 'ex_58', name: 'Rowing Machine (Menit = Reps)', muscle: 'Cardio', subMuscle: 'Cardio', equipment: 'Machine', level: 'Pemula', secondary: ['Back', 'Legs', 'Core'], pose: 'row', mwUrl: 'https://musclewiki.com/exercises', notes: 'Urutan tarikan: dorong kaki dulu, condongkan torso, baru tarik handle ke dada.', steps: ['Kencangkan pengikat kaki dan pegang handle dengan punggung netral.', 'Dorong platform menggunakan kaki lalu tarik handle ke perut atas.', 'Kembalikan lengan dulu, torso maju, baru tekuk lutut.'] },
+            { id: 'ex_59', name: 'Jump Rope / Skipping (Menit = Reps)', muscle: 'Cardio', subMuscle: 'Cardio', equipment: 'Bodyweight', level: 'Pemula', secondary: ['Calves', 'Shoulders'], pose: 'cardio', mwUrl: 'https://musclewiki.com/exercises', notes: 'Putar tali cukup memakai pergelangan tangan dengan lompatan rendah dan ringan.', steps: ['Pegang tali dengan siku dekat ke rusuk.', 'Mendaratlah lembut menggunakan bantalan ujung kaki.', 'Lakukan interval misalnya 1 menit lompat, 30 detik istirahat.'] },
+            { id: 'ex_60', name: 'Burpees', muscle: 'Cardio', subMuscle: 'Cardio', equipment: 'Bodyweight', level: 'Menengah', secondary: ['Chest', 'Legs', 'Core'], pose: 'dip', mwUrl: 'https://musclewiki.com/exercises', notes: 'Latihan seluruh tubuh untuk membakar kalori dan meningkatkan stamina.', steps: ['Dari berdiri, jongkok dan letakkan telapak tangan di lantai.', 'Lompatkan kaki ke belakang ke posisi plank/push-up.', 'Tarik kaki kembali ke depan lalu melompat kecil ke atas.'] }
         ];
 
         const DEFAULT_ROUTINES = [
@@ -1357,37 +1681,38 @@
             { id: 'fd_44', category: 'Suplemen & Dairy', name: 'Weight / Mass Gainer', serving: '1 serving (150g)', cal: 580, protein: 32, carbs: 98, fat: 6 },
             { id: 'fd_45', category: 'Suplemen & Dairy', name: 'Susu UHT Low Fat / Skim', serving: '250ml (1 kotak)', cal: 110, protein: 8.5, carbs: 12, fat: 2.8 },
             { id: 'fd_46', category: 'Suplemen & Dairy', name: 'Susu UHT Full Cream', serving: '250ml (1 kotak)', cal: 155, protein: 8, carbs: 12, fat: 8.5 },
-            { id: 'fd_47', category: 'Suplemen & Dairy', name: 'Greek Yogurt Plain (High Protein)', serving: '100g', cal: 95, protein: 10, carbs: 4, fat: 4 },
-            { id: 'fd_48', category: 'Suplemen & Dairy', name: 'Keju Cheddar Slice', serving: '1 lembar (20g)', cal: 65, protein: 4, carbs: 0.6, fat: 5 },
-            { id: 'fd_49', category: 'Suplemen & Dairy', name: 'Selai Kacang (Peanut Butter)', serving: '1 sdm (16g)', cal: 95, protein: 4, carbs: 3.5, fat: 8 },
+            { id: 'fd_47', category: 'Suplemen & Dairy', name: 'Greek Yogurt Plain (Low Fat)', serving: '150g (1 cup)', cal: 110, protein: 15, carbs: 6, fat: 2.5 },
+            { id: 'fd_48', category: 'Suplemen & Dairy', name: 'Keju Cheddar Slice', serving: '1 lembar (17g)', cal: 68, protein: 4, carbs: 0.5, fat: 5.6 },
+            { id: 'fd_49', category: 'Suplemen & Dairy', name: 'Susu Kedelai Tanpa Gula', serving: '250ml (1 gelas)', cal: 85, protein: 7.5, carbs: 4, fat: 4 },
+            { id: 'fd_50', category: 'Suplemen & Dairy', name: 'Cottage Cheese (Low Fat)', serving: '100g', cal: 82, protein: 11, carbs: 3.4, fat: 2.3 },
 
             // --- BUAH & SAYUR ---
-            { id: 'fd_50', category: 'Buah & Sayur', name: 'Pisang Cavendish / Ambon', serving: '1 buah sedang (115g)', cal: 105, protein: 1.3, carbs: 27, fat: 0.4 },
-            { id: 'fd_51', category: 'Buah & Sayur', name: 'Alpukat Segar', serving: '100g (1/2 buah)', cal: 160, protein: 2, carbs: 8.5, fat: 14.7 },
-            { id: 'fd_52', category: 'Buah & Sayur', name: 'Apel Merah / Fuji', serving: '1 buah (150g)', cal: 78, protein: 0.4, carbs: 21, fat: 0.3 },
-            { id: 'fd_53', category: 'Buah & Sayur', name: 'Pepaya Potong', serving: '150g', cal: 65, protein: 0.7, carbs: 16, fat: 0.4 },
-            { id: 'fd_54', category: 'Buah & Sayur', name: 'Semangka Potong', serving: '150g', cal: 46, protein: 0.9, carbs: 11.5, fat: 0.2 },
-            { id: 'fd_55', category: 'Buah & Sayur', name: 'Mangga Harum Manis', serving: '150g', cal: 99, protein: 1.2, carbs: 25, fat: 0.6 },
-            { id: 'fd_56', category: 'Buah & Sayur', name: 'Kurma Ajwa / Sukkari', serving: '3 butir (25g)', cal: 70, protein: 0.6, carbs: 18, fat: 0.1 },
-            { id: 'fd_57', category: 'Buah & Sayur', name: 'Brokoli Kukus / Rebus', serving: '100g', cal: 35, protein: 2.4, carbs: 7, fat: 0.4 },
-            { id: 'fd_58', category: 'Buah & Sayur', name: 'Bayam Rebus', serving: '100g', cal: 23, protein: 2.9, carbs: 3.6, fat: 0.4 },
+            { id: 'fd_51', category: 'Buah & Sayur', name: 'Pisang Cavendish / Ambon', serving: '1 buah sedang (118g)', cal: 105, protein: 1.3, carbs: 27, fat: 0.4 },
+            { id: 'fd_52', category: 'Buah & Sayur', name: 'Apel Merah / Fuji', serving: '1 buah sedang (150g)', cal: 78, protein: 0.4, carbs: 21, fat: 0.3 },
+            { id: 'fd_53', category: 'Buah & Sayur', name: 'Alpukat Segar', serving: '100g (½ buah besar)', cal: 160, protein: 2, carbs: 8.5, fat: 14.7 },
+            { id: 'fd_54', category: 'Buah & Sayur', name: 'Pepaya Potong', serving: '150g (1 mangkok)', cal: 65, protein: 0.7, carbs: 16, fat: 0.4 },
+            { id: 'fd_55', category: 'Buah & Sayur', name: 'Jeruk Manis', serving: '1 buah sedang (130g)', cal: 62, protein: 1.2, carbs: 15, fat: 0.2 },
+            { id: 'fd_56', category: 'Buah & Sayur', name: 'Brokoli Kukus / Rebus', serving: '100g', cal: 35, protein: 2.4, carbs: 7, fat: 0.4 },
+            { id: 'fd_57', category: 'Buah & Sayur', name: 'Sayur Bayam Bening', serving: '1 mangkok (150g)', cal: 42, protein: 3.2, carbs: 6, fat: 0.5 },
+            { id: 'fd_58', category: 'Buah & Sayur', name: 'Semangka Potong', serving: '200g', cal: 60, protein: 1.2, carbs: 15, fat: 0.3 },
 
             // --- MINUMAN & CAMILAN ---
-            { id: 'fd_59', category: 'Minuman & Camilan', name: 'Kopi Hitam / Americano Tanpa Gula', serving: '1 gelas (250ml)', cal: 5, protein: 0.3, carbs: 0.8, fat: 0 },
-            { id: 'fd_60', category: 'Minuman & Camilan', name: 'Es Kopi Susu Gula Aren', serving: '1 cup (250ml)', cal: 195, protein: 4.5, carbs: 28, fat: 7 },
-            { id: 'fd_61', category: 'Minuman & Camilan', name: 'Matcha Latte (Susu Fresh Milk)', serving: '1 cup (250ml)', cal: 180, protein: 7, carbs: 22, fat: 7 },
-            { id: 'fd_62', category: 'Minuman & Camilan', name: 'Teh Tawar / Teh Hijau Tanpa Gula', serving: '1 gelas', cal: 2, protein: 0, carbs: 0.5, fat: 0 },
-            { id: 'fd_63', category: 'Minuman & Camilan', name: 'Air Kelapa Muda Murni', serving: '250ml', cal: 46, protein: 1.7, carbs: 9, fat: 0.5 },
-            { id: 'fd_64', category: 'Minuman & Camilan', name: 'Protein Bar / Snack Bar Oat', serving: '1 bar (50g)', cal: 195, protein: 12, carbs: 22, fat: 6.5 },
-            { id: 'fd_65', category: 'Minuman & Camilan', name: 'Almond Panggang (Roasted)', serving: '25g (20 butir)', cal: 145, protein: 5.3, carbs: 5.4, fat: 12.5 },
-            { id: 'fd_66', category: 'Minuman & Camilan', name: 'Dark Chocolate 70% Cacao', serving: '25g', cal: 148, protein: 2, carbs: 11, fat: 10.5 }
+            { id: 'fd_59', category: 'Minuman & Camilan', name: 'Kopi Hitam / Americano Tanpa Gula', serving: '1 gelas (240ml)', cal: 5, protein: 0.3, carbs: 0.5, fat: 0 },
+            { id: 'fd_60', category: 'Minuman & Camilan', name: 'Es Kopi Susu Gula Aren', serving: '1 cup (250ml)', cal: 185, protein: 3.5, carbs: 26, fat: 7.5 },
+            { id: 'fd_61', category: 'Minuman & Camilan', name: 'Teh Manis Hangat / Es', serving: '1 gelas (250ml)', cal: 90, protein: 0, carbs: 22, fat: 0 },
+            { id: 'fd_62', category: 'Minuman & Camilan', name: 'Selai Kacang (Peanut Butter)', serving: '1 sdm (16g)', cal: 94, protein: 4, carbs: 3.1, fat: 8 },
+            { id: 'fd_63', category: 'Minuman & Camilan', name: 'Kacang Almond Panggang', serving: '28g (1 genggam)', cal: 164, protein: 6, carbs: 6, fat: 14 },
+            { id: 'fd_64', category: 'Minuman & Camilan', name: 'Kurma Medjool / Sukari', serving: '3 butir (45g)', cal: 125, protein: 1, carbs: 33, fat: 0.2 },
+            { id: 'fd_65', category: 'Minuman & Camilan', name: 'Protein Bar Standar', serving: '1 bar (60g)', cal: 215, protein: 20, carbs: 22, fat: 7 },
+            { id: 'fd_66', category: 'Minuman & Camilan', name: 'Dark Chocolate 70%', serving: '20g (2 kotak)', cal: 120, protein: 1.6, carbs: 9, fat: 8.5 }
         ];
 
         const DEFAULT_HABITS = [
-            { id: 'hb_1', name: 'Minum Air 8 Gelas', icon: '💧', category: 'Nutrisi', type: 'counter', target: 8, unit: 'gelas', freq: 7, color: 'purple' },
-            { id: 'hb_2', name: 'Latihan Beban / Kardio', icon: '💪', category: 'Olahraga', type: 'check', target: 1, unit: '', freq: 4, color: 'green' },
-            { id: 'hb_3', name: 'Penuhi Target Protein Harian', icon: '🥗', category: 'Nutrisi', type: 'check', target: 1, unit: '', freq: 6, color: 'red' },
-            { id: 'hb_4', name: 'Tidur 7-8 Jam Berkualitas', icon: '😴', category: 'Tidur & Recovery', type: 'check', target: 1, unit: '', freq: 7, color: 'green' }
+            { id: 'hb_1', name: 'Latihan Gym / Olahraga 45 Menit', icon: '💪', category: 'Olahraga', type: 'check', freq: 5, target: 1, unit: '', color: 'purple' },
+            { id: 'hb_2', name: 'Minum Air Mineral', icon: '💧', category: 'Kesehatan', type: 'counter', freq: 7, target: 8, unit: 'gelas', color: 'green' },
+            { id: 'hb_3', name: 'Penuhi Target Protein Harian', icon: '🥗', category: 'Nutrisi', type: 'check', freq: 7, target: 1, unit: '', color: 'red' },
+            { id: 'hb_4', name: 'Tidur Minimal 7 Jam', icon: '😴', category: 'Tidur & Recovery', type: 'check', freq: 7, target: 1, unit: '', color: 'purple' },
+            { id: 'hb_5', name: 'Stretching / Mobility 10 Menit', icon: '🧘', category: 'Tidur & Recovery', type: 'check', freq: 6, target: 1, unit: '', color: 'green' }
         ];
 
         function getTodayStr() {
@@ -1396,10 +1721,41 @@
             return new Date(d.getTime() - offset).toISOString().split('T')[0];
         }
 
+        function ensureMergedExercises(savedExercises) {
+            const byId = new Map(DEFAULT_EXERCISES.map(d => [d.id, d]));
+            const result = [];
+            const seenIds = new Set();
+
+            (savedExercises || []).forEach(ex => {
+                if (!ex || !ex.id) return;
+                seenIds.add(ex.id);
+                const def = byId.get(ex.id);
+                if (def) {
+                    // Perkaya metadata baru (subMuscle, equipment, level, secondary, steps, mwUrl) tanpa menimpa foto custom pengguna
+                    result.push({ ...def, ...ex, subMuscle: ex.subMuscle || def.subMuscle, equipment: ex.equipment || def.equipment, level: ex.level || def.level, secondary: ex.secondary || def.secondary, steps: ex.steps || def.steps, mwUrl: ex.mwUrl || def.mwUrl });
+                } else {
+                    result.push(ex);
+                }
+            });
+
+            DEFAULT_EXERCISES.forEach(def => {
+                if (!seenIds.has(def.id)) {
+                    result.push(def);
+                }
+            });
+            return result;
+        }
+
         function loadState() {
             try {
                 // Cek penyimpanan AlfReddd Trracker atau migrasi otomatis dari penyimpanan lama
                 const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('alfreddd_healthy_sport_v2') || localStorage.getItem('alfreddd_healthy_sport_v1');
+                let openDbExtras = [];
+                try {
+                    const rawOpenDb = localStorage.getItem(OPEN_DB_STORAGE_KEY);
+                    if (rawOpenDb) openDbExtras = JSON.parse(rawOpenDb);
+                } catch (e) {}
+
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     // Gabungkan preset makanan baru jika jumlahnya masih sedikit
@@ -1407,8 +1763,12 @@
                         ? parsed.foodPresets
                         : [...DEFAULT_FOOD_PRESETS, ...(parsed.foodPresets || []).filter(p => !DEFAULT_FOOD_PRESETS.some(d => d.name === p.name))];
 
+                    const coreExercises = ensureMergedExercises(parsed.exercises);
+                    const coreNames = new Set(coreExercises.map(e => (e.name || '').toLowerCase()));
+                    const combinedExercises = [...coreExercises, ...openDbExtras.filter(e => !coreNames.has((e.name || '').toLowerCase()))];
+
                     return {
-                        exercises: parsed.exercises || DEFAULT_EXERCISES,
+                        exercises: combinedExercises,
                         routines: parsed.routines || DEFAULT_ROUTINES,
                         workoutHistory: parsed.workoutHistory || [],
                         activeWorkout: parsed.activeWorkout || null,
@@ -1442,6 +1802,8 @@
         let exercisePickerContext = 'active';
         let selectedMuscleFilter = 'All';
         let selectedLibMuscleFilter = 'All';
+        let selectedLibSubMuscle = 'All';
+        let selectedLibEquipFilter = 'All';
         let editingRoutineId = null;
         let routineDraft = { name: '', exercises: [] };
         let editingHabitId = null;
@@ -1451,7 +1813,9 @@
 
         function saveState() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                // Pisahkan gerakan hasil impor Open DB agar penyimpanan utama tetap ringan & cepat
+                const coreExercises = state.exercises.filter(e => e.source !== 'opendb');
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, exercises: coreExercises }));
             } catch (e) {
                 showToast('Penyimpanan penuh! Hapus beberapa gambar custom lama atau backup data.', 'error');
             }
@@ -1658,10 +2022,51 @@
         function openExercisePreviewModal(exerciseId) {
             const ex = state.exercises.find(e => e.id === exerciseId);
             if (!ex) return;
-            document.getElementById('prev-ex-muscle').textContent = ex.muscle;
+            document.getElementById('prev-ex-muscle').textContent = ex.muscle || 'Gym';
+            document.getElementById('prev-ex-sub').textContent = ex.subMuscle || ex.muscle || 'Umum';
+            document.getElementById('prev-ex-equip').textContent = ex.equipment || 'Bebas';
+            document.getElementById('prev-ex-level').textContent = ex.level || 'Menengah';
             document.getElementById('prev-ex-name').textContent = ex.name;
             document.getElementById('prev-ex-img').src = getExerciseImage(ex);
             document.getElementById('prev-ex-notes').textContent = ex.notes || 'Lakukan gerakan dengan postur terkontrol, atur napas saat mengangkat beban (eksentrik & konsentrik).';
+
+            // Otot sekunder
+            const secWrap = document.getElementById('prev-ex-secondary-wrap');
+            if (ex.secondary && ex.secondary.length > 0) {
+                document.getElementById('prev-ex-secondary').textContent = ex.secondary.join(', ');
+                secWrap.classList.remove('hidden');
+            } else {
+                secWrap.classList.add('hidden');
+            }
+
+            // Langkah demi langkah
+            const stepsWrap = document.getElementById('prev-ex-steps-wrap');
+            const stepsEl = document.getElementById('prev-ex-steps');
+            if (ex.steps && ex.steps.length > 0) {
+                stepsEl.innerHTML = ex.steps.map(st => `<li>${st}</li>`).join('');
+                stepsWrap.classList.remove('hidden');
+            } else {
+                stepsWrap.classList.add('hidden');
+            }
+
+            // Tautan langsung ke panduan resmi MuscleWiki
+            const mwLink = document.getElementById('prev-ex-mw-link');
+            mwLink.href = ex.mwUrl || `https://www.google.com/search?q=site%3Amusclewiki.com+${encodeURIComponent(ex.name)}`;
+            mwLink.textContent = ex.mwUrl ? '🎬 Lihat Panduan di MuscleWiki ↗' : '🎬 Cari Video di MuscleWiki ↗';
+
+            // Tombol tambah cepat jika sesi latihan aktif
+            const addBtn = document.getElementById('prev-ex-add-session');
+            if (state.activeWorkout) {
+                addBtn.classList.remove('hidden');
+                addBtn.onclick = () => {
+                    addExerciseToActiveWorkout(ex.id);
+                    closeModal('modal-exercise-preview');
+                    showToast(`${ex.name} ditambahkan ke sesi latihan!`);
+                };
+            } else {
+                addBtn.classList.add('hidden');
+            }
+
             openModal('modal-exercise-preview');
         }
 
@@ -2052,17 +2457,20 @@
             const q = document.getElementById('ex-search-input').value.toLowerCase();
             const filtered = state.exercises.filter(e => {
                 const matchMuscle = selectedMuscleFilter === 'All' || e.muscle === selectedMuscleFilter;
-                const matchText = e.name.toLowerCase().includes(q) || e.muscle.toLowerCase().includes(q);
+                const matchText = e.name.toLowerCase().includes(q)
+                    || (e.muscle || '').toLowerCase().includes(q)
+                    || (e.subMuscle || '').toLowerCase().includes(q)
+                    || (e.equipment || '').toLowerCase().includes(q);
                 return matchMuscle && matchText;
             });
 
-            document.getElementById('ex-picker-list').innerHTML = filtered.map(ex => `
+            document.getElementById('ex-picker-list').innerHTML = filtered.slice(0, 100).map(ex => `
                 <div class="px-4 py-3 hover:bg-alfred-lightBg dark:hover:bg-white/5 flex items-center justify-between gap-3 transition">
                     <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="selectExerciseFromPicker('${ex.id}')">
                         <img src="${getExerciseImage(ex)}" alt="${ex.name}" class="w-16 h-12 rounded-xl object-cover border border-alfred-purple/15 bg-white shrink-0">
                         <div class="min-w-0">
                             <div class="font-extrabold text-sm text-slate-800 dark:text-slate-100 truncate">${ex.name}</div>
-                            <div class="text-[11px] font-semibold text-alfred-red">${ex.muscle} ${ex.customImage ? '• Custom Foto' : ''}</div>
+                            <div class="text-[11px] font-semibold text-alfred-red truncate">${ex.subMuscle || ex.muscle} • <span class="text-slate-400 font-normal">${ex.equipment || 'Gym'}</span> ${ex.customImage ? '• Custom Foto' : ''}</div>
                         </div>
                     </div>
                     <button onclick="selectExerciseFromPicker('${ex.id}')" class="px-3 py-1.5 rounded-xl bg-alfred-green text-slate-950 text-xs font-extrabold shrink-0 hover:brightness-105">
@@ -2085,6 +2493,8 @@
         function openCustomExerciseModal() {
             document.getElementById('ce-name').value = '';
             document.getElementById('ce-muscle').value = 'Chest';
+            document.getElementById('ce-equipment').value = 'Dumbbell';
+            document.getElementById('ce-level').value = 'Menengah';
             document.getElementById('ce-notes').value = '';
             document.getElementById('ce-image-file').value = '';
             customExerciseUploadedBase64 = '';
@@ -2133,6 +2543,8 @@
         function saveCustomExercise() {
             const name = document.getElementById('ce-name').value.trim();
             const muscle = document.getElementById('ce-muscle').value;
+            const equipment = document.getElementById('ce-equipment').value;
+            const level = document.getElementById('ce-level').value;
             const notes = document.getElementById('ce-notes').value.trim();
 
             if (!name) {
@@ -2144,6 +2556,10 @@
                 id: 'ex_custom_' + Date.now(),
                 name,
                 muscle,
+                subMuscle: muscle,
+                equipment,
+                level,
+                secondary: [],
                 notes: notes || `Gerakan custom untuk melatih otot ${muscle}.`,
                 customImage: customExerciseUploadedBase64 || '',
                 isCustom: true
@@ -2153,14 +2569,251 @@
             saveState();
             closeModal('modal-custom-exercise');
             renderGymViews();
-
-            // Jika sedang dalam sesi latihan aktif, tawarkan langsung ditambahkan
+            renderExerciseLibraryView();
             if (state.activeWorkout) {
                 addExerciseToActiveWorkout(newEx.id);
-                showToast(`"${name}" disimpan & masuk ke sesi latihan!`);
+                showToast(`Gerakan "${name}" ditambahkan ke sesi & library!`);
             } else {
-                showToast(`Gerakan "${name}" berhasil ditambahkan ke library!`);
+                showToast(`Gerakan custom "${name}" disimpan!`);
             }
+        }
+
+        /* Body Map Interaktif & Sinkronisasi Dataset Open Source (free-exercise-db) */
+        function selectBodyMapMuscle(el) {
+            const muscle = el.dataset.muscle;
+            const sub = el.dataset.sub;
+            const label = el.dataset.label || sub || muscle;
+
+            // Toggle reset jika klik otot yang sama lagi
+            if (selectedLibSubMuscle === sub && selectedLibMuscleFilter === muscle) {
+                resetBodyMapFilter();
+                return;
+            }
+
+            selectedLibMuscleFilter = muscle;
+            selectedLibSubMuscle = sub;
+
+            document.querySelectorAll('.muscle-part').forEach(p => {
+                p.classList.toggle('active-muscle', p.dataset.sub === sub && p.dataset.muscle === muscle);
+            });
+
+            document.getElementById('bm-selected-badge').textContent = `Otot dipilih: ${label}`;
+            const mwAnchor = document.getElementById('bm-mw-link');
+            mwAnchor.href = MUSCLEWIKI_CATEGORY_URLS[muscle] || 'https://musclewiki.com/exercises';
+            renderExerciseLibraryView();
+        }
+
+        function resetBodyMapFilter() {
+            selectedLibMuscleFilter = 'All';
+            selectedLibSubMuscle = 'All';
+            selectedLibEquipFilter = 'All';
+            document.querySelectorAll('.muscle-part').forEach(p => p.classList.remove('active-muscle'));
+            const badge = document.getElementById('bm-selected-badge');
+            if (badge) badge.textContent = 'Semua Otot';
+            const mwAnchor = document.getElementById('bm-mw-link');
+            if (mwAnchor) mwAnchor.href = 'https://musclewiki.com/exercises';
+            renderExerciseLibraryView();
+        }
+
+        function mapOpenDbMuscle(primaryArr) {
+            const raw = ((primaryArr && primaryArr[0]) || '').toLowerCase();
+            if (raw.includes('chest')) return { muscle: 'Chest', sub: 'Chest' };
+            if (raw.includes('lat')) return { muscle: 'Back', sub: 'Lats' };
+            if (raw.includes('trap')) return { muscle: 'Back', sub: 'Traps' };
+            if (raw.includes('middle back')) return { muscle: 'Back', sub: 'Mid Back' };
+            if (raw.includes('lower back')) return { muscle: 'Back', sub: 'Lower Back' };
+            if (raw.includes('quad')) return { muscle: 'Legs', sub: 'Quads' };
+            if (raw.includes('hamstring')) return { muscle: 'Legs', sub: 'Hamstrings' };
+            if (raw.includes('glute')) return { muscle: 'Legs', sub: 'Glutes' };
+            if (raw.includes('calv') || raw.includes('adductor') || raw.includes('abductor')) return { muscle: 'Legs', sub: 'Calves' };
+            if (raw.includes('shoulder') || raw.includes('neck')) return { muscle: 'Shoulders', sub: 'Front Delts' };
+            if (raw.includes('bicep')) return { muscle: 'Arms', sub: 'Biceps' };
+            if (raw.includes('tricep')) return { muscle: 'Arms', sub: 'Triceps' };
+            if (raw.includes('forearm')) return { muscle: 'Arms', sub: 'Forearms' };
+            if (raw.includes('abdom')) return { muscle: 'Core', sub: 'Abs' };
+            return { muscle: 'Cardio', sub: 'Cardio' };
+        }
+
+        function mapOpenDbEquip(eq) {
+            const s = (eq || '').toLowerCase();
+            if (s.includes('barbell') || s.includes('e-z curl')) return 'Barbell';
+            if (s.includes('dumbbell')) return 'Dumbbell';
+            if (s.includes('cable')) return 'Cable';
+            if (s.includes('machine')) return 'Machine';
+            if (s.includes('kettlebell')) return 'Kettlebell';
+            return 'Bodyweight';
+        }
+
+        async function syncOpenExerciseDB() {
+            const btn = document.getElementById('btn-sync-opendb');
+            const alreadyLoaded = state.exercises.some(e => e.source === 'opendb');
+
+            if (alreadyLoaded) {
+                openConfirmModal(
+                    'Hapus Data Open DB?',
+                    'Dataset 800+ gerakan tambahan (free-exercise-db) akan dibersihkan. 60 gerakan bawaan & gerakan custom Anda tetap aman.',
+                    () => {
+                        state.exercises = state.exercises.filter(e => e.source !== 'opendb');
+                        try { localStorage.removeItem(OPEN_DB_STORAGE_KEY); } catch (e) {}
+                        renderGymViews();
+                        renderExerciseLibraryView();
+                        showToast('Data Open DB dibersihkan', 'info');
+                    }
+                );
+                return;
+            }
+
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = '⏳ Memuat...';
+            }
+
+            try {
+                // Public domain JSON dataset (Unlicense) dari yuhonas/free-exercise-db (tanpa scraping gambar)
+                const urls = [
+                    'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@v1.0.0/dist/exercises.json',
+                    'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json'
+                ];
+                let data = null;
+                for (const u of urls) {
+                    try {
+                        const res = await fetch(u);
+                        if (res.ok) {
+                            data = await res.json();
+                            break;
+                        }
+                    } catch (err) {}
+                }
+                if (!Array.isArray(data)) throw new Error('Gagal mengambil dataset JSON');
+
+                const existingNames = new Set(state.exercises.map(e => (e.name || '').toLowerCase()));
+                const levelMap = { beginner: 'Pemula', intermediate: 'Menengah', expert: 'Lanjut' };
+                const mapped = [];
+
+                data.forEach(item => {
+                    const nm = (item.name || '').trim();
+                    if (!nm || existingNames.has(nm.toLowerCase())) return;
+                    existingNames.add(nm.toLowerCase());
+                    const target = mapOpenDbMuscle(item.primaryMuscles);
+                    mapped.push({
+                        id: 'odb_' + (item.id || mapped.length),
+                        name: nm,
+                        muscle: target.muscle,
+                        subMuscle: target.sub,
+                        equipment: mapOpenDbEquip(item.equipment),
+                        level: levelMap[(item.level || '').toLowerCase()] || 'Menengah',
+                        secondary: Array.isArray(item.secondaryMuscles) ? item.secondaryMuscles.slice(0, 4) : [],
+                        notes: (item.instructions && item.instructions[0]) ? item.instructions[0] : `Target otot: ${target.sub}`,
+                        steps: Array.isArray(item.instructions) ? item.instructions.slice(0, 5) : [],
+                        source: 'opendb'
+                    });
+                });
+
+                state.exercises = [...state.exercises, ...mapped];
+                try {
+                    localStorage.setItem(OPEN_DB_STORAGE_KEY, JSON.stringify(mapped));
+                } catch (quotaErr) {
+                    showToast('Data termuat sementara di sesi ini (memori browser penuh untuk cache).', 'info');
+                }
+                renderGymViews();
+                renderExerciseLibraryView();
+                showToast(`Berhasil menambahkan ${mapped.length} gerakan dari Open DB! 🎉`);
+            } catch (e) {
+                showToast('Gagal memuat Open DB. Periksa koneksi internet Anda.', 'error');
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    const loadedNow = state.exercises.some(e => e.source === 'opendb');
+                    btn.textContent = loadedNow ? '🗑 Bersihkan Open DB' : '⬇ Muat 800+ Gerakan (Open DB)';
+                }
+            }
+        }
+
+        function renderExerciseLibraryView() {
+            const btnSync = document.getElementById('btn-sync-opendb');
+            if (btnSync) {
+                const loadedNow = state.exercises.some(e => e.source === 'opendb');
+                btnSync.textContent = loadedNow ? '🗑 Bersihkan Open DB' : '⬇ Muat 800+ Gerakan (Open DB)';
+            }
+
+            const muscles = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core', 'Cardio'];
+            document.getElementById('lib-muscle-chips').innerHTML = muscles.map(m => {
+                const active = m === selectedLibMuscleFilter && selectedLibSubMuscle === 'All';
+                return `<button onclick="selectedLibMuscleFilter='${m}'; selectedLibSubMuscle='All'; document.querySelectorAll('.muscle-part').forEach(p=>p.classList.remove('active-muscle')); document.getElementById('bm-selected-badge').textContent='${m === 'All' ? 'Semua Otot' : m}'; renderExerciseLibraryView();"
+                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition ${active ? 'bg-alfred-red text-white' : 'bg-white dark:bg-alfred-darkCard border border-alfred-purple/15 dark:border-alfred-darkBorder text-slate-500'}">
+                    ${m === 'All' ? 'Semua Otot' : m}
+                </button>`;
+            }).join('');
+
+            const equips = ['All', 'Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight', 'Kettlebell'];
+            const equipEl = document.getElementById('lib-equip-chips');
+            if (equipEl) {
+                equipEl.innerHTML = equips.map(eq => {
+                    const active = eq === selectedLibEquipFilter;
+                    return `<button onclick="selectedLibEquipFilter='${eq}'; renderExerciseLibraryView();"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${active ? 'bg-alfred-purple text-white' : 'bg-alfred-lightBg dark:bg-white/5 text-slate-500 dark:text-slate-400 hover:bg-alfred-purple/15'}">
+                        ${eq === 'All' ? 'Semua Alat' : eq}
+                    </button>`;
+                }).join('');
+            }
+
+            const q = (document.getElementById('lib-search-input')?.value || '').toLowerCase();
+            const filtered = state.exercises.filter(ex => {
+                const matchM = selectedLibMuscleFilter === 'All' || ex.muscle === selectedLibMuscleFilter;
+                const matchSub = selectedLibSubMuscle === 'All'
+                    || (ex.subMuscle || '').toLowerCase() === selectedLibSubMuscle.toLowerCase()
+                    || (ex.secondary || []).some(s => s.toLowerCase().includes(selectedLibSubMuscle.toLowerCase().split(' ')[0]));
+                const matchEq = selectedLibEquipFilter === 'All' || (ex.equipment || '').toLowerCase() === selectedLibEquipFilter.toLowerCase();
+                const matchQ = (ex.name || '').toLowerCase().includes(q)
+                    || (ex.muscle || '').toLowerCase().includes(q)
+                    || (ex.subMuscle || '').toLowerCase().includes(q)
+                    || (ex.equipment || '').toLowerCase().includes(q);
+                return matchM && matchSub && matchEq && matchQ;
+            });
+
+            const shown = filtered.slice(0, 90);
+            const gridEl = document.getElementById('gym-library-grid');
+            if (shown.length === 0) {
+                gridEl.innerHTML = `<div class="col-span-full bg-white dark:bg-alfred-darkCard rounded-2xl p-8 border border-alfred-purple/15 dark:border-alfred-darkBorder text-center text-xs text-slate-400">Tidak ada gerakan yang cocok dengan filter ini. Klik <b>Reset Otot</b> atau tambah gerakan custom.</div>`;
+                return;
+            }
+
+            const extraNote = filtered.length > shown.length
+                ? `<div class="col-span-full text-center text-xs text-slate-400 pt-1">Menampilkan ${shown.length} dari ${filtered.length} gerakan. Gunakan pencarian atau Body Map untuk mempersempit hasil.</div>`
+                : '';
+
+            gridEl.innerHTML = shown.map(ex => `
+                <div class="bg-white dark:bg-alfred-darkCard rounded-2xl border border-alfred-purple/15 dark:border-alfred-darkBorder overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="relative bg-alfred-lightBg dark:bg-black/30 p-3 flex items-center justify-center cursor-pointer" onclick="openExercisePreviewModal('${ex.id}')">
+                            <img src="${getExerciseImage(ex)}" alt="${ex.name}" class="h-32 w-auto object-contain rounded-xl">
+                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-alfred-purple text-white text-[10px] font-extrabold">${ex.subMuscle || ex.muscle}</span>
+                            ${ex.equipment ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-white/90 dark:bg-black/60 text-alfred-purple dark:text-alfred-green text-[10px] font-bold">${ex.equipment}</span>` : ''}
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white leading-snug">${ex.name}</h3>
+                                ${ex.isCustom ? `<button onclick="deleteCustomExercise('${ex.id}')" class="text-xs text-slate-400 hover:text-alfred-red" title="Hapus">🗑</button>` : ''}
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-alfred-green/20 text-alfred-greenDeep dark:text-alfred-green text-[10px] font-bold">${ex.level || 'Menengah'}</span>
+                                ${ex.source === 'opendb' ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-white/10 text-slate-400 text-[10px] font-bold">Open DB</span>` : ''}
+                            </div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${ex.notes || ''}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 flex gap-2">
+                        <button onclick="openExercisePreviewModal('${ex.id}')" class="flex-1 py-2 rounded-xl bg-alfred-lightBg dark:bg-white/10 text-alfred-purple dark:text-white text-xs font-bold hover:bg-alfred-purple/15 transition">
+                            Detail & Panduan
+                        </button>
+                        <a href="${ex.mwUrl || `https://www.google.com/search?q=site%3Amusclewiki.com+${encodeURIComponent(ex.name)}`}" target="_blank" rel="noopener noreferrer" title="Buka video demo di MuscleWiki"
+                            class="px-3 py-2 rounded-xl bg-alfred-purple/10 dark:bg-alfred-purple/30 text-alfred-purple dark:text-purple-200 text-xs font-extrabold hover:bg-alfred-purple hover:text-white transition">
+                            🎬
+                        </a>
+                        ${state.activeWorkout ? `<button onclick="addExerciseToActiveWorkout('${ex.id}'); showToast('Ditambahkan ke sesi aktif');" class="px-3 py-2 rounded-xl bg-alfred-green text-slate-950 text-xs font-extrabold">+ Sesi</button>` : ''}
+                    </div>
+                </div>
+            `).join('') + extraNote;
         }
 
         function deleteCustomExercise(exId) {
@@ -2171,48 +2824,6 @@
                 renderExerciseLibraryView();
                 showToast('Gerakan custom dihapus', 'info');
             });
-        }
-
-        function renderExerciseLibraryView() {
-            const muscles = ['All', 'Chest', 'Back', 'Legs', 'Shoulders', 'Arms', 'Core', 'Cardio'];
-            document.getElementById('lib-muscle-chips').innerHTML = muscles.map(m => {
-                const active = m === selectedLibMuscleFilter;
-                return `<button onclick="selectedLibMuscleFilter='${m}'; renderExerciseLibraryView();"
-                    class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition ${active ? 'bg-alfred-red text-white' : 'bg-white dark:bg-alfred-darkCard border border-alfred-purple/15 dark:border-alfred-darkBorder text-slate-500'}">
-                    ${m}
-                </button>`;
-            }).join('');
-
-            const q = (document.getElementById('lib-search-input')?.value || '').toLowerCase();
-            const filtered = state.exercises.filter(ex => {
-                const matchM = selectedLibMuscleFilter === 'All' || ex.muscle === selectedLibMuscleFilter;
-                const matchQ = ex.name.toLowerCase().includes(q) || ex.muscle.toLowerCase().includes(q);
-                return matchM && matchQ;
-            });
-
-            document.getElementById('gym-library-grid').innerHTML = filtered.map(ex => `
-                <div class="bg-white dark:bg-alfred-darkCard rounded-2xl border border-alfred-purple/15 dark:border-alfred-darkBorder overflow-hidden shadow-sm flex flex-col justify-between">
-                    <div>
-                        <div class="relative bg-alfred-lightBg dark:bg-black/30 p-3 flex items-center justify-center cursor-pointer" onclick="openExercisePreviewModal('${ex.id}')">
-                            <img src="${getExerciseImage(ex)}" alt="${ex.name}" class="h-36 w-auto object-contain rounded-xl">
-                            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-alfred-purple text-white text-[10px] font-extrabold">${ex.muscle}</span>
-                        </div>
-                        <div class="p-4">
-                            <div class="flex items-start justify-between gap-2">
-                                <h3 class="font-extrabold text-sm text-slate-900 dark:text-white">${ex.name}</h3>
-                                ${ex.isCustom ? `<button onclick="deleteCustomExercise('${ex.id}')" class="text-xs text-slate-400 hover:text-alfred-red" title="Hapus">🗑</button>` : ''}
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${ex.notes || ''}</p>
-                        </div>
-                    </div>
-                    <div class="px-4 pb-4 flex gap-2">
-                        <button onclick="openExercisePreviewModal('${ex.id}')" class="flex-1 py-2 rounded-xl bg-alfred-lightBg dark:bg-white/10 text-alfred-purple dark:text-white text-xs font-bold hover:bg-alfred-purple/15 transition">
-                            Lihat Detail
-                        </button>
-                        ${state.activeWorkout ? `<button onclick="addExerciseToActiveWorkout('${ex.id}'); showToast('Ditambahkan ke sesi aktif');" class="px-3 py-2 rounded-xl bg-alfred-green text-slate-950 text-xs font-extrabold">+ Sesi</button>` : ''}
-                    </div>
-                </div>
-            `).join('');
         }
 
         /* Routine Builder */
