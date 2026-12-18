@@ -1,0 +1,27 @@
+{
+"name": "Equilibrr",
+"short_name": "Equilibrr",
+"description": "Aplikasi pencatatan keuangan, alokasi anggaran, rencana pengeluaran, dan laporan harian Equilibrr.",
+"id": "/",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#FEFEFE",
+"theme_color": "#FEFEFE",
+"lang": "id",
+"icons": [
+{
+"src": "/logo.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/logo.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+}
+]
+}
