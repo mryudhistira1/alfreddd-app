@@ -644,19 +644,41 @@
                             </div>
                         </div>
 
-                        <!-- Kolom Kanan: Riwayat Transaksi Terakhir -->
+                        <!-- Kolom Kanan: Seluruh Riwayat Transaksi Per Bulan -->
                         <div class="lg:col-span-7">
-                            <div class="flex items-center justify-between mb-4">
-                                <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-gray-200">Riwayat Transaksi Terakhir</h3>
-                                <span class="text-[11px] font-semibold text-run-purple/50 dark:text-gray-400">100 transaksi terbaru</span>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 class="text-sm font-extrabold uppercase tracking-wider text-run-purple dark:text-gray-200">Riwayat Transaksi</h3>
+                                    <span id="riwayat-total-badge" class="text-[11px] font-semibold text-run-purple/55 dark:text-gray-400">Seluruh transaksi per bulan</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <div class="flex p-1 bg-run-purple/5 dark:bg-dark-card rounded-xl border border-run-purple/10 dark:border-white/5">
+                                        <button type="button" id="riwayat-mode-all" class="px-3 py-1.5 text-[11px] font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition">Semua Bulan</button>
+                                        <button type="button" id="riwayat-mode-month" class="px-3 py-1.5 text-[11px] font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition">Per Bulan</button>
+                                    </div>
+                                    <button type="button" id="btn-toggle-all-months" class="hidden px-3 py-1.5 text-[11px] font-bold rounded-xl bg-run-purple/5 dark:bg-dark-card hover:bg-run-purple/10 dark:hover:bg-white/10 text-run-purple dark:text-gray-200 border border-run-purple/10 dark:border-white/5 transition whitespace-nowrap">
+                                        Tutup Semua
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Kontrol Navigasi Bulan (tampil saat mode Per Bulan aktif) -->
+                            <div id="riwayat-month-picker-wrap" class="hidden items-center justify-between gap-2 bg-run-purple/5 dark:bg-dark-card p-1.5 rounded-2xl border border-run-purple/10 dark:border-white/5 mb-4">
+                                <button type="button" id="riwayat-prev-month" title="Bulan Sebelumnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                                </button>
+                                <input type="month" id="riwayat-periode" class="flex-1 max-w-[180px] bg-run-white dark:bg-dark-input border border-run-purple/20 dark:border-white/10 text-run-purple dark:text-white text-xs font-bold py-2 px-2.5 rounded-xl outline-none focus:border-run-purple cursor-pointer text-center">
+                                <button type="button" id="riwayat-next-month" title="Bulan Berikutnya" class="p-2 rounded-xl text-run-purple dark:text-gray-200 hover:bg-run-purple/10 dark:hover:bg-white/10 transition shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                                </button>
                             </div>
 
                             <div id="empty-state" class="hidden bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 p-12 text-center">
-                                <p class="text-sm font-extrabold text-run-purple dark:text-white">Belum ada transaksi dicatat.</p>
-                                <p class="text-xs text-run-purple/55 dark:text-gray-400 mt-1">Isi form di samping untuk mulai mencatat transaksi Anda.</p>
+                                <p id="empty-state-title" class="text-sm font-extrabold text-run-purple dark:text-white">Belum ada transaksi dicatat.</p>
+                                <p id="empty-state-desc" class="text-xs text-run-purple/55 dark:text-gray-400 mt-1">Isi form di samping untuk mulai mencatat transaksi Anda.</p>
                             </div>
 
-                            <ul id="daftar-transaksi" class="space-y-3"></ul>
+                            <div id="daftar-transaksi" class="space-y-4"></div>
                         </div>
                     </div>
                 </div>
@@ -3095,16 +3117,198 @@
             updateDompetValidationUI();
         }
 
+        // State & kontrol tampilan seluruh riwayat transaksi per bulan
+        let riwayatFilterMode = 'all'; // 'all' (semua bulan dikelompokkan) | 'month' (satu bulan terpilih)
+        let riwayatSelectedMonth = getTodayISO().slice(0, 7);
+        const riwayatCollapsedMonths = new Set();
+
+        const riwayatModeAllBtn = document.getElementById('riwayat-mode-all');
+        const riwayatModeMonthBtn = document.getElementById('riwayat-mode-month');
+        const riwayatMonthPickerWrap = document.getElementById('riwayat-month-picker-wrap');
+        const riwayatPeriodeInput = document.getElementById('riwayat-periode');
+        const riwayatPrevMonthBtn = document.getElementById('riwayat-prev-month');
+        const riwayatNextMonthBtn = document.getElementById('riwayat-next-month');
+        const btnToggleAllMonths = document.getElementById('btn-toggle-all-months');
+        const riwayatTotalBadge = document.getElementById('riwayat-total-badge');
+        const emptyStateTitle = document.getElementById('empty-state-title');
+        const emptyStateDesc = document.getElementById('empty-state-desc');
+
+        if (riwayatPeriodeInput) riwayatPeriodeInput.value = riwayatSelectedMonth;
+
+        /**
+         * Mengambil kunci bulan YYYY-MM dari tanggal transaksi.
+         * Jika tanggal kosong atau tidak berformat YYYY-MM, dikelompokkan ke 'tanpa-tanggal'.
+         */
+        function getMonthKeyFromDate(dateStr) {
+            const normalized = normalizeDateString(dateStr);
+            return /^\d{4}-\d{2}/.test(normalized) ? normalized.slice(0, 7) : 'tanpa-tanggal';
+        }
+
+        /**
+         * Mengembalikan array seluruh kunci bulan yang tampil sesuai mode filter saat ini.
+         */
+        function getVisibleRiwayatMonthKeys() {
+            const keysSet = new Set();
+            transaksiData.forEach(tx => keysSet.add(getMonthKeyFromDate(tx.tanggal)));
+            const allKeys = [...keysSet].sort((a, b) => {
+                if (a === 'tanpa-tanggal') return 1;
+                if (b === 'tanpa-tanggal') return -1;
+                return b.localeCompare(a);
+            });
+            if (riwayatFilterMode === 'month') {
+                return allKeys.includes(riwayatSelectedMonth) ? [riwayatSelectedMonth] : [];
+            }
+            return allKeys;
+        }
+
+        /**
+         * Menyesuaikan teks dan visibilitas tombol Tutup Semua / Buka Semua.
+         */
+        function updateToggleAllMonthsBtn(visibleKeys) {
+            if (!btnToggleAllMonths) return;
+            if (riwayatFilterMode !== 'all' || !visibleKeys || visibleKeys.length === 0) {
+                btnToggleAllMonths.classList.add('hidden');
+                return;
+            }
+            btnToggleAllMonths.classList.remove('hidden');
+            const allCollapsed = visibleKeys.every(k => riwayatCollapsedMonths.has(k));
+            btnToggleAllMonths.innerText = allCollapsed ? 'Buka Semua' : 'Tutup Semua';
+        }
+
+        /**
+         * Mengubah mode tampilan riwayat antara Semua Bulan dan Per Bulan.
+         */
+        function setRiwayatFilterMode(mode) {
+            riwayatFilterMode = mode === 'month' ? 'month' : 'all';
+            const activeClass = "px-3 py-1.5 text-[11px] font-bold rounded-lg bg-run-purple text-run-white shadow-sm transition";
+            const inactiveClass = "px-3 py-1.5 text-[11px] font-bold rounded-lg text-run-purple/60 dark:text-gray-400 hover:text-run-purple dark:hover:text-white transition";
+
+            if (riwayatModeAllBtn) riwayatModeAllBtn.className = riwayatFilterMode === 'all' ? activeClass : inactiveClass;
+            if (riwayatModeMonthBtn) riwayatModeMonthBtn.className = riwayatFilterMode === 'month' ? activeClass : inactiveClass;
+
+            if (riwayatMonthPickerWrap) {
+                if (riwayatFilterMode === 'month') {
+                    riwayatMonthPickerWrap.classList.remove('hidden');
+                    riwayatMonthPickerWrap.classList.add('flex');
+                } else {
+                    riwayatMonthPickerWrap.classList.add('hidden');
+                    riwayatMonthPickerWrap.classList.remove('flex');
+                }
+            }
+            renderDaftarTransaksi();
+        }
+
+        if (riwayatModeAllBtn) riwayatModeAllBtn.addEventListener('click', () => setRiwayatFilterMode('all'));
+        if (riwayatModeMonthBtn) riwayatModeMonthBtn.addEventListener('click', () => setRiwayatFilterMode('month'));
+        if (riwayatPeriodeInput) {
+            riwayatPeriodeInput.addEventListener('change', (e) => {
+                if (!e.target.value) return;
+                riwayatSelectedMonth = e.target.value;
+                renderDaftarTransaksi();
+            });
+        }
+        if (riwayatPrevMonthBtn) {
+            riwayatPrevMonthBtn.addEventListener('click', () => {
+                riwayatSelectedMonth = shiftMonthString(riwayatSelectedMonth, -1);
+                if (riwayatPeriodeInput) riwayatPeriodeInput.value = riwayatSelectedMonth;
+                renderDaftarTransaksi();
+            });
+        }
+        if (riwayatNextMonthBtn) {
+            riwayatNextMonthBtn.addEventListener('click', () => {
+                riwayatSelectedMonth = shiftMonthString(riwayatSelectedMonth, 1);
+                if (riwayatPeriodeInput) riwayatPeriodeInput.value = riwayatSelectedMonth;
+                renderDaftarTransaksi();
+            });
+        }
+        if (btnToggleAllMonths) {
+            btnToggleAllMonths.addEventListener('click', () => {
+                const visibleKeys = getVisibleRiwayatMonthKeys();
+                if (visibleKeys.length === 0) return;
+                const shouldExpand = visibleKeys.every(k => riwayatCollapsedMonths.has(k));
+
+                visibleKeys.forEach(k => {
+                    if (shouldExpand) riwayatCollapsedMonths.delete(k);
+                    else riwayatCollapsedMonths.add(k);
+                });
+
+                document.querySelectorAll('[data-riwayat-month-section]').forEach(sec => {
+                    const mKey = sec.dataset.riwayatMonthSection;
+                    const bodyEl = sec.querySelector('[data-riwayat-month-body]');
+                    const chevEl = sec.querySelector('[data-riwayat-month-chevron]');
+                    const isCollapsed = riwayatCollapsedMonths.has(mKey);
+                    if (bodyEl) bodyEl.classList.toggle('hidden', isCollapsed);
+                    if (chevEl) chevEl.classList.toggle('rotate-180', !isCollapsed);
+                });
+
+                updateToggleAllMonthsBtn(visibleKeys);
+            });
+        }
+
+        /**
+         * Membangun elemen <li> untuk satu baris transaksi.
+         */
+        function createTransaksiItemElement(tx) {
+            const isExp = tx.tipe !== 'pemasukan';
+            const li = document.createElement('li');
+            li.className = "bg-run-purple/[0.02] dark:bg-dark-input/60 hover:bg-run-purple/[0.05] dark:hover:bg-dark-input rounded-2xl p-3.5 sm:p-4 border border-run-purple/10 dark:border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition";
+
+            // Ikon: Pengeluaran = panah ATAS merah, Pemasukan = panah BAWAH hijau
+            const iconHTML = isExp
+                ? `<div class="w-10 h-10 rounded-xl bg-run-red/10 text-run-red dark:text-[#ff6b84] flex items-center justify-center shrink-0">
+                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                   </div>`
+                : `<div class="w-10 h-10 rounded-xl bg-green-500/15 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
+                       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                   </div>`;
+
+            const amtClass = isExp ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400';
+            const amtPrefix = isExp ? '-' : '+';
+            const tglLabel = normalizeDateString(tx.tanggal) || '-';
+
+            li.innerHTML = `
+                <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
+                    ${iconHTML}
+                    <div class="min-w-0 flex-1">
+                        <p class="text-sm font-extrabold text-run-purple dark:text-white leading-snug line-clamp-2 break-words">${escapeHtml(tx.keterangan || stripCategoryCode(tx.kategori))}</p>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 break-words max-w-full">${escapeHtml(tx.kategori)}</span>
+                            <span class="text-[11px] font-semibold text-run-purple/45 dark:text-gray-400">• ${escapeHtml(tglLabel)}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between sm:justify-end gap-3 pl-[3.375rem] sm:pl-0 shrink-0">
+                    <span class="text-sm sm:text-base font-extrabold tabular-nums ${amtClass}">${amtPrefix}${formatRp(tx.jumlah)}</span>
+                    <div class="flex items-center gap-1">
+                        <button type="button" onclick="window.editTransaksi('${escapeHtml(tx.id)}')" class="p-2 rounded-lg text-run-purple/60 dark:text-gray-400 hover:bg-run-purple/10 hover:text-run-purple dark:hover:text-white transition" title="Edit">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        </button>
+                        <button type="button" onclick="window.hapusTransaksi('${escapeHtml(tx.id)}')" class="p-2 rounded-lg text-run-red/75 hover:bg-run-red/10 hover:text-run-red transition" title="Hapus">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            `;
+            return li;
+        }
+
+        /**
+         * Merender seluruh transaksi tanpa batas 100 item, dikelompokkan per bulan (YYYY-MM).
+         */
         function renderDaftarTransaksi() {
             if (!listTransaksi) return;
             listTransaksi.innerHTML = '';
 
             if (!transaksiData || transaksiData.length === 0) {
+                if (emptyStateTitle) emptyStateTitle.innerText = 'Belum ada transaksi dicatat.';
+                if (emptyStateDesc) emptyStateDesc.innerText = 'Isi form di samping untuk mulai mencatat transaksi Anda.';
+                if (riwayatTotalBadge) riwayatTotalBadge.innerText = '0 transaksi';
                 emptyState.classList.remove('hidden');
+                updateToggleAllMonthsBtn([]);
                 return;
             }
-            emptyState.classList.add('hidden');
 
+            // Urutkan seluruh transaksi dari tanggal & waktu buat terbaru ke terlama
             const sorted = [...transaksiData].sort((a, b) => {
                 const da = normalizeDateString(a.tanggal);
                 const dbStr = normalizeDateString(b.tanggal);
@@ -3112,49 +3316,117 @@
                 return getTimestampMillis(b.createdAt) - getTimestampMillis(a.createdAt);
             });
 
-            sorted.slice(0, 100).forEach(tx => {
-                const isExp = tx.tipe !== 'pemasukan';
-                const li = document.createElement('li');
-                li.className = "bg-run-white dark:bg-dark-card rounded-2xl p-4 border border-run-purple/10 dark:border-white/5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition";
+            // Kelompokkan seluruh transaksi berdasarkan bulan (YYYY-MM)
+            const groupedByMonth = new Map();
+            sorted.forEach(tx => {
+                const monthKey = getMonthKeyFromDate(tx.tanggal);
+                if (!groupedByMonth.has(monthKey)) {
+                    groupedByMonth.set(monthKey, []);
+                }
+                groupedByMonth.get(monthKey).push(tx);
+            });
 
-                // Ikon: Pengeluaran = panah ATAS merah, Pemasukan = panah BAWAH hijau
-                const iconHTML = isExp
-                    ? `<div class="w-10 h-10 rounded-xl bg-run-red/10 text-run-red dark:text-[#ff6b84] flex items-center justify-center shrink-0">
-                           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
-                       </div>`
-                    : `<div class="w-10 h-10 rounded-xl bg-green-500/15 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
-                           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
-                       </div>`;
+            const allMonthKeys = [...groupedByMonth.keys()].sort((a, b) => {
+                if (a === 'tanpa-tanggal') return 1;
+                if (b === 'tanpa-tanggal') return -1;
+                return b.localeCompare(a);
+            });
 
-                const amtClass = isExp ? 'text-run-red dark:text-[#ff6b84]' : 'text-green-600 dark:text-green-400';
-                const amtPrefix = isExp ? '-' : '+';
-                const tglLabel = normalizeDateString(tx.tanggal);
+            const visibleMonthKeys = riwayatFilterMode === 'month'
+                ? (groupedByMonth.has(riwayatSelectedMonth) ? [riwayatSelectedMonth] : [])
+                : allMonthKeys;
 
-                li.innerHTML = `
-                    <div class="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
-                        ${iconHTML}
-                        <div class="min-w-0 flex-1">
-                            <p class="text-sm font-extrabold text-run-purple dark:text-white leading-snug line-clamp-2 break-words">${escapeHtml(tx.keterangan || stripCategoryCode(tx.kategori))}</p>
-                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 break-words max-w-full">${escapeHtml(tx.kategori)}</span>
-                                <span class="text-[11px] font-semibold text-run-purple/45 dark:text-gray-400">• ${escapeHtml(tglLabel)}</span>
-                            </div>
-                        </div>
+            if (visibleMonthKeys.length === 0) {
+                if (emptyStateTitle) emptyStateTitle.innerText = `Belum ada transaksi pada ${formatMonthLabelID(riwayatSelectedMonth)}.`;
+                if (emptyStateDesc) emptyStateDesc.innerText = 'Pilih bulan lain atau klik "Semua Bulan" untuk melihat seluruh riwayat transaksi.';
+                if (riwayatTotalBadge) riwayatTotalBadge.innerText = `0 transaksi • ${formatMonthLabelID(riwayatSelectedMonth)}`;
+                emptyState.classList.remove('hidden');
+                updateToggleAllMonthsBtn([]);
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            if (riwayatTotalBadge) {
+                if (riwayatFilterMode === 'all') {
+                    riwayatTotalBadge.innerText = `${sorted.length} transaksi • ${visibleMonthKeys.length} bulan`;
+                } else {
+                    const countInMonth = (groupedByMonth.get(riwayatSelectedMonth) || []).length;
+                    riwayatTotalBadge.innerText = `${countInMonth} transaksi • ${formatMonthLabelID(riwayatSelectedMonth)}`;
+                }
+            }
+
+            const wrapperFragment = document.createDocumentFragment();
+
+            visibleMonthKeys.forEach(monthKey => {
+                const monthTxs = groupedByMonth.get(monthKey) || [];
+                let monthIncome = 0;
+                let monthExpense = 0;
+
+                monthTxs.forEach(tx => {
+                    const amt = parseFloat(tx.jumlah) || 0;
+                    if (tx.tipe === 'pemasukan') monthIncome += amt;
+                    else monthExpense += amt;
+                });
+
+                const monthLabel = monthKey === 'tanpa-tanggal' ? 'Tanpa Tanggal' : formatMonthLabelID(monthKey);
+                const isCollapsible = riwayatFilterMode === 'all';
+                const isCollapsed = isCollapsible && riwayatCollapsedMonths.has(monthKey);
+
+                const section = document.createElement('section');
+                section.dataset.riwayatMonthSection = monthKey;
+                section.className = "bg-run-white dark:bg-dark-card rounded-3xl border border-run-purple/10 dark:border-white/5 shadow-sm overflow-hidden transition-colors duration-300";
+
+                const headerEl = document.createElement(isCollapsible ? 'button' : 'div');
+                if (isCollapsible) headerEl.type = 'button';
+                headerEl.className = `w-full px-4 sm:px-5 py-3.5 bg-run-purple/[0.04] dark:bg-white/[0.03] border-b border-run-purple/10 dark:border-white/5 flex flex-wrap items-center justify-between gap-2 text-left ${isCollapsible ? 'hover:bg-run-purple/[0.08] dark:hover:bg-white/[0.06] cursor-pointer transition' : ''}`;
+
+                headerEl.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="text-sm font-extrabold text-run-purple dark:text-white truncate">${escapeHtml(monthLabel)}</span>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-run-purple/10 dark:bg-white/10 text-run-purple dark:text-gray-200 whitespace-nowrap">${monthTxs.length} transaksi</span>
                     </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-3 pl-[3.375rem] sm:pl-0 shrink-0">
-                        <span class="text-sm sm:text-base font-extrabold tabular-nums ${amtClass}">${amtPrefix}${formatRp(tx.jumlah)}</span>
-                        <div class="flex items-center gap-1">
-                            <button type="button" onclick="window.editTransaksi('${escapeHtml(tx.id)}')" class="p-2 rounded-lg text-run-purple/60 dark:text-gray-400 hover:bg-run-purple/10 hover:text-run-purple dark:hover:text-white transition" title="Edit">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-                            </button>
-                            <button type="button" onclick="window.hapusTransaksi('${escapeHtml(tx.id)}')" class="p-2 rounded-lg text-run-red/75 hover:bg-run-red/10 hover:text-run-red transition" title="Hapus">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-                            </button>
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] font-bold tabular-nums">
+                            <span class="text-green-600 dark:text-green-400">+${formatRp(monthIncome)}</span>
+                            <span class="text-run-red dark:text-[#ff6b84]">-${formatRp(monthExpense)}</span>
                         </div>
+                        ${isCollapsible ? `
+                            <svg data-riwayat-month-chevron class="w-4 h-4 text-run-purple/60 dark:text-gray-400 transition-transform duration-200 shrink-0 ${isCollapsed ? '' : 'rotate-180'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        ` : ''}
                     </div>
                 `;
-                listTransaksi.appendChild(li);
+
+                const ulEl = document.createElement('ul');
+                ulEl.dataset.riwayatMonthBody = 'true';
+                ulEl.className = `p-3 space-y-2.5 ${isCollapsed ? 'hidden' : ''}`;
+
+                const itemsFragment = document.createDocumentFragment();
+                monthTxs.forEach(tx => itemsFragment.appendChild(createTransaksiItemElement(tx)));
+                ulEl.appendChild(itemsFragment);
+
+                if (isCollapsible) {
+                    headerEl.addEventListener('click', () => {
+                        const willCollapse = !riwayatCollapsedMonths.has(monthKey);
+                        if (willCollapse) riwayatCollapsedMonths.add(monthKey);
+                        else riwayatCollapsedMonths.delete(monthKey);
+
+                        ulEl.classList.toggle('hidden', willCollapse);
+                        const chevEl = headerEl.querySelector('[data-riwayat-month-chevron]');
+                        if (chevEl) chevEl.classList.toggle('rotate-180', !willCollapse);
+                        updateToggleAllMonthsBtn(visibleMonthKeys);
+                    });
+                }
+
+                section.appendChild(headerEl);
+                section.appendChild(ulEl);
+                wrapperFragment.appendChild(section);
             });
+
+            listTransaksi.appendChild(wrapperFragment);
+            updateToggleAllMonthsBtn(visibleMonthKeys);
         }
 
         window.editTransaksi = (txId) => {
